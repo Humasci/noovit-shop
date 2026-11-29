@@ -893,7 +893,7 @@ export const hasBiotin = (p: Product) => p.ingredients.some((i) => /\bbiotin\b/i
 export const IRON_WARNING =
   'WARNING: Accidental overdose of iron-containing products is a leading cause of fatal poisoning in children under 6. Keep this product out of reach of children. In case of accidental overdose, call a doctor or poison control center immediately.';
 
-function infoPanel(p: Product, mode: FontMode, w = 190) {
+function infoPanel(p: Product, mode: FontMode, w = 190, ink = NAVY) {
   const f = font('body', mode);
   const out: string[] = [];
   let y = 9;
@@ -904,7 +904,7 @@ function infoPanel(p: Product, mode: FontMode, w = 190) {
       lines
         .map((l, i) => {
           const body = i === 0 ? `<tspan font-weight="700">${esc(label)}</tspan>${esc(l.slice(label.length))}` : esc(l);
-          return `<text x="0" y="${n(y + i * (size + 2))}" font-size="${size}" fill="${NAVY}" ${f}>${body}</text>`;
+          return `<text x="0" y="${n(y + i * (size + 2))}" font-size="${size}" fill="${ink}" ${f}>${body}</text>`;
         })
         .join('')
     );
@@ -915,8 +915,8 @@ function infoPanel(p: Product, mode: FontMode, w = 190) {
   para('Store', 'in a cool, dry place. Do not use if the seal under the cap is broken or missing.');
   if (ORIGIN_CLAIM) para('', `${ORIGIN_CLAIM}.`);
   const disc = wrap(DISCLAIMER, w - 8, 7, 0.52);
-  out.push(`<rect x="0" y="${n(y - 4)}" width="${w}" height="${n(disc.length * 8.8 + 7)}" fill="none" stroke="${NAVY}" stroke-width="0.6"/>`);
-  out.push(textBlock(disc, 4, y + 4, 7, 8.8, `font-weight="700" fill="${NAVY}" ${f}`));
+  out.push(`<rect x="0" y="${n(y - 4)}" width="${w}" height="${n(disc.length * 8.8 + 7)}" fill="none" stroke="${ink}" stroke-width="0.6"/>`);
+  out.push(textBlock(disc, 4, y + 4, 7, 8.8, `font-weight="700" fill="${ink}" ${f}`));
   y += disc.length * 8.8 + 10;
   return { svg: `<g>${out.join('')}</g>`, height: y };
 }
@@ -927,7 +927,7 @@ function infoPanel(p: Product, mode: FontMode, w = 190) {
 // Panels in Supliful's order: Information | Front | Supplement Facts. No barcode or LOT/EXP area (Supliful prints neither).
 export const LABEL = { trimW: 600, trimH: 225, bleed: 12.5, infoW: 190, frontW: 220, factsW: 190 };
 
-function layoutPanels(p: Product, mode: FontMode) {
+function layoutPanels(p: Product, mode: FontMode, infoInk = NAVY) {
   const { trimH, factsW, infoW } = LABEL;
   let facts = factsPanel(p, mode, factsW - 22);
   let factsScale = 1;
@@ -935,7 +935,7 @@ function layoutPanels(p: Product, mode: FontMode) {
     factsScale = Math.max(0.875, factsScale * ((trimH - 24) / facts.height));
     facts = factsPanel(p, mode, (factsW - 22) / factsScale);
   }
-  return { facts, factsScale, info: infoPanel(p, mode, infoW - 22) };
+  return { facts, factsScale, info: infoPanel(p, mode, infoW - 22, infoInk) };
 }
 
 // Which bottle-label panels run past the safe zone (heights include ~7 units of trailing space, so this is cautious).
@@ -963,7 +963,9 @@ export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boole
   // Long panels (blends) are laid out wider, then scaled down to fill the panel's width and fit its height, but
   // never below 0.875, so the smallest (8-unit) facts type stays at 5 pt, Supliful's minimum (1 unit = 0.72 pt).
   // The FDA type-size rules (101.2(c), 101.36(i)) still need checking against Supliful's guide: see docs/TODO.md.
-  const { facts, factsScale, info } = layoutPanels(p, mode);
+  // Elegant: the whole information panel sits on the product colour with white type (owner, 29 Nov); the Supplement
+  // Facts stay dark on white (21 CFR 101.36(e): one colour type on a white or neutral contrasting background).
+  const { facts, factsScale, info } = layoutPanels(p, mode, elegant ? '#fff' : NAVY);
   const fx = bleed + infoW; // front panel's left edge
   const sx = fx + frontW; // facts panel's left edge
   const f = font('body', mode);
@@ -978,13 +980,11 @@ export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boole
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W / 100}in" height="${H / 100}in" viewBox="0 0 ${W} ${H}">
   <title>Noovit label — ${esc(p.name)} (draft)</title>
   <rect width="${W}" height="${H}" fill="${elegant ? labelPaper(p) : '#fff'}"/>
-  ${elegant ? `<rect x="${bleed + 5}" y="${bleed + 5}" width="${infoW - 10}" height="${trimH - 53}" rx="3" fill="#fff"/>
-  <rect x="${sx + 5}" y="${bleed + 5}" width="${LABEL.factsW - 10}" height="${trimH - 10}" rx="3" fill="#fff"/>` : ''}
+  ${elegant ? `<rect x="${sx + 5}" y="${bleed + 5}" width="${LABEL.factsW - 10}" height="${trimH - 10}" rx="3" fill="#fff"/>` : ''}
   <g id="info" transform="translate(${bleed + 12} ${bleed + 12})">${info.svg}
     <!-- Supliful prints its lot/QR code in the bottom-left corner of the info panel (seen in their editor, 29 Nov), so
          the distributor lines sit to the right of it, on three lines (7 units = 5 pt, Supliful's minimum, so no smaller).
-         Elegant labels: the white card stops above this strip, so the code and address sit on the product colour like
-         the front (owner, 29 Nov); the address is white there. -->
+         Elegant labels: the whole information panel is on the product colour, so the address is white too. -->
     <g transform="translate(26 ${trimH - 24 - 28})">
       <text x="0" y="6" font-size="7" font-weight="700" fill="${elegant ? '#fff' : NAVY}" ${f}>Distributed by ${LEGAL_NAME}</text>
       <text x="0" y="15.5" font-size="7" fill="${elegant ? '#fff' : NAVY}" ${f}>30 N Gould St Ste R</text>
