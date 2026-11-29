@@ -980,7 +980,8 @@ export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boole
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W / 100}in" height="${H / 100}in" viewBox="0 0 ${W} ${H}">
   <title>Noovit label — ${esc(p.name)} (draft)</title>
   <rect width="${W}" height="${H}" fill="${elegant ? labelPaper(p) : '#fff'}"/>
-  ${elegant ? `<rect x="${sx + 5}" y="${bleed + 5}" width="${LABEL.factsW - 10}" height="${trimH - 10}" rx="3" fill="#fff"/>` : ''}
+  <!-- The white Facts card hugs its content (owner, 29 Nov: as little white as possible). -->
+  ${elegant ? `<rect x="${sx + 5}" y="${bleed + 5}" width="${LABEL.factsW - 10}" height="${n(Math.min(trimH - 10, facts.height * factsScale + 3))}" rx="3" fill="#fff"/>` : ''}
   <g id="info" transform="translate(${bleed + 12} ${bleed + 12})">${info.svg}
     <!-- Supliful prints its lot/QR code in the bottom-left corner of the info panel (seen in their editor, 29 Nov), so
          the distributor lines sit to the right of it, on three lines (7 units = 5 pt, Supliful's minimum, so no smaller).
@@ -1127,10 +1128,14 @@ export function tubLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boolea
   const s = trimH / FRONT.h; // front panel scale
   const fw = FRONT.w * s;
   const fx = bleed + (trimW - fw) / 2;
-  const info = infoPanel(p, mode, 250);
+  // Elegant (owner, 29 Nov, as on the bottles): directions on the product colour in white, and the white Supplement
+  // Facts card hugs its content.
+  const ink = elegant ? '#fff' : NAVY;
+  const info = infoPanel(p, mode, 250, ink);
   const is = Math.min(1.36, 205 / info.height);
   const facts = factsPanel(p, mode, 210);
   const fs = Math.min(1.3, 250 / facts.height);
+  const factsMid = (fx + fw + 12 + bleed + trimW - 12) / 2;
   const guides = opts.guides
     ? `<g id="guides-do-not-print" fill="none" stroke-width="0.6">
         <rect x="${bleed}" y="${bleed}" width="${trimW}" height="${trimH}" stroke="#e11d48"/>
@@ -1141,20 +1146,19 @@ export function tubLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boolea
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W / 100}in" height="${H / 100}in" viewBox="0 0 ${W} ${H}">
   <title>Noovit tub label — ${esc(p.name)}</title>
   <rect width="${W}" height="${H}" fill="${elegant ? labelPaper(p) : '#fff'}"/>
-  ${elegant ? `<rect x="${bleed + 12}" y="${bleed + 12}" width="${n(fx - bleed - 24)}" height="${trimH - 24}" rx="4" fill="#fff"/>
-  <rect x="${n(fx + fw + 12)}" y="${bleed + 12}" width="${n(bleed + trimW - 12 - (fx + fw + 12))}" height="${trimH - 24}" rx="4" fill="#fff"/>` : ''}
+  ${elegant ? `<rect x="${n(factsMid - (210 * fs) / 2 - 13)}" y="${bleed + 12}" width="${n(210 * fs + 26)}" height="${n(Math.min(trimH - 24, facts.height * fs + 9))}" rx="4" fill="#fff"/>` : ''}
   <g id="info" transform="translate(${bleed + 25} ${bleed + 22}) scale(${n(is)})">${info.svg}</g>
   <g id="distributor" transform="translate(${bleed + 100} ${bleed + trimH - 58})">
-    <text x="0" y="0" font-size="9" font-weight="700" fill="${NAVY}" ${f}>Distributed by ${LEGAL_NAME}</text>
-    <text x="0" y="12" font-size="9" fill="${NAVY}" ${f}>30 N Gould St Ste R, Sheridan, WY 82801</text>
-    <text x="0" y="24" font-size="9" fill="${NAVY}" ${f}>noovit.com</text>
+    <text x="0" y="0" font-size="9" font-weight="700" fill="${ink}" ${f}>Distributed by ${LEGAL_NAME}</text>
+    <text x="0" y="12" font-size="9" fill="${ink}" ${f}>30 N Gould St Ste R, Sheridan, WY 82801</text>
+    <text x="0" y="24" font-size="9" fill="${ink}" ${f}>noovit.com</text>
   </g>
   ${elegant
     ? `<g id="front" transform="translate(${n(fx)} ${bleed}) scale(${n(s)})">${frontLabel(p, mode, bleed / s)}</g>`
     : v2
     ? `<clipPath id="v2tub-${p.slug}"><rect x="${n(fx)}" y="0" width="${n(fw)}" height="${H}"/></clipPath><g clip-path="url(#v2tub-${p.slug})"><g id="front" transform="translate(${n(fx)} ${bleed}) scale(${n(s)})">${frontPanelClinical(p, mode, bleed / s, { accent: 'band', color: p.color, form: 'molecule-spectrum' })}</g></g>`
     : `<g id="front" transform="translate(${n(fx)} ${bleed}) scale(${n(s)})">${frontPanel(p, mode, bleed / s)}</g>`}
-  <g id="facts" transform="translate(${n(elegant ? (fx + fw + 12 + bleed + trimW - 12) / 2 - (210 * fs) / 2 : bleed + trimW - 25 - 210 * fs)} ${bleed + 25}) scale(${n(fs)})">${facts.svg}</g>
+  <g id="facts" transform="translate(${n(elegant ? factsMid - (210 * fs) / 2 : bleed + trimW - 25 - 210 * fs)} ${bleed + 25}) scale(${n(fs)})">${facts.svg}</g>
   ${guides}
 </svg>`;
 }
