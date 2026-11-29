@@ -981,9 +981,12 @@ export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boole
   ${elegant ? `<rect x="${bleed + 5}" y="${bleed + 5}" width="${infoW - 10}" height="${trimH - 10}" rx="3" fill="#fff"/>
   <rect x="${sx + 5}" y="${bleed + 5}" width="${LABEL.factsW - 10}" height="${trimH - 10}" rx="3" fill="#fff"/>` : ''}
   <g id="info" transform="translate(${bleed + 12} ${bleed + 12})">${info.svg}
-    <g transform="translate(0 ${trimH - 24 - 18.5})">
+    <!-- Supliful prints its lot/QR code in the bottom-left corner of the info panel (seen in their editor, 29 Nov), so
+         the distributor lines sit to the right of it, on three lines (7 units = 5 pt, Supliful's minimum, so no smaller). -->
+    <g transform="translate(26 ${trimH - 24 - 28})">
       <text x="0" y="6" font-size="7" font-weight="700" fill="${NAVY}" ${f}>Distributed by ${LEGAL_NAME}</text>
-      <text x="0" y="15.5" font-size="7" fill="${NAVY}" ${f}>30 N Gould St Ste R, Sheridan, WY 82801</text>
+      <text x="0" y="15.5" font-size="7" fill="${NAVY}" ${f}>30 N Gould St Ste R</text>
+      <text x="0" y="25" font-size="7" fill="${NAVY}" ${f}>Sheridan, WY 82801</text>
     </g>
   </g>
   ${elegant
