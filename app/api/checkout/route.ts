@@ -119,15 +119,30 @@ export async function POST(req: NextRequest) {
 
   try {
     let session: Stripe.Checkout.Session;
+    // Create the session; if Stripe rejects the marketing-consent / cart-recovery options (a live account that has not
+    // yet accepted Stripe's promotional-emails terms: Dashboard → Settings → Checkout), retry without them so a
+    // customer can still pay. Abandoned-cart emails and the marketing tick box switch on once the terms are accepted.
+    const create = async () => {
+      try {
+        return await stripe().checkout.sessions.create(params);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : '';
+        if (!/consent_collection|after_expiration/.test(msg)) throw err;
+        console.error('Stripe consent/recovery options rejected; retrying without them (accept the terms in Stripe → Settings → Checkout)', msg);
+        delete params.consent_collection;
+        delete params.after_expiration;
+        return await stripe().checkout.sessions.create(params);
+      }
+    };
     try {
-      session = await stripe().checkout.sessions.create(params);
+      session = await create();
     } catch (err) {
       // A partner's promo code that was deactivated or used up in Stripe must not block checkout: retry without it.
       if (!params.discounts?.some((d) => d.promotion_code)) throw err;
       console.error('Partner promo code rejected; retrying without it', err);
       delete params.discounts;
       params.allow_promotion_codes = true;
-      session = await stripe().checkout.sessions.create(params);
+      session = await create();
     }
     const res = NextResponse.json({ url: session.url });
     res.cookies.set(CHECKOUT_COOKIE, session.id, { httpOnly: true, secure: origin.startsWith('https:'), sameSite: 'lax', path: '/api/account', maxAge: CHECKOUT_TTL_SECONDS + 3600 });
