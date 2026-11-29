@@ -48,7 +48,10 @@ export function feedTitle(p: Product) {
 export const toFeedItem = (p: Product): FeedItem => ({
   id: p.slug,
   title: feedTitle(p),
-  description: [p.description, p.shortBenefit].filter(Boolean).join(' ').slice(0, 5000),
+  // Facts only, no benefit line (29 Nov): Google Merchant Center's automated "misleading health claims" check flagged
+  // structure/function wording such as "healthy inflammatory response", "heart health" and "nerve health". Those claims
+  // are legal on the label and site (with the FDA disclaimer), but shopping ads show no disclaimer, so feeds skip them.
+  description: p.description.slice(0, 5000),
   link: productUrl(p),
   image: productImageUrl(p),
   // Fact images, label close-up and Supplement Facts as extra images (Shopping shows them in the product panel).
@@ -58,12 +61,9 @@ export const toFeedItem = (p: Product): FeedItem => ({
   price: `${p.basePrice.toFixed(2)} USD`,
   category: p.productType === 'pets' ? GOOGLE_CATEGORY.pets : GOOGLE_CATEGORY.human,
   productType: feedProductType(p),
-  // Short benefit lines (Google "product highlights", 2–100 allowed, max 150 characters each). Structure/function only.
-  // Ads carry no disclaimer, so only "supports"-style lines go in; anything that reads as reducing/relieving is left out.
-  highlights: p.benefits
-    .map((b) => b.replace(/\*/g, '').trim())
-    .filter((b) => b && b.length <= 150 && !/\b(reduc|reliev|prevent|treat|cure|heal|fight)/i.test(b))
-    .slice(0, 10),
+  // No product highlights for now (29 Nov): they were the benefit lines, which Google's health-claims check flags (see
+  // description above). Factual highlights (dose, servings, form) can go here later.
+  highlights: [] as string[],
   isBundle: Boolean(p.bundleItems?.length),
   goal: feedGoal(p),
   forHer: FOR_HER_WEB.has(p.slug),
