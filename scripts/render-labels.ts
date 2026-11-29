@@ -11,6 +11,7 @@
 import { writeFileSync, mkdirSync, readdirSync } from 'fs';
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
+import { PDFDocument } from 'pdf-lib';
 import { SEED_PRODUCTS } from '@/data/products';
 import { fullLabelSvg, tubLabelSvg, TUB_LABEL, LABEL, labelOverflow } from '@/lib/labels/svg';
 
@@ -33,7 +34,18 @@ const page = await browser.newPage();
 const pdf = async (svg: string, wIn: number, hIn: number, file: string) => {
   const outlined = new Resvg(svg, fontOpts).toString().replace(/<svg width="[\d.]+" height="[\d.]+"/, `<svg width="${wIn}in" height="${hIn}in"`);
   await page.setContent(`<!doctype html><html><head><style>@page{size:${wIn}in ${hIn}in;margin:0}html,body{margin:0}svg{display:block}</style></head><body>${outlined}</body></html>`);
-  await page.pdf({ path: file, width: `${wIn}in`, height: `${hIn}in`, printBackground: true, pageRanges: '1' });
+  const raw = await page.pdf({ width: `${wIn}in`, height: `${hIn}in`, printBackground: true, pageRanges: '1' }) as Uint8Array;
+  // Supliful's upload check (29 Nov) needs TrimBox, BleedBox and ArtBox on page 1. Bleed = 0.125" (9 pt) on every side;
+  // the art box is the trim (everything inside it is the design).
+  const doc = await PDFDocument.load(raw);
+  const pg = doc.getPage(0);
+  const { width: w, height: h } = pg.getSize();
+  const b = 9;
+  pg.setMediaBox(0, 0, w, h);
+  pg.setBleedBox(0, 0, w, h);
+  pg.setTrimBox(b, b, w - 2 * b, h - 2 * b);
+  pg.setArtBox(b, b, w - 2 * b, h - 2 * b);
+  writeFileSync(file, await doc.save());
 };
 for (const p of SEED_PRODUCTS) {
   // Bundles ship their component bottles, so they have no label of their own.
