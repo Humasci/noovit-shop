@@ -1,7 +1,8 @@
 # ODF call sheet (Francisco Vallecillos, 1 Dec 2026)
 
-**Goal:** a backup supplier ready to switch to if Supliful fails, and a price to compare. We are NOT switching on this call.
-Say: "We're launching with another fulfilment partner; we want a second supplier lined up and a price comparison."
+**Goal (owner, 1 Dec):** use **both** suppliers. Supliful stays for the launch range; ODF adds **better packaging and a
+wider range**, and is the backup if Supliful fails. Marketing matters now, so ask what ODF lets us *say* and *show*.
+Say: "We're launching with another fulfilment partner; we want to add a second supplier for new products and packaging."
 Don't sign or pay anything on the call. Ask for everything in writing afterwards.
 
 ## 1. How orders reach them (the deal-breaker)
@@ -31,18 +32,26 @@ For each: Supplement Facts sheet, capsule count, price per bottle.
 | Creatine Hydration+ | 5 g creatine + Na 1,000 mg, K 200 mg, Mg 60 mg, lemon | Hydration Powder: has creatine? flavours? |
 - **Are any of these made in the same facility as Supliful's?** (names and sizes match). If yes, our labels could move over almost unchanged.
 
-## 4. Quality and paperwork
-- FDA-registered facility, GMP and NSF certificates: can they send copies? Can we mention GMP on our site?
+## 4. Quality, paperwork and what we may say (marketing)
+- FDA-registered facility, GMP and NSF certificates: can they send copies?
+- **May we use these on our site and labels, in writing?** "Made in an FDA-registered facility that follows cGMP",
+  "Made in an NSF-certified facility", "Made in the USA". Which exact wording do they approve?
+- May we **publish** their COAs (e.g. a batch COA page per product)? Supliful doesn't allow it.
 - COA per batch: available? From an independent lab?
 - Lot number and best-by date: how are they printed on our label?
 - Product liability: are brands covered as additional insureds on their policy (Supliful says theirs does)?
 
-## 5. Labels
+## 5. Packaging and range (why we'd add ODF)
+- Packaging options beyond white HDPE: amber/glass bottles, colored caps, pouches, tubs, boxes/cartons, gummies? Costs and minimums.
+- Full catalog with Supplement Facts: which products could fill our gaps (e.g. omega-3, probiotic, vitamin D3/K2, sleep, collagen, electrolytes)?
+- Can one order mix ODF and nothing else (no split shipments with Supliful)? A customer buying from both suppliers gets two parcels: OK for us, but confirm costs.
+
+## 6. Labels
 - Label template / dieline sizes for a 60/90-capsule bottle and a powder tub.
 - File format (PDF with bleed? outlined text?), minimum text size.
 - How long does label approval take, and what does a label change cost?
 
-## 6. Speed
+## 7. Speed
 - Order to ship time (site says most ship same day / 24 h). Carriers? Transit time?
 - Holiday closures in December and January.
 - Samples: cost and how fast?
