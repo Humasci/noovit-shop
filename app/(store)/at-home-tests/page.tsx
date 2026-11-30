@@ -10,8 +10,8 @@ import { MosaicField } from '@/components/brand/MosaicField';
 import { existsSync } from 'fs';
 import path from 'path';
 
-// Hero photo (owner's kit-box render, 21 Nov): shown once public/images/tests/hero-kits.jpg exists.
-const HERO = '/images/tests/hero-kits.jpg';
+// Hero photo: the owner's kit-box photo (30 Nov; was the 21 Nov render hero-kits.jpg). Shown when the file exists.
+const HERO = '/images/tests/hero-kits-2026-11.jpg';
 const hasHero = () => existsSync(path.join(process.cwd(), 'public', HERO));
 
 export const metadata: Metadata = {
@@ -47,10 +47,23 @@ export default function TestsPage() {
           </div>
           {hasHero() && (
             <div className="relative">
-              <img src={HERO} alt="Noovit at-home test kit boxes on a stone table (concept)" width={1800} height={1004} className="w-full rounded-3xl object-cover shadow-[0_20px_40px_-24px_rgba(20,33,61,0.35)]" />
+              <img src={HERO} alt="Noovit Iron & Nutrient Check test kit box (concept)" width={1600} height={1192} className="w-full rounded-3xl object-cover shadow-[0_20px_40px_-24px_rgba(20,33,61,0.35)]" />
               <MosaicField cols={6} rows={5} tile={10} gap={3} anchor="top-right" maxOpacity={0.9} className="pointer-events-none absolute -right-3 -top-3" />
             </div>
           )}
+        </div>
+      </section>
+
+      {/* What's in the box (owner's photo, 30 Nov). Concept until the lab partner confirms the kit contents. */}
+      <section className="border-b border-[var(--color-line)] bg-white">
+        <div className="container grid items-center gap-10 px-6 py-14 md:grid-cols-2">
+          <img src="/images/tests/kit-unboxing-2026-11.jpg" alt="An open Noovit Heart & Metabolic Check kit with the sample tube and lancet pack (concept)" width={1400} height={1400} loading="lazy" className="w-full rounded-3xl object-cover" />
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">What&apos;s in the box</p>
+            <h2 className="mt-2 text-3xl md:text-4xl">Everything you need, in one kit</h2>
+            <p className="mt-4 max-w-lg text-[var(--color-ink)]/80">Each kit comes in its own color, with what you need to collect your sample at home: lancets, alcohol prep pads, a sample collector, step-by-step instructions and a prepaid return envelope.</p>
+            <p className="mt-3 text-xs text-[var(--color-muted)]">Concept image. Final kit contents are confirmed with our lab partner at launch.</p>
+          </div>
         </div>
       </section>
 
