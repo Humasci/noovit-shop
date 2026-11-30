@@ -20,3 +20,20 @@ Delivered cost = product + $1.99 + 2.99% of product + ~$5.30 shipping (one bottl
 - Ashwagandha $29 → ~$17.6 · Magnesium $29 → ~$15.1 · CoQ10 $28 → ~$15.0 · Lion's Mane $35 → ~$19.9 · Turmeric $29 → ~$16.8 · Creatine $32 → ~$16.3 (31 Oct figures).
 - **Creatine Hydration+ $36:** owner's Pro product price $9.85 + $1.99 + $0.29 + ~$6 shipping (300 g tub, likely over 0.5 lb) ≈ $18.1 delivered → ~$16.8 left; subscribed $31 → ~$12. Still fine.
 - **Stacks:** two products in one parcel = two $1.99 fees but one shipping charge, so stacks keep their margin (Sleep & Calm $49 → ~$29 left).
+
+## Customer Service answers (Karl, human agent, 30 Nov 2026)
+- **Manual orders work without Shopify** and without publishing: products saved in My Products (draft is fine) can be
+  ordered from Orders → Order products → Manual order. Active Pro membership needed for customer orders.
+  Help: https://help.supliful.com/en/articles/5907587-how-to-place-a-manual-order. Decision: stay with Supliful; ODF stays a backup.
+- **No CSV upload.** No public order API (Karl). Their help article "API Access" (18630091) says API access is available
+  on request on Pro/Enterprise via live chat: ask once on Pro, before building the hidden-Shopify route.
+- **Tracking:** shown in the Supliful dashboard once shipped. **Supliful sends no shipping email for manual orders**:
+  we copy the tracking number into Admin → Fulfilment, which sends our own shipped email.
+- **Claims:** damaged/defective/wrong items within 30 days of delivery; lost parcels within 30 days of the estimated
+  delivery date (https://help.supliful.com/en/articles/5415148-return-refund-replacement-policy).
+- **Holiday schedule:** none confirmed yet.
+- **Prices:** see the catalog (Explore product pricing). Samples are charged at tier 1.
+- **COAs / GMP:** in Supliful's Product Compliance Documents (Notion). Internal due diligence only: never publish them or use
+  them as marketing (so still no "GMP" / "tested" claims on the site).
+- **Insurance:** all brand holders selling Supliful products are already covered as additional insureds under Supliful's
+  policy; a specifically named additional insured comes at higher order volume. They still recommend our own policy.
