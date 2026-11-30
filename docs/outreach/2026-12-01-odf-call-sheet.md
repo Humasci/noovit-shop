@@ -44,7 +44,7 @@ For each: Supplement Facts sheet, capsule count, price per bottle.
 ## 5. Packaging and range (why we'd add ODF)
 - Packaging options beyond white HDPE: amber/glass bottles, colored caps, pouches, tubs, boxes/cartons, gummies? Costs and minimums.
 - Full catalog with Supplement Facts: which products could fill our gaps (e.g. omega-3, probiotic, vitamin D3/K2, sleep, collagen, electrolytes)?
-- Can one order mix ODF and nothing else (no split shipments with Supliful)? A customer buying from both suppliers gets two parcels: OK for us, but confirm costs.
+- A customer buying products from both suppliers gets two parcels (fine for us). Confirm the shipping cost per parcel, so we price those orders right.
 
 ## 6. Labels
 - Label template / dieline sizes for a 60/90-capsule bottle and a powder tub.
