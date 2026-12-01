@@ -1,66 +1,76 @@
 # ODF call sheet (Francisco Vallecillos, 1 Dec 2026)
 
-**Goal (owner, 1 Dec):** use **both** suppliers. Supliful stays for the launch range; ODF adds **better packaging and a
-wider range**, and is the backup if Supliful fails. Marketing matters now, so ask what ODF lets us *say* and *show*.
-Say: "We're launching with another fulfilment partner; we want to add a second supplier for new products and packaging."
+**Plan (owner, 1 Dec):** use **both** suppliers. Supliful stays for the launch range; ODF adds **a wider range, better
+packaging and stronger quality claims**, and is the backup if Supliful fails.
+**Opening line:** "We're launching Noovit with another fulfilment partner. We'd like to add ODF for new products and as a
+second supplier, so I want to understand integration, costs and what we're allowed to say about quality."
 Don't sign or pay anything on the call. Ask for everything in writing afterwards.
 
-## 1. How orders reach them (the deal-breaker)
-- Our store is a custom website (Next.js + Stripe), not Shopify or WooCommerce. How do we send orders?
-  API (ask for the documentation), ShipStation, CSV upload, or a manual order screen?
-- Is there a manual order screen for the first weeks, before an integration exists?
-- How does tracking come back to us (API, webhook, email, CSV)?
-- Their site says they send branded tracking emails: can we turn those off (we send our own)?
+## What we already know (their public price list, Nov 2026, and their "company facts" page)
+- **Integrations:** Shopify, WooCommerce, ShipStation, Amazon, and **"custom API connections for proprietary storefronts"**.
+- **Fees:** one-time setup (account, artwork proofing, store integration) + monthly subscription, waived the month after
+  $5,000+ invoiced. **Amounts not published.** 30 days' notice to cancel.
+- **Per-bottle price** by total bottles per month across the whole catalog (tier 1 = 1–199 bottles).
+- **Shipping incl. pick/pack, per parcel:** under 5 oz $6.75 DHL Ground (7–10 days) / $8.15 USPS Ground (5–7 days);
+  5–9 oz $7.40 / $8.90; 13–16 oz $9.90 / $12.65.
+- **Quality:** "sourced from NSF-certified, cGMP-compliant partner facilities and third-party tested for potency, purity and
+  safety. A source sheet showing certifications by product is available on request."
+- Branded packing slip with our logo, branded tracking email, weekly invoice every Monday.
 
-## 2. Money
-- One-time setup / onboarding fee? Does it include label proofing for 6–8 products?
-- Monthly membership for 6–8 products? Contract length? Their refund policy says 30 days' notice to cancel.
-- Price per bottle for each product below, and the shipping cost per order (1 bottle; 2 bottles; 1 tub).
-- Any per-order fee (pick/pack) on top? When is the volume discount applied?
-- Billing: weekly invoice (their site) — by card? Any deposit?
+## Cost per first order, 1 bottle: ODF vs Supliful (tier 1, DHL Ground, before card fee)
+| Product | ODF bottle | ODF delivered | Supliful delivered | Difference |
+|---|---|---|---|---|
+| Magnesium Glycinate 90 caps | $8.70 | ~$15.45 | ~$12.80 | +$2.65 |
+| Ashwagandha 60 caps (KSM-66? unknown) | $5.71 | ~$12.46 | ~$10.25 | +$2.21 |
+| CoQ10 30 caps | $8.80 | ~$15.55 | ~$11.90 | +$3.65 |
+| Platinum Turmeric 60 caps | $6.84 | ~$13.59 | ~$11.05 | +$2.54 |
+| Creatine Powder 300 g | $7.37 | ~$17.27 | ~$14.70 | +$2.57 |
+| Hydration Powder 240 g (no creatine, fruit punch) | $12.13 | ~$21.03 | ~$17.40 | different product |
+| Lion's Mane | **not in their list** (only "Mushroom 10X" blend, $5.48) | | ~$13.80 | |
+**Conclusion:** for our current range ODF costs about **$2.20–3.65 more per order**, and DHL Ground is slower (7–10 days).
+Keep the core range on Supliful. ODF earns its place with **new products** and **quality claims we can publish**.
 
-## 3. Products (compare with ours)
-For each: Supplement Facts sheet, capsule count, price per bottle.
-| Ours | Our dose | Ask about |
-|---|---|---|
-| Magnesium Sleep+ | 275 mg elemental magnesium (glycinate), 90 caps | Magnesium Glycinate 90 caps |
-| Ashwagandha Calm+ | KSM-66 600 mg + D3, B6, B12, L-arginine, maca, ginseng, shatavari, 60 caps | Is their Ashwagandha KSM-66? Dose? |
-| Lion's Mane | 1,000 mg fruiting body + mycelium, 60 caps | Do they have Lion's Mane at all? (not on their site) |
-| CoQ10 | 200 mg ubiquinone, 30 caps | CoQ10 30 caps: dose? |
-| Turmeric Complex | Platinum Turmeric: 800 mg root + 100 mg 95% extract + glucosamine/chondroitin | Is "Platinum Turmeric" the same formula? |
-| Creatine (+ Creatine for Her) | 5 g monohydrate, 281 g tub | Creatine Powder 300 g: pure monohydrate? |
-| Creatine Hydration+ | 5 g creatine + Na 1,000 mg, K 200 mg, Mg 60 mg, lemon | Hydration Powder: has creatine? flavours? |
-- **Are any of these made in the same facility as Supliful's?** (names and sizes match). If yes, our labels could move over almost unchanged.
+## Products ODF has that we don't (tier-1 bottle price)
+- **Perimenopause (fits our Perimenopause, Decoded program):** "Peri-Menopause" Brain Fog $6.40, Hormone Balance $7.71,
+  Calm Nights $6.14 (all "coming soon"); Menopause Support 90 caps $10.82; Myo + D-Chiro Inositol $5.96.
+- **Everyday core:** Omega-3 Fish Oil $9.32; Probiotic 40B $9.68; Vitamin K2/D3 $5.45; Complete Multivitamin $6.24; B-12 Complex $5.76.
+- **Trends:** NMN $6.92; Collagen Powder 563 g $19.49; Colostrum Plus Powder $10.08; Creatine + Brainberry 120 caps $11.93;
+  Magnesium Powder $9.68; Berberine $9.50 (check the dose: we rejected Supliful's for being too low).
+At our usual $29–35 these leave roughly $13–18 per first order.
 
-## 4. Quality, paperwork and what we may say (marketing)
-- FDA-registered facility, GMP and NSF certificates: can they send copies?
-- **May we use these on our site and labels, in writing?** "Made in an FDA-registered facility that follows cGMP",
-  "Made in an NSF-certified facility", "Made in the USA". Which exact wording do they approve?
-- May we **publish** their COAs (e.g. a batch COA page per product)? Supliful doesn't allow it.
-- COA per batch: available? From an independent lab?
-- Lot number and best-by date: how are they printed on our label?
-- Product liability: are brands covered as additional insureds on their policy (Supliful says theirs does)?
+## Questions, in order of importance
+**1. Orders from our site (deal-breaker)**
+- Our store is custom (Next.js + Stripe). Please send the **API documentation**: create order, cancel, tracking back (webhook?).
+- Can we place **manual orders** in your dashboard while the integration is built?
+- Can your branded tracking email be **turned off** (we send our own)? Can the packing slip show only our logo?
 
-## 5. Packaging and range (why we'd add ODF)
-- Packaging options beyond white HDPE: amber/glass bottles, colored caps, pouches, tubs, boxes/cartons, gummies? Costs and minimums.
-- Full catalog with Supplement Facts: which products could fill our gaps (e.g. omega-3, probiotic, vitamin D3/K2, sleep, collagen, electrolytes)?
-- A customer buying products from both suppliers gets two parcels (fine for us). Confirm the shipping cost per parcel, so we price those orders right.
+**2. Money**
+- Exact **setup fee** and **monthly subscription**. Does setup include label proofing for ~6 products? Minimum term?
+- Can you **waive or reduce the setup fee**, give a **first month free**, or start us at **tier 2** pricing? (ask; it's normal)
+- Is anything else charged per order beyond the bottle and the shipping table? Card processing fee on the weekly invoice?
+- Shipping: the price list says DHL 7–10 days, USPS 5–7; your facts page says 2–5 business days. Which is it?
 
-## 6. Labels
-- Label template / dieline sizes for a 60/90-capsule bottle and a powder tub.
-- File format (PDF with bleed? outlined text?), minimum text size.
-- How long does label approval take, and what does a label change cost?
+**3. What we may say (marketing: the main reason to add ODF)**
+- Please send the **certification source sheet** by product (NSF, cGMP, third-party testing).
+- **In writing:** may we say "Made in an NSF-certified, cGMP facility", "Third-party tested for potency and purity",
+  "Made in the USA"? Which exact wording do you approve, per product?
+- May we **publish COAs** (a batch COA page per product)? Supliful doesn't allow it.
 
-## 7. Speed
-- Order to ship time (site says most ship same day / 24 h). Carriers? Transit time?
-- Holiday closures in December and January.
-- Samples: cost and how fast?
+**4. Products**
+- Supplement Facts sheets for: Magnesium Glycinate, Ashwagandha (KSM-66?), CoQ10, Platinum Turmeric, Creatine Powder,
+  Omega-3, Probiotic 40B, K2/D3, Menopause Support, the three Peri-Menopause products (launch date?), Myo-Inositol, NMN.
+- Do you have, or plan, **Lion's Mane** (single ingredient, 1,000 mg+)?
+- Is "Platinum Turmeric" the same formula as Supliful's? Same facility?
 
-## Our current numbers (Supliful, for comparison; don't share unless useful)
-Delivered cost per first order ≈ product + $1.99 fulfilment + ~$5.29 shipping + 2.99%:
-Magnesium ~$12.80 · Ashwagandha ~$10.25 · Lion's Mane ~$13.80 · CoQ10 ~$11.90 · Turmeric ~$11.05 · Creatine ~$14.70.
-ODF is only worth it if it's within ~$1 of these, or brings real extras (GMP proof we can publish, faster shipping).
+**5. Packaging**
+- Options beyond white plastic bottles: amber or glass, coloured caps, pouches, cartons/boxes, gummies? Costs and minimums.
+- Label templates (dielines) for 60/90-cap bottles and tubs; file format; minimum text size; approval time.
+
+**6. Practical**
+- Holiday closures in December and January. Cost and speed of samples.
+- Product liability: are brands covered as additional insureds on your policy?
 
 ## After the call
-Ask Francisco to email: the price list, Supplement Facts sheets, label templates, the API documentation, the agreement.
-Send them to me and I'll do the side-by-side.
+Ask Francisco to email: setup and monthly fee in writing, the API documentation, the certification source sheet, the
+approved claim wording, Supplement Facts sheets, label templates, and the agreement. Send them to me for the side-by-side.
+Source: ODF public price list (Google Drive link on ondemandfulfillment.com/pricing, updated Nov 2026) and ondemandfulfillment.com/odf-facts.
