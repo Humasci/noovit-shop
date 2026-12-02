@@ -45,25 +45,31 @@ function mosaicCorner(W: number, tile: number) {
   return CORNER_TILES.map((t) => `<rect x="${x0 + t.c * step}" y="${inset + t.r * step}" width="${tile}" height="${tile}" rx="${tile * 0.16}" fill="${ORANGE}" opacity="${t.o}"/>`).join('');
 }
 
-const lineup = `data:image/png;base64,${readFileSync('public/images/lineup-5.png').toString('base64')}`; // 1600×1200, cream backdrop
+// Banner photo (owner, 2 Dec: social images must show the test kits too): the owner's bottles-and-kits photo
+// (doses corrected to 275 mg / 600 mg), cropped to the products. Shown as a rounded photo, like the homepage hero.
+const PHOTO = 'design/brand/social/source-bottles-kits.jpg'; // 1340×966
+const photo = `data:image/jpeg;base64,${readFileSync(PHOTO).toString('base64')}`;
+const PHOTO_RATIO = 1340 / 966;
 const TAGLINE = 'Evidence-led wellness.';
 const SUB = 'Supplements and at-home health tests.';
 
-// A banner: cream, logo + tagline on the left of the safe area, the bottle line-up on the right, the corner shape top-right.
+// A banner: cream, logo + tagline on the left of the safe area, the photo on the right, the corner shape top-right.
 function banner(W: number, H: number, safe: { x: number; y: number; w: number; h: number }) {
   const s = Math.min(safe.h * 0.26, safe.w * 0.075); // logo size from the safe area
   const textX = safe.x + safe.w * 0.04;
   const midY = safe.y + safe.h / 2;
-  // The line-up sits right of the text (never overlapping the tagline) and left of the corner shape.
   const textRight = textX + s * 5.3; // widest text line ("Supplements and at-home health tests.")
-  const right = Math.min(safe.x + safe.w, W * 0.86);
-  let imgH = Math.min(safe.h * 1.15, H); // the line-up can bleed a little beyond the safe height
-  if (right - textRight < imgH * (1600 / 1200) * 0.92) imgH = (right - textRight) / ((1600 / 1200) * 0.92);
-  const imgW = imgH * (1600 / 1200);
-  const imgX = right - imgW * 0.92;
-  const imgY = midY - imgH / 2;
   const tile = Math.max(10, Math.min(W * 0.022, H * 0.09));
-  const body = `<image href="${lineup}" x="${imgX}" y="${imgY}" width="${imgW}" height="${imgH}" preserveAspectRatio="xMidYMid meet"/>
+  // The photo fills the space right of the text (never under it) and stops left of the corner shape.
+  const gap = s * 0.5;
+  const right = Math.min(safe.x + safe.w, W - tile * 6.5);
+  let photoH = Math.min(safe.h * 0.98, H - 2 * Math.max(6, H * 0.05));
+  const photoW = Math.min(right - textRight - gap, photoH * PHOTO_RATIO * 1.25);
+  // Never crop into the products: when the space is narrower than the photo, shrink the photo instead.
+  if (photoW < photoH * PHOTO_RATIO) photoH = photoW / PHOTO_RATIO;
+  const photoX = right - photoW, photoY = midY - photoH / 2, r = Math.min(photoH * 0.08, 28);
+  const body = `<defs><clipPath id="ph"><rect x="${photoX}" y="${photoY}" width="${photoW}" height="${photoH}" rx="${r}"/></clipPath></defs>
+    <image href="${photo}" x="${photoX}" y="${photoY}" width="${photoW}" height="${photoH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/>
     ${mosaicCorner(W, tile)}
     ${wordmark(textX + (WM_W * s) / 2, midY - s * 0.05, s, 'print', NAVY)}
     <text x="${textX}" y="${midY + s * 0.62}" font-family="Manrope" font-weight="600" font-size="${s * 0.34}" fill="${NAVY}">${TAGLINE}</text>
