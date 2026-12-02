@@ -11,7 +11,13 @@ Don't sign or pay on the call. Ask for everything in writing.
 - **Own physician network "licensed in all 50 states"**; customer phone/SMS support; free reshipping and recollection help.
 - Custom panels ("If you want to test it, we'll build it"); blood-spot cards or Microtainer; one kit can combine formats.
 - REST API v2 + webhooks (OpenAPI spec): a Stripe-paid order on our site can create a Spot order automatically.
-- "No upfront costs", "usage-based pricing". No prices or test menu published.
+- "No upfront costs", "usage-based pricing". No prices or test menu published (checked again 2 Dec).
+- **New from their docs (2 Dec):**
+  - The customer **registers the kit on our branded portal** (Spot collects the registration data, not us).
+  - An automatic **exclusion check** (age, sex, location) approves or denies each patient.
+  - **Retail kits:** we can buy kits in bulk and stock them ourselves; **multi-purpose kits** let the customer pick the test at
+    registration. This could let ODF store kits and ship them with supplement orders (Francisco offered this).
+  - Failed collections are tracked (`collection_exception`); results arrive by webhook or in the portal.
 
 ## The 3 launch kits (ask about these first)
 1. **Iron & Nutrient Check:** ferritin, serum iron, vitamin D (25-OH), vitamin B12, folate, magnesium
@@ -52,7 +58,12 @@ Men's (total/free testosterone, SHBG, estradiol), Women's Wellness, Vitamin D al
 - Can results stay in your hosted portal at first (we store order status only, never results)?
 - Will you sign a BAA? How do you handle consent for Washington's My Health My Data Act?
 
-**7. Timing**
+**7. Retail and multi-purpose kits (new)**
+- Price per retail kit bought in bulk, minimum order, shelf life? Could our supplement fulfiller (ODF) store and ship them?
+- Multi-purpose kits: which panels can share one kit? Does the price differ by the test chosen?
+- Can we embed registration in our site with your registration token, so customers never leave noovit.com?
+
+**8. Timing**
 - How fast can 3 kits go live? Holiday closures?
 - Can we get a sample kit and a sample results report?
 
