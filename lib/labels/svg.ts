@@ -928,13 +928,17 @@ function infoPanel(p: Product, mode: FontMode, w = 190, ink = NAVY) {
 // Panels in Supliful's order: Information | Front | Supplement Facts. No barcode or LOT/EXP area (Supliful prints neither).
 export const LABEL = { trimW: 600, trimH: 225, bleed: 12.5, infoW: 190, frontW: 220, factsW: 190 };
 
-function layoutPanels(p: Product, mode: FontMode, infoInk = NAVY, factsInk = '#000') {
+// `reversed` (white facts in a hairline box): the box sits on the safe-zone line and the text 5 units inside it, so
+// the panel is 8 units narrower and shorter than on the white card (which may run into the margin: it's only colour).
+// `extraH`: spare height of a taller trim (the 2.5" bottle gives the reversed box 25 more units, inside the safe zone).
+function layoutPanels(p: Product, mode: FontMode, infoInk = NAVY, factsInk = '#000', reversed = false, extraH = 0) {
   const { trimH, factsW, infoW } = LABEL;
-  let facts = factsPanel(p, mode, factsW - 22, factsInk);
+  const fw = factsW - (reversed ? 31 : 22), fh = trimH - (reversed ? 31 - extraH : 24);
+  let facts = factsPanel(p, mode, fw, factsInk);
   let factsScale = 1;
-  for (let i = 0; i < 3 && facts.height > trimH - 24; i++) {
-    factsScale = Math.max(0.875, factsScale * ((trimH - 24) / facts.height));
-    facts = factsPanel(p, mode, (factsW - 22) / factsScale, factsInk);
+  for (let i = 0; i < 3 && facts.height > fh; i++) {
+    factsScale = Math.max(0.875, factsScale * (fh / facts.height));
+    facts = factsPanel(p, mode, fw / factsScale, factsInk);
   }
   return { facts, factsScale, info: infoPanel(p, mode, infoW - 22, infoInk) };
 }
@@ -979,7 +983,7 @@ export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boole
   // Elegant: the whole information panel sits on the product colour with white type (owner, 29 Nov); the Supplement
   // Facts stay dark on white (21 CFR 101.36(e): one colour type on a white or neutral contrasting background).
   const reversed = elegant && opts.facts === 'reversed';
-  const { facts, factsScale, info } = layoutPanels(p, mode, elegant ? '#fff' : NAVY, reversed ? '#fff' : '#000');
+  const { facts, factsScale, info } = layoutPanels(p, mode, elegant ? '#fff' : NAVY, reversed ? '#fff' : '#000', reversed, reversed ? pad * 2 : 0);
   const fx = bleed + infoW; // front panel's left edge
   const sx = fx + frontW; // facts panel's left edge
   const f = font('body', mode);
@@ -996,7 +1000,9 @@ export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boole
   <rect width="${W}" height="${H}" fill="${elegant ? labelPaper(p) : '#fff'}"/>
   <g id="content" transform="translate(0 ${n(pad)})">
   <!-- The white Facts card hugs its content (owner, 29 Nov: as little white as possible). -->
-  ${elegant ? `<rect x="${sx + 5}" y="${bleed + 5}" width="${LABEL.factsW - 10}" height="${n(Math.min(trimH - 10, facts.height * factsScale + 3))}" rx="3" ${reversed ? 'fill="none" stroke="#fff" stroke-width="0.8"' : 'fill="#fff"'}/>` : ''}
+  ${reversed
+    ? `<rect x="${sx + 10.5}" y="${n(bleed + 10.5 - pad)}" width="${LABEL.factsW - 21}" height="${n(Math.min(trimH + pad * 2 - 21, facts.height * factsScale + 2))}" rx="3" fill="none" stroke="#fff" stroke-width="0.8"/>`
+    : elegant ? `<rect x="${sx + 5}" y="${bleed + 5}" width="${LABEL.factsW - 10}" height="${n(Math.min(trimH - 10, facts.height * factsScale + 3))}" rx="3" fill="#fff"/>` : ''}
   <g id="info" transform="translate(${bleed + 12} ${bleed + 12})">${info.svg}
     <!-- Supliful prints its lot/QR code in the bottom-left corner of the info panel (seen in their editor, 29 Nov), so
          the distributor lines sit to the right of it, on three lines (7 units = 5 pt, Supliful's minimum, so no smaller).
@@ -1012,7 +1018,7 @@ export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boole
     : v2
     ? `<clipPath id="v2front-${p.slug}"><rect x="${fx}" y="0" width="${FRONT.w}" height="${H}"/></clipPath><g clip-path="url(#v2front-${p.slug})"><g id="front" transform="translate(${fx} ${bleed})">${frontPanelClinical(p, mode, bleed, { accent: 'band', color: p.color, form: 'molecule-spectrum' })}</g></g>`
     : `<g id="front" transform="translate(${fx} ${bleed})">${frontPanel(p, mode, bleed)}</g>`}
-  <g id="facts" transform="translate(${sx + 10} ${bleed + 12}) scale(${n(factsScale)})">${facts.svg}</g>
+  <g id="facts" transform="translate(${sx + (reversed ? 15 : 10)} ${n(bleed + (reversed ? 15 - pad : 12))}) scale(${n(factsScale)})">${facts.svg}</g>
   </g>
   ${guides}
 </svg>`;

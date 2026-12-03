@@ -18,7 +18,11 @@ import { fullLabelSvg, tubLabelSvg, TUB_LABEL, LABEL, labelOverflow, DEFAULT_BOT
 const RETIRED = ['niacinamide', 'odorless-garlic']; // hidden with no supplier; no label needed
 const only = process.argv.slice(2);
 const fontFiles = readdirSync('assets/fonts').filter((f) => f.endsWith('.ttf')).map((f) => `assets/fonts/${f}`);
-mkdirSync('design/labels', { recursive: true });
+// LABEL_FACTS=reversed renders the Supplement Facts in white on the label colour (owner, 3 Dec; pending Supliful's OK),
+// LABEL_OUT=<dir> writes somewhere other than design/labels.
+const FACTS = process.env.LABEL_FACTS === 'reversed' ? ('reversed' as const) : undefined;
+const OUT = process.env.LABEL_OUT || 'design/labels';
+mkdirSync(OUT, { recursive: true });
 
 // Playwright isn't a project dependency (it's only needed here, to print PDFs). Install it once with
 // `npm i -g playwright && npx playwright install chromium` if it's missing.
@@ -53,25 +57,25 @@ for (const p of SEED_PRODUCTS) {
   // Bottles: the upload file is 6" × 2.5" trim (Supliful's Magnesium Glycinate editor, 3 Dec); a 6" × 2.25" copy is
   // kept for any editor that asks for the smaller size (the CoQ10 template). Check the size each editor shows.
   const trimH = DEFAULT_BOTTLE_TRIM_H;
-  const guides = fullLabelSvg(p, { mode: 'print', guides: true, trimH });
-  writeFileSync(`design/labels/${p.slug}.svg`, fullLabelSvg(p, { mode: 'print', trimH }));
-  writeFileSync(`design/labels/${p.slug}.guides.svg`, guides);
+  const guides = fullLabelSvg(p, { mode: 'print', guides: true, trimH, facts: FACTS });
+  writeFileSync(`${OUT}/${p.slug}.svg`, fullLabelSvg(p, { mode: 'print', trimH, facts: FACTS }));
+  writeFileSync(`${OUT}/${p.slug}.guides.svg`, guides);
   const png = new Resvg(guides, { fitTo: { mode: 'width', value: 2000 }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Inter' } }).render().asPng();
-  writeFileSync(`design/labels/${p.slug}.png`, png);
+  writeFileSync(`${OUT}/${p.slug}.png`, png);
   if (p.form !== 'powder') {
-    await pdf(fullLabelSvg(p, { mode: 'print', trimH }), (LABEL.trimW + LABEL.bleed * 2) / 100, (trimH + LABEL.bleed * 2) / 100, `design/labels/${p.slug}.label.pdf`);
+    await pdf(fullLabelSvg(p, { mode: 'print', trimH, facts: FACTS }), (LABEL.trimW + LABEL.bleed * 2) / 100, (trimH + LABEL.bleed * 2) / 100, `${OUT}/${p.slug}.label.pdf`);
     const small = BOTTLE_TRIM_HEIGHTS['6x2.25'];
-    await pdf(fullLabelSvg(p, { mode: 'print', trimH: small }), (LABEL.trimW + LABEL.bleed * 2) / 100, (small + LABEL.bleed * 2) / 100, `design/labels/${p.slug}.label-6x2.25.pdf`);
+    await pdf(fullLabelSvg(p, { mode: 'print', trimH: small, facts: FACTS }), (LABEL.trimW + LABEL.bleed * 2) / 100, (small + LABEL.bleed * 2) / 100, `${OUT}/${p.slug}.label-6x2.25.pdf`);
   }
   // Powders ship in Supliful's tub: 11" × 3" label. <slug>.tub.png is the upload file (300 dpi, bleed included).
   if (p.form === 'powder') {
-    writeFileSync(`design/labels/${p.slug}.tub.svg`, tubLabelSvg(p));
+    writeFileSync(`${OUT}/${p.slug}.tub.svg`, tubLabelSvg(p, { facts: FACTS }));
     const dpi300 = ((TUB_LABEL.trimW + TUB_LABEL.bleed * 2) / 100) * 300;
     // Flattened to plain RGB at 300 dpi: Supliful asks for RGB files.
-    const tub = new Resvg(tubLabelSvg(p), { fitTo: { mode: 'width', value: dpi300 }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Inter' } }).render().asPng();
-    await sharp(tub).flatten({ background: '#ffffff' }).removeAlpha().withMetadata({ density: 300 }).png().toFile(`design/labels/${p.slug}.tub.png`);
-    await pdf(tubLabelSvg(p), (TUB_LABEL.trimW + TUB_LABEL.bleed * 2) / 100, (TUB_LABEL.trimH + TUB_LABEL.bleed * 2) / 100, `design/labels/${p.slug}.tub.pdf`);
-    writeFileSync(`design/labels/${p.slug}.tub.guides.png`, new Resvg(tubLabelSvg(p, { guides: true }), { fitTo: { mode: 'width', value: 2250 }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Inter' } }).render().asPng());
+    const tub = new Resvg(tubLabelSvg(p, { facts: FACTS }), { fitTo: { mode: 'width', value: dpi300 }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Inter' } }).render().asPng();
+    await sharp(tub).flatten({ background: '#ffffff' }).removeAlpha().withMetadata({ density: 300 }).png().toFile(`${OUT}/${p.slug}.tub.png`);
+    await pdf(tubLabelSvg(p, { facts: FACTS }), (TUB_LABEL.trimW + TUB_LABEL.bleed * 2) / 100, (TUB_LABEL.trimH + TUB_LABEL.bleed * 2) / 100, `${OUT}/${p.slug}.tub.pdf`);
+    writeFileSync(`${OUT}/${p.slug}.tub.guides.png`, new Resvg(tubLabelSvg(p, { guides: true, facts: FACTS }), { fitTo: { mode: 'width', value: 2250 }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Inter' } }).render().asPng());
   }
   const over = p.form === 'powder' ? [] : labelOverflow(p);
   console.log(p.slug + (over.length ? `  ⚠ OVERFLOW: ${over.join(', ')}` : ''));
