@@ -2,7 +2,7 @@
 
 Browser and API tests that run against a **production build** of the store, with a local Postgres (PGlite),
 PostgREST in front of it (the Supabase API shape), a fake Stripe server and fake Klaviyo. Last run 30 Oct 2026:
-phase1 47/47, phase2 60/60, aff 55/55, batch3 15/15 (re-run 21 Nov and 24 Nov 2026, same results; in cloud sessions run with `CHROMIUM_PATH=/opt/pw-browsers/chromium`).
+phase1 48/48, phase2 60/60, aff 55/55, batch3 81/81, kits 41/41 (3 Dec 2026; in cloud sessions run with `CHROMIUM_PATH=/opt/pw-browsers/chromium`).
 
 | Suite | Covers |
 |---|---|
@@ -37,7 +37,7 @@ Each suite needs a fresh database, so start and stop around every run:
 bash tests/e2e/startdb.sh                     # database only, for the build
 (set -a; . tests/e2e/test.env; set +a; npx next build)
 bash tests/e2e/stop.sh
-for s in phase1 phase2 aff batch3; do bash tests/e2e/start.sh; node tests/e2e/$s.mjs; bash tests/e2e/stop.sh; done
+for s in phase1 phase2 aff batch3 kits; do bash tests/e2e/start.sh; node tests/e2e/$s.mjs; bash tests/e2e/stop.sh; done
 ```
 Clear `.next/cache` before building if prices or catalog data look stale (the catalog is cached between builds).
 When products are added to `data/products.ts`, update the hard-coded counts in `phase1.mjs` (products, Stripe prices)

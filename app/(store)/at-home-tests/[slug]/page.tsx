@@ -14,6 +14,9 @@ import { getStoreProducts } from '@/lib/catalog/server';
 import { ProductCard } from '@/components/product/ProductCard';
 import { KIT_PAIR_NOTE, supplementsForKit, stacksForPairs } from '@/lib/test-pairings';
 
+// Re-render every 5 minutes so catalog changes (paired supplements, the bundle add-on) show without a redeploy.
+export const revalidate = 300;
+
 export function generateStaticParams() {
   return TEST_KITS.map((k) => ({ slug: k.slug }));
 }
