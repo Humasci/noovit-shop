@@ -30,6 +30,10 @@ check('heart kit lists Choose Health markers (ApoB, Lp(a), no HbA1c)', heart.inc
   check('kit for sale shows the order form with its price', (await pg.locator('button:has-text("Order kit · $130")').count()) === 1);
   check('women-only kit fixes the sex field', (await pg.locator('select[name=sex]').count()) === 0 && (await pg.textContent('form'))?.includes('Women'));
   check('excluded states are disabled', await pg.locator('select[name=state] option[value=NY]').isDisabled());
+  check('bundle add-on offered on a paired kit', (await pg.locator('[data-testid=kit-addon]').count()) === 1 && ((await pg.textContent('[data-testid=kit-addon]')) ?? '').includes('Magnesium'));
+  await pg.goto(`${base}/at-home-tests/thyroid-test`);
+  await pg.waitForSelector('button:has-text("Order kit")', { timeout: 15000 }).catch(() => null);
+  check('no add-on where pairing is deliberately absent (thyroid)', (await pg.locator('[data-testid=kit-addon]').count()) === 0);
   await pg.goto(`${base}/at-home-tests/vitamin-d-test`);
   await pg.waitForLoadState('networkidle');
   check('kit without a partner kit keeps the waiting list', (await pg.locator('button:has-text("Notify me")').count()) === 1 && (await pg.locator('button:has-text("Order kit")').count()) === 0);
@@ -98,6 +102,22 @@ await post('/api/choose-health/webhook', { orderId: 'cho-1', status: 'DELIVERED'
 check('kit delivered', still?.status === 'delivered', still);
 [kitRow] = await rest('kit_orders?checkout_session_id=eq.cs_kit&select=status,barcode');
 check('barcode saved, no results stored anywhere', kitRow?.barcode === 'BC123' && kitRow.status === 'delivered' && !Object.keys(kitRow).some((k) => /result|marker/i.test(k)), kitRow);
+
+// Test + supplement bundle: one bottle of the paired supplement, $5 off, shipped by the supplement supplier
+r = await post('/api/kits/checkout', { kit: 'cortisol-test', dob: '1985-06-01', sex: 'male', state: 'CA', consent: true, addon: 'magnesium-complex' });
+check('add-on that is not the kit’s pairing refused', r.status === 400);
+r = await post('/api/kits/checkout', { kit: 'cortisol-test', dob: '1985-06-01', sex: 'male', state: 'CA', consent: true, addon: 'ashwagandha' });
+const bundleCo = await r.json();
+const lastB = await (await fetch('http://127.0.0.1:12120/__last_checkout')).json();
+const ashwa = (await rest('products?slug=eq.ashwagandha&select=data'))[0]?.data;
+const expected = ashwa ? Math.round((ashwa.basePrice - 5) * 100) : null;
+check('bundle checkout: kit + supplement at $5 off', r.ok && bundleCo.url?.includes('cs_kit2') && lastB.metadata?.addon === 'ashwagandha' && Number(lastB.line_items?.['1']?.price_data?.unit_amount) === expected, { co: bundleCo, li: lastB.line_items, expected });
+const p2 = JSON.stringify({ id: 'evt_kit2', object: 'event', type: 'checkout.session.completed', data: { object: { id: 'cs_kit2' } }, api_version: '2025-11-17.clover', created: 1 });
+await fetch(`${base}/api/stripe/webhook`, { method: 'POST', headers: { 'stripe-signature': st.webhooks.generateTestHeaderString({ payload: p2, secret: 'whsec_test_secret' }) }, body: p2 });
+await new Promise((res) => setTimeout(res, 800));
+const [bOrder] = await rest('orders?email=eq.bundle@example.com&select=order_items(product_slug),fulfilments(supplier,status)');
+const sups = (bOrder?.fulfilments ?? []).map((f) => `${f.supplier}:${f.status}`).sort();
+check('bundle order: kit to Choose Health, bottle queued for the supplement supplier', bOrder?.order_items?.length === 2 && sups.length === 2 && sups.includes('choose-health:submitted') && sups.some((x) => /:queued$/.test(x) && !x.startsWith('choose-health')), { items: bOrder?.order_items, sups });
 
 // Admin: kits never go into the Supliful export
 {

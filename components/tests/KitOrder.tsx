@@ -7,11 +7,12 @@ import { Lock } from 'lucide-react';
 import { useStoreConfig } from '@/components/store/StoreConfig';
 import { TestsWaitlist } from '@/components/tests/TestsWaitlist';
 import { US_STATES } from '@/lib/kits/config';
+import type { KitAddon } from '@/lib/kits/bundle';
 
 // Kit page buy box (3 Dec 2026): the order form once kits are on sale, otherwise the waiting list. The lab needs date of
 // birth and sex (for reference ranges) and the ship-to state (some states can't be served). No analytics events here:
 // kit pages are health pages (lib/tests isSensitivePath).
-export function KitOrder({ kit, name, price, sex, excluded }: { kit: string; name: string; price?: number; sex?: 'female' | 'male'; excluded: string[] }) {
+export function KitOrder({ kit, name, price, sex, excluded, addon }: { kit: string; name: string; price?: number; sex?: 'female' | 'male'; excluded: string[]; addon?: KitAddon | null }) {
   const { kitsOpen } = useStoreConfig();
   const [busy, setBusy] = useState(false);
   if (!kitsOpen || !price) return <TestsWaitlist kit={kit} />;
@@ -26,7 +27,7 @@ export function KitOrder({ kit, name, price, sex, excluded }: { kit: string; nam
         const res = await fetch('/api/kits/checkout', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ kit, dob: f.get('dob'), sex: sex ?? f.get('sex'), state: f.get('state'), consent: f.get('consent') === 'on' }),
+          body: JSON.stringify({ kit, dob: f.get('dob'), sex: sex ?? f.get('sex'), state: f.get('state'), consent: f.get('consent') === 'on', addon: f.get('addon') === 'on' ? addon?.slug : undefined }),
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.url) {
@@ -72,6 +73,16 @@ export function KitOrder({ kit, name, price, sex, excluded }: { kit: string; nam
           </select>
         </label>
       </div>
+
+      {addon && (
+        <label className="mt-4 flex items-start gap-3 rounded-2xl bg-[var(--color-soft)] p-3 text-sm" data-testid="kit-addon">
+          <input name="addon" type="checkbox" className="mt-1" />
+          <span>
+            <b>Add {addon.name}</b> (1 bottle) for <b>${addon.price}</b> <span className="text-[var(--color-muted)] line-through">${addon.regular}</span>
+            <span className="block text-xs text-[var(--color-muted)]">Test-and-supplement price. It ships separately from our supplement partner.</span>
+          </span>
+        </label>
+      )}
 
       <label className="mt-4 flex items-start gap-2 text-xs text-[var(--color-ink)]/80">
         <input name="consent" type="checkbox" required className="mt-0.5" />

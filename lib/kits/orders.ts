@@ -33,7 +33,7 @@ export async function attachKitOrder(kitOrderId: string, orderId: string, email:
     patch.error = excluded
       ? `Shipping state ${state} can't be served by the lab partner: refund the customer.`
       : `Shipping state ${state} differs from the state given before checkout (${row.state}): check eligibility before placing.`;
-    await db().from('fulfilments').update({ error: patch.error }).eq('order_id', orderId);
+    await db().from('fulfilments').update({ error: patch.error }).eq('order_id', orderId).eq('supplier', KIT_SUPPLIER);
   }
   await db().from('kit_orders').update(patch).eq('id', kitOrderId);
   return patch.status as string;
@@ -55,7 +55,7 @@ export async function placeKitOrder(kitOrderId: string): Promise<'placed' | 'man
   const a = o?.shipping_address;
   const fail = async (message: string) => {
     await db().from('kit_orders').update({ status: 'failed', error: message, updated_at: new Date().toISOString() }).eq('id', kitOrderId);
-    if (k.order_id) await db().from('fulfilments').update({ status: 'failed', error: message }).eq('order_id', k.order_id);
+    if (k.order_id) await db().from('fulfilments').update({ status: 'failed', error: message }).eq('order_id', k.order_id).eq('supplier', KIT_SUPPLIER);
   };
   try {
     if (!o || !a?.line1 || !a.city || !a.state || !a.postal_code) throw new Error('The order has no complete shipping address');
@@ -78,7 +78,7 @@ export async function placeKitOrder(kitOrderId: string): Promise<'placed' | 'man
     // The partner now holds the date of birth; we don't keep it.
     await db().from('kit_orders').update({ partner_order_id: partnerOrderId, status: 'submitted', dob: null, error: null, submitted_at: now, updated_at: now }).eq('id', kitOrderId);
     if (k.order_id) {
-      await db().from('fulfilments').update({ status: 'submitted', supplier_order_ref: partnerOrderId, error: null, submitted_at: now }).eq('order_id', k.order_id);
+      await db().from('fulfilments').update({ status: 'submitted', supplier_order_ref: partnerOrderId, error: null, submitted_at: now }).eq('order_id', k.order_id).eq('supplier', KIT_SUPPLIER);
       await db().from('orders').update({ status: 'fulfilling' }).eq('id', k.order_id).eq('status', 'paid');
     }
     return 'placed';
@@ -115,7 +115,7 @@ export async function handlePartnerEvent(raw: Record<string, unknown>) {
   const now = new Date().toISOString();
   if (barcode && !k.barcode) await db().from('kit_orders').update({ barcode, updated_at: now }).eq('id', k.id);
 
-  const { data: f } = await db().from('fulfilments').select('id, status, tracking_number').eq('order_id', k.order_id).maybeSingle();
+  const { data: f } = await db().from('fulfilments').select('id, status, tracking_number').eq('order_id', k.order_id).eq('supplier', KIT_SUPPLIER).maybeSingle();
   // The sample's return trip has its own tracking number: never let it overwrite the kit's outbound status.
   const outbound = !f?.tracking_number || !trackingNumber || f.tracking_number === trackingNumber;
 

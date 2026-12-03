@@ -1,4 +1,5 @@
 import { Product } from '@/types';
+import { findKit } from '@/lib/tests';
 
 export interface OrderLine {
   product_slug: string;
@@ -18,7 +19,8 @@ export interface ShipLine {
 // What the supplier actually ships: bundles become their component products.
 export function shipLines(items: OrderLine[], catalog: Product[], currentSku: Map<string, string | null>): ShipLine[] {
   const bySlug = new Map(catalog.map((p) => [p.slug, p]));
-  return items.flatMap((i) => {
+  // Test kits ship from the lab partner, never from the supplement supplier.
+  return items.filter((i) => !findKit(i.product_slug)).flatMap((i) => {
     const bundle = bySlug.get(i.product_slug)?.bundleItems;
     if (!bundle?.length) {
       return [{ name: i.product_name, sku: i.supplier_sku ?? currentSku.get(i.product_slug) ?? null, units: i.bottles * i.quantity }];

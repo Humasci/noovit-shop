@@ -199,10 +199,13 @@ export async function handleCheckoutCompleted(sessionId: string) {
   // At-home test kits (3 Dec): one inline-priced line, described by the session metadata (lib/kits).
   const kit = session.metadata?.kind === 'kit' ? findKit(session.metadata.kit ?? '') : undefined;
   const catalog = kit ? [] : await getCatalog();
+  // Kit sessions: line 1 is the kit; line 2 (optional) is the bundle's supplement bottle, shipped by the supplement supplier.
+  const addonProduct = kit && session.metadata?.addon ? findProduct(await getCatalog(), session.metadata.addon) : undefined;
   const items: ItemRow[] = kit
-    ? lineItems.data.slice(0, 1).map((li) => ({
-        product_slug: kit.slug, product_name: kit.name, purchase_mode: 'one-time' as const, bottles: 1, frequency_days: null,
-        unit_amount_cents: li.price?.unit_amount ?? session.amount_subtotal ?? 0, quantity: 1, stripe_price_id: li.price?.id ?? 'inline',
+    ? lineItems.data.slice(0, addonProduct ? 2 : 1).map((li, n) => ({
+        product_slug: n === 0 ? kit.slug : addonProduct!.slug, product_name: n === 0 ? kit.name : addonProduct!.name,
+        purchase_mode: 'one-time' as const, bottles: 1, frequency_days: null,
+        unit_amount_cents: li.price?.unit_amount ?? 0, quantity: 1, stripe_price_id: li.price?.id ?? 'inline',
       }))
     : lineItems.data.map((li) => itemFromPrice(catalog, li.price!, li.quantity ?? 1, li.price?.unit_amount ?? 0));
 
@@ -229,6 +232,9 @@ export async function handleCheckoutCompleted(sessionId: string) {
   });
 
   // Kit orders: link the pre-checkout details, then place the kit with the lab partner (or leave it for Admin).
+  if (orderId && kit && addonProduct) {
+    await db().from('fulfilments').insert({ order_id: orderId, supplier: fulfilmentSupplier(), status: 'queued' });
+  }
   if (orderId && kit && session.metadata?.kit_order) {
     try {
       const status = await attachKitOrder(session.metadata.kit_order, orderId, email, ship?.address?.state ?? null);

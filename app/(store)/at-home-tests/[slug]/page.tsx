@@ -5,6 +5,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { TEST_KITS, findKit, categoryColor, kitForSale } from '@/lib/tests';
 import { KitOrder, KitBadge, KitLabNote } from '@/components/tests/KitOrder';
 import { kitExcludedStates } from '@/lib/kits/config';
+import { kitAddon } from '@/lib/kits/bundle';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { pageLd } from '@/lib/structured-data';
 import { Reveal } from '@/components/ui/Reveal';
@@ -56,7 +57,7 @@ export default async function TestKitPage({ params }: { params: Promise<{ slug: 
             <h1 className="mt-4 max-w-2xl text-balance text-4xl text-[var(--color-navy)] md:text-5xl">{k.name}</h1>
             <p className="mt-4 max-w-xl text-lg text-[var(--color-ink)]/80">{k.intro}</p>
             <KitLabNote forSale={forSale} pets={k.pets} />
-            <KitOrder kit={k.slug} name={k.name} price={forSale ? k.price : undefined} sex={k.sex} excluded={kitExcludedStates()} />
+            <KitOrder kit={k.slug} name={k.name} price={forSale ? k.price : undefined} sex={k.sex} excluded={kitExcludedStates()} addon={forSale ? kitAddon(k.slug, catalog) : null} />
           </div>
           <div className="relative pt-8">
             <div className="absolute left-0 top-0 flex h-9 items-center rounded-t-2xl px-5 text-[11px] font-semibold uppercase tracking-wider text-white" style={{ background: categoryColor(k.category) }}>Test panel</div>

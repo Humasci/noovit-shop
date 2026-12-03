@@ -8,6 +8,8 @@ import { findKit, kitForSale } from '@/lib/tests';
 import { kitsEnabled, kitExcludedStates, ageOn, US_STATES } from '@/lib/kits/config';
 import { ACCOUNT_COOKIE, CHECKOUT_COOKIE, emailFromSession } from '@/lib/account/session';
 import { testPath } from '@/lib/urls';
+import { loadCatalog } from '@/lib/catalog/server';
+import { kitAddon } from '@/lib/kits/bundle';
 
 const CHECKOUT_TTL_SECONDS = 2 * 60 * 60;
 const STATES = new Set(US_STATES.map(([code]) => code));
@@ -51,16 +53,26 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Could not start checkout. Please try again.' }, { status: 502 });
   }
 
+  // Optional supplement add-on (lib/kits/bundle.ts): priced here, never from the browser.
+  const addon = body?.addon ? kitAddon(kit.slug, await loadCatalog()) : null;
+  if (body?.addon && (!addon || addon.slug !== body.addon)) {
+    await db().from('kit_orders').delete().eq('id', row.id);
+    return NextResponse.json({ error: 'That add-on isn\u2019t available. Please reload the page.' }, { status: 400 });
+  }
+
   const origin = process.env.NEXT_PUBLIC_SITE_URL || req.nextUrl.origin;
   const params: Stripe.Checkout.SessionCreateParams = {
     mode: 'payment',
-    line_items: [{ quantity: 1, price_data: { currency: 'usd', unit_amount: kit.price * 100, product_data: { name: `${kit.name} (at-home test kit)` } } }],
+    line_items: [
+      { quantity: 1, price_data: { currency: 'usd', unit_amount: kit.price * 100, product_data: { name: `${kit.name} (at-home test kit)` } } },
+      ...(addon ? [{ quantity: 1, price_data: { currency: 'usd', unit_amount: Math.round(addon.price * 100), product_data: { name: `${addon.name} (1 bottle, test bundle price)` } } }] : []),
+    ],
     shipping_address_collection: { allowed_countries: ['US'] },
     phone_number_collection: { enabled: true }, // the lab partner needs it for shipping and support
     customer_creation: 'always',
     success_url: `${origin}/api/account/after-checkout?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}${testPath(kit.slug)}`,
-    metadata: { kind: 'kit', kit: kit.slug, kit_order: row.id, age_confirmed: 'true' },
+    metadata: { kind: 'kit', kit: kit.slug, kit_order: row.id, age_confirmed: 'true', ...(addon ? { addon: addon.slug } : {}) },
     payment_intent_data: { description: 'Noovit at-home test kit' }, // never the test name on card statements or receipts' summary
     expires_at: Math.floor(Date.now() / 1000) + CHECKOUT_TTL_SECONDS,
   };

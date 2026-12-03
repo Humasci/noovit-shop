@@ -161,14 +161,19 @@ http.createServer((req, res) => {
       LAST_CHECKOUT = { customer: f.customer ?? null, customer_email: f.customer_email ?? null, customer_update: f.customer_update ?? null, customer_creation: f.customer_creation ?? null, success_url: f.success_url, metadata: f.metadata ?? {}, line_items: f.line_items ?? null, payment_intent_data: f.payment_intent_data ?? null };
       // Test kits: a separate session (cs_kit) with one inline-priced line, so kit tests don't collide with cs_new.
       if (f.metadata?.kind === 'kit') {
-        const amount = Number(f.line_items?.['0']?.price_data?.unit_amount ?? 0);
-        SESSIONS.cs_kit = session('cs_kit', 'payment', {
-          customer: null, customer_details: { email: 'kit@example.com', name: 'Kim Tester', phone: '+15125550100' },
-          metadata: f.metadata, payment_intent: 'pi_kit', amount_subtotal: amount, amount_total: amount,
+        const id = f.metadata.addon ? 'cs_kit2' : 'cs_kit';
+        const lines = Object.values(f.line_items ?? {}).map((l, n) => {
+          const a = Number(l.price_data?.unit_amount ?? 0);
+          return { id: `li_${id}_${n}`, object: 'item', quantity: 1, description: l.price_data?.product_data?.name ?? 'kit', amount_total: a, price: { id: `price_inline_${n}`, object: 'price', unit_amount: a, currency: 'usd', metadata: {}, recurring: null, product: 'prod_inline' } };
+        });
+        const amount = lines.reduce((t, l) => t + l.amount_total, 0);
+        SESSIONS[id] = session(id, 'payment', {
+          customer: null, customer_details: { email: id === 'cs_kit' ? 'kit@example.com' : 'bundle@example.com', name: 'Kim Tester', phone: '+15125550100' },
+          metadata: f.metadata, payment_intent: `pi_${id}`, amount_subtotal: amount, amount_total: amount,
           total_details: { amount_discount: 0, amount_tax: 0, amount_shipping: 0 },
         });
-        LINES.cs_kit = [{ id: 'li_kit', object: 'item', quantity: 1, description: 'kit', amount_total: amount, price: { id: 'price_inline_kit', object: 'price', unit_amount: amount, currency: 'usd', metadata: {}, recurring: null, product: 'prod_inline' } }];
-        return send(200, { id: 'cs_kit', object: 'checkout.session', url: 'https://checkout.stripe.com/c/pay/cs_kit' });
+        LINES[id] = lines;
+        return send(200, { id, object: 'checkout.session', url: `https://checkout.stripe.com/c/pay/${id}` });
       }
       const sub = f.mode === 'subscription';
       const discounts = f.discounts ? Object.values(f.discounts).map((d) => ({ coupon: d.coupon ?? null, promotion_code: d.promotion_code ?? null })) : [];

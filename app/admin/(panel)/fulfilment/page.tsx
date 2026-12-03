@@ -8,6 +8,7 @@ import { shipLines } from '@/lib/orders/fulfilment';
 import { CopyBlock } from '@/components/admin/CopyBlock';
 import { markQueuedSubmitted, sendKitToPartner } from '@/app/admin/actions';
 import { KIT_SUPPLIER } from '@/lib/kits/orders';
+import { findKit } from '@/lib/tests';
 import { chooseHealthConfigured } from '@/lib/kits/choose-health';
 import { FulfilmentForm, FulfilmentRow } from '@/components/admin/FulfilmentForm';
 import { Badge, Card, FilterLinks, Flash, NotConfigured, PageTitle, btnSm, btnSmOutline, dateTime } from '@/components/admin/ui';
@@ -101,7 +102,7 @@ export default async function FulfilmentPage({ searchParams }: { searchParams: P
                   return (
                     <div className="mb-3 space-y-2 text-sm">
                       <p>
-                        1 × {o.order_items[0]?.product_name ?? 'Test kit'} <span className="text-[var(--color-muted)]">→ Choose Health: <b>{kit?.partner_product ?? 'unknown kit'}</b></span>
+                        1 × {o.order_items.find((i) => findKit(i.product_slug))?.product_name ?? 'Test kit'} <span className="text-[var(--color-muted)]">→ Choose Health: <b>{kit?.partner_product ?? 'unknown kit'}</b></span>
                       </p>
                       {kit?.error && <p className="text-red-600">{kit.error}</p>}
                       {f.status !== 'submitted' && kit?.dob && (
