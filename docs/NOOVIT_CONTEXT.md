@@ -1,6 +1,6 @@
 # Noovit: brand context (copy into any AI tool)
 
-_Updated 3 Dec 2026. Paste this whole file at the start of a chat in Gemini, ChatGPT, Search Atlas or any other tool,
+_Updated 3 Dec 2026 (kits added). Paste this whole file at the start of a chat in Gemini, ChatGPT, Search Atlas or any other tool,
 so it writes and designs like Noovit. Internal details (accounts, keys, suppliers' costs) are deliberately left out._
 
 ## Who we are
@@ -25,7 +25,13 @@ so it writes and designs like Noovit. Internal details (accounts, keys, supplier
 | Creatine | 5 g creatine monohydrate per scoop, 281 g tub (50 servings), unflavored; 18+ | $34 |
 | Creatine for Her | the same creatine, own label and guidance for women | $34 |
 Stacks: Sleep & Calm $52, Strength $56, Focus $57, Calm & Focus $55. Subscribe or 3-pack: $5 off; 6-pack: $10 off.
-At-home tests (coming soon, prices not final): Perimenopause Check, Stress Check, Thyroid Check first; more later.
+**At-home tests** (lab partner Choose Health: finger-prick sample at home, CLIA-certified, CAP-accredited US labs,
+clinician review, results online usually 3–5 business days after the lab gets the sample; we never see results; adults
+18+, not NY/NJ/RI). Planned prices, on sale once the partner is confirmed: Perimenopause Check $130 (FSH, LH, estradiol,
+progesterone, TSH) · Stress Check $109 (cortisol, DHEA-S) · Thyroid Check $125 (TSH, free T3, free T4, TPO antibodies).
+Next: Heart & Metabolic $119, Men's Health $135, Women's Wellness $179, Kidney $99, Liver $99, Egg Reserve (AMH) $150.
+Until then every kit page has a waiting list. Test + supplement bundle: the paired supplement at $5 off (Perimenopause →
+Magnesium Sleep+, Stress → Ashwagandha Calm+). Tests are wellness screens, never a diagnosis.
 
 ## Tone of voice
 - A smart friend who works in nutrition science: clear, honest, specific, calm, warm, a bit nerdy. Never a guru.
@@ -42,6 +48,7 @@ At-home tests (coming soon, prices not final): Perimenopause Check, Stress Check
 - No drug comparisons, weight-loss promises, before/after photos, fake reviews, or fake "was" prices ("launch price" only).
 - Paid or gifted creators: #ad. AI-generated people, voices or video: labeled as AI.
 - Tests: never interpret anyone's results; never imply the reader has a condition; "share your results with your doctor".
+  Never use which test someone bought or viewed for ads or retargeting; no STI test promotion.
 - Safety notes: pregnancy or breastfeeding (talk to your doctor or midwife), medication (ashwagandha, magnesium),
   creatine 18+ and not with kidney disease, Turmeric Complex contains shellfish, magnesium from supplements ≤ 350 mg a day.
 

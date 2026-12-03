@@ -33,7 +33,12 @@ Read this first. It is the standing context for any session working on this repo
   (`lib/orders/ingest.ts`) → `lib/kits/orders.ts` (`placeKitOrder` via `lib/kits/choose-health.ts`, DOB cleared after
   hand-over; manual mode in Admin → Fulfilment) → `/api/choose-health/webhook` (x-api-key; shipping only, lab results
   dropped). Kits excluded from the Supliful CSV and from Klaviyo. Hidden kits redirect (`HIDDEN_KITS` in `lib/urls.ts`).
-  Tests: `tests/e2e/kits.mjs` (fake Choose Health in fake-stripe.mjs).
+  Tests: `tests/e2e/kits.mjs` (fake Choose Health in fake-stripe.mjs). Bundle add-on (`lib/kits/bundle.ts`): the kit's first
+  active paired supplement, 1 bottle, $5 off, as a second inline line; ships as its own Supliful fulfilment (`shipLines`
+  skips kit items). Kit purchases never reach analytics/ads (success page skips PurchaseTracker and Google Customer
+  Reviews), Klaviyo or the Supliful export. Policies (delivery, privacy, health data, terms) and FAQs cover kits:
+  cancel for a refund until shipped; no return once shipped; replacement if the lab can't analyze the sample.
+  FDA structure/function notification draft: `docs/FDA_STRUCTURE_FUNCTION_NOTIFICATION.md` (file within 30 days of first sale).
 
 ## Product decisions (keep consistent everywhere)
 - **Core range:** Magnesium Sleep+ (275 mg elemental as glycinate, 90 caps), Ashwagandha Calm+ (KSM-66 600 mg),
