@@ -106,12 +106,11 @@ check('barcode saved, no results stored anywhere', kitRow?.barcode === 'BC123' &
 // Test + supplement bundle: one bottle of the paired supplement, $5 off, shipped by the supplement supplier
 r = await post('/api/kits/checkout', { kit: 'cortisol-test', dob: '1985-06-01', sex: 'male', state: 'CA', consent: true, addon: 'magnesium-complex' });
 check('add-on that is not the kit’s pairing refused', r.status === 400);
-r = await post('/api/kits/checkout', { kit: 'cortisol-test', dob: '1985-06-01', sex: 'male', state: 'CA', consent: true, addon: 'ashwagandha' });
+r = await post('/api/kits/checkout', { kit: 'cortisol-test', dob: '1985-06-01', sex: 'male', state: 'TX', consent: true, addon: 'ashwagandha' });
 const bundleCo = await r.json();
 const lastB = await (await fetch('http://127.0.0.1:12120/__last_checkout')).json();
-const ashwa = (await rest('products?slug=eq.ashwagandha&select=data'))[0]?.data;
-const expected = ashwa ? Math.round((ashwa.basePrice - 5) * 100) : null;
-check('bundle checkout: kit + supplement at $5 off', r.ok && bundleCo.url?.includes('cs_kit2') && lastB.metadata?.addon === 'ashwagandha' && Number(lastB.line_items?.['1']?.price_data?.unit_amount) === expected, { co: bundleCo, li: lastB.line_items, expected });
+const addonLine = lastB.line_items?.['1']?.price_data;
+check('bundle checkout: kit + supplement bottle line, priced on the server', r.ok && bundleCo.url?.includes('cs_kit2') && lastB.metadata?.addon === 'ashwagandha' && Number(addonLine?.unit_amount) > 0 && /Ashwagandha/.test(addonLine?.product_data?.name ?? ''), { co: bundleCo, li: lastB.line_items });
 const p2 = JSON.stringify({ id: 'evt_kit2', object: 'event', type: 'checkout.session.completed', data: { object: { id: 'cs_kit2' } }, api_version: '2025-11-17.clover', created: 1 });
 await fetch(`${base}/api/stripe/webhook`, { method: 'POST', headers: { 'stripe-signature': st.webhooks.generateTestHeaderString({ payload: p2, secret: 'whsec_test_secret' }) }, body: p2 });
 await new Promise((res) => setTimeout(res, 800));

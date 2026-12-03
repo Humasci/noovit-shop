@@ -51,7 +51,7 @@ export const toFeedItem = (p: Product): FeedItem => ({
   // Facts only, no benefit line (29 Nov): Google Merchant Center's automated "misleading health claims" check flagged
   // structure/function wording such as "healthy inflammatory response", "heart health" and "nerve health". Those claims
   // are legal on the label and site (with the FDA disclaimer), but shopping ads show no disclaimer, so feeds skip them.
-  description: p.description.slice(0, 5000),
+  description: (p.description || p.tagline || p.name).slice(0, 5000),
   link: productUrl(p),
   image: productImageUrl(p),
   // Fact images, label close-up and Supplement Facts as extra images (Shopping shows them in the product panel).
