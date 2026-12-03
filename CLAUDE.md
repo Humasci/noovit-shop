@@ -22,8 +22,9 @@ Read this first. It is the standing context for any session working on this repo
   Pets need another supplier (none found that dropships; see the pets plan in the TODO).
 - **At-home test lab (status 3 Dec):** **Choose Health approved us as a retailer** (dropship store; costs e.g. Female
   Hormone without testosterone $100, Adrenal/cortisol $80, Thyroid $95, Cardiovascular $90; no iron/ferritin test).
-  Proposed launch kits: Perimenopause $129, Stress $109, Thyroid $129 (Heart only if its markers beat Everlywell's $99
-  test); Iron & Nutrient waits for another lab. To confirm: marker lists, what the cost includes, white-label, states,
+  Kit prices (owner, 3 Dec: at least $15 net per kit after the $10 shipping and Stripe fee): Perimenopause $130,
+  Stress $109, Thyroid $125, Heart & Metabolic $119 (ApoB, Lp(a), hs-CRP), Men's Health $135 (includes PSA), Women's
+  Wellness $179, Kidney $99, Liver $99, Egg Reserve (AMH) $150. Iron & Nutrient waits for another lab (custom panels need 50 kits). To confirm: marker lists, what the cost includes, white-label, states,
   API. Spot missed the 2 Dec call (email sent); IHD silent (deadline 5 Dec); SiPhox Provider Program not suitable
   ($150–170/kit, we'd report results, $1M insurances). Kits never interpret or store results.
 
