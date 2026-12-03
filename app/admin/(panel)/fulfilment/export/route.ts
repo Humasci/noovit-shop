@@ -26,6 +26,7 @@ export async function GET() {
       .from('fulfilments')
       .select('id, orders(order_number, created_at, email, shipping_name, shipping_address, order_items(product_slug, product_name, supplier_sku, bottles, quantity))')
       .eq('status', 'queued')
+      .neq('supplier', 'choose-health') // test kits are placed with the lab partner, never in the Supliful export
       .order('created_at', { ascending: true })
       .range(from, from + PAGE - 1);
     if (error) return new NextResponse(error.message, { status: 500 });

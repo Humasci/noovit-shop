@@ -2,8 +2,9 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowRight, Check } from 'lucide-react';
-import { TEST_KITS, findKit, categoryColor } from '@/lib/tests';
-import { TestsWaitlist } from '@/components/tests/TestsWaitlist';
+import { TEST_KITS, findKit, categoryColor, kitForSale } from '@/lib/tests';
+import { KitOrder, KitBadge, KitLabNote } from '@/components/tests/KitOrder';
+import { kitExcludedStates } from '@/lib/kits/config';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { pageLd } from '@/lib/structured-data';
 import { Reveal } from '@/components/ui/Reveal';
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function TestKitPage({ params }: { params: Promise<{ slug: string }> }) {
   const k = findKit((await params).slug);
   if (!k) notFound();
+  const forSale = kitForSale(k);
   const catalog = await getStoreProducts();
   const single = supplementsForKit(k.slug).map((s) => catalog.find((p) => p.slug === s && p.status === 'active')).filter((p) => p !== undefined);
   const audience = k.category === 'womens' || k.slug === 'iron-test' ? 'female' : k.category === 'mens' ? 'male' : null;
@@ -35,8 +37,8 @@ export default async function TestKitPage({ params }: { params: Promise<{ slug: 
         'Order online. Your kit ships free, in plain packaging.',
         `Collect your sample at home: ${k.collection.replace(/,? at home/i, '').toLowerCase()}. It takes a few minutes, with step-by-step instructions in the box.`,
         'Post it back the same day in the prepaid return envelope.',
-        'Our US lab partner analyzes your sample.',
-        'Your results arrive online, usually a few days after the lab receives your sample, with each marker explained. Share them with your doctor.',
+        'A licensed clinician reviews your order, and a CLIA-certified, CAP-accredited US lab analyzes your sample.',
+        'Your results arrive online, usually 3–5 business days after the lab receives your sample, with each marker explained. Share them with your doctor.',
       ];
   return (
     <>
@@ -49,11 +51,11 @@ export default async function TestKitPage({ params }: { params: Promise<{ slug: 
             <nav className="mb-5 text-xs text-[var(--color-muted)]">
               <Link href="/">Home</Link> / <Link href={k.pets ? '/pets' : '/at-home-tests'}>{k.pets ? 'Noovit Pets' : 'At-home tests'}</Link> / <span className="text-[var(--color-ink)]">{k.name}</span>
             </nav>
-            <span className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-navy)]">Coming soon</span>
+            <KitBadge forSale={forSale} />
             <h1 className="mt-4 max-w-2xl text-balance text-4xl text-[var(--color-navy)] md:text-5xl">{k.name}</h1>
             <p className="mt-4 max-w-xl text-lg text-[var(--color-ink)]/80">{k.intro}</p>
-            <p className="mt-6 max-w-xl text-[var(--color-ink)]/80">We&apos;re finalizing our {k.pets ? 'testing partners' : 'US lab partner'}. Join the list and we&apos;ll email you when it&apos;s ready.</p>
-            <TestsWaitlist kit={k.slug} />
+            <KitLabNote forSale={forSale} pets={k.pets} />
+            <KitOrder kit={k.slug} name={k.name} price={forSale ? k.price : undefined} sex={k.sex} excluded={kitExcludedStates()} />
           </div>
           <div className="relative pt-8">
             <div className="absolute left-0 top-0 flex h-9 items-center rounded-t-2xl px-5 text-[11px] font-semibold uppercase tracking-wider text-white" style={{ background: categoryColor(k.category) }}>Test panel</div>
@@ -70,7 +72,7 @@ export default async function TestKitPage({ params }: { params: Promise<{ slug: 
               </ol>
               <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-2">
                 <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">Sample</dt><dd className="mt-1 font-semibold">{k.collection}</dd></div>
-                <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">Results</dt><dd className="mt-1 font-semibold">{k.pets ? 'Read at home, to share with your vet' : 'Online (details at launch)'}</dd></div>
+                <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">Results</dt><dd className="mt-1 font-semibold">{k.pets ? 'Read at home, to share with your vet' : 'Online, usually 3–5 business days after the lab gets your sample'}</dd></div>
                 <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">Shipping</dt><dd className="mt-1 font-semibold">{k.pets ? 'Free' : 'Free, with a prepaid return'}</dd></div>
                 <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">Who it&apos;s for</dt><dd className="mt-1 font-semibold">{k.pets ? 'Dogs and cats' : 'Adults 18+'}</dd></div>
               </dl>
@@ -82,7 +84,6 @@ export default async function TestKitPage({ params }: { params: Promise<{ slug: 
       <section className="border-b border-[var(--color-line)] bg-white">
         <div className="container px-6 py-12">
           <h2 className="text-3xl md:text-4xl">How it works</h2>
-          {!k.pets && <p className="mt-2 text-sm text-[var(--color-muted)]">Coming soon: join the list above and we&apos;ll email you the day kits open.</p>}
           <ol className={`mt-8 grid gap-4 sm:grid-cols-2 ${steps.length > 3 ? 'lg:grid-cols-5' : 'lg:grid-cols-3'}`}>
             {steps.map((s, i) => (
               <li key={s} className="relative rounded-3xl border border-[var(--color-line)] bg-[var(--color-soft)] p-6">

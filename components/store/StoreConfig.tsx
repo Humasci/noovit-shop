@@ -8,6 +8,7 @@ export interface StoreConfig {
   popup: { headline: string; text: string } | null;
   placeholders: boolean; // show labelled placeholder trust content (pre-launch guide)
   ordersOpen: boolean; // false = "coming soon" mode: no add-to-cart, "Notify me" instead
+  kitsEnabled?: boolean; // KITS_OPEN: at-home test kits on sale (still subject to ordersOpen / preview)
 }
 
 const Ctx = createContext<StoreConfig>({ autoDiscount: null, popup: null, placeholders: false, ordersOpen: true });
@@ -21,5 +22,6 @@ const hasPreviewHint = () => document.cookie.split('; ').some((c) => c === `${SH
 export const useStoreConfig = () => {
   const config = useContext(Ctx);
   const preview = useSyncExternalStore(noop, hasPreviewHint, () => false);
-  return preview && !config.ordersOpen ? { ...config, ordersOpen: true } : config;
+  const ordersOpen = config.ordersOpen || preview;
+  return { ...config, ordersOpen, kitsOpen: Boolean(config.kitsEnabled) && ordersOpen };
 };

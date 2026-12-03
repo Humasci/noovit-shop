@@ -1,0 +1,72 @@
+import 'server-only';
+
+// Choose Health retailer API (OpenAPI 3.1, v1.2; see docs/research/CHOOSE_HEALTH_INTEGRATION_2026-12-03.md). Auth is an
+// `x-api-key` header; the same key arrives on their webhooks. Configure CHOOSE_HEALTH_API_URL (production base URL from
+// their sales team; the integration sandbox is https://dev-api-int.choosehealth.io/external) and CHOOSE_HEALTH_API_KEY.
+// We only create customers and dropship orders and read order status. Lab results are never requested.
+
+const base = () => (process.env.CHOOSE_HEALTH_API_URL ?? '').replace(/\/+$/, '');
+const key = () => process.env.CHOOSE_HEALTH_API_KEY ?? '';
+export const chooseHealthConfigured = () => Boolean(base() && key());
+
+export class ChooseHealthError extends Error {}
+
+async function call<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+  const res = await fetch(`${base()}${path}`, {
+    method: init.method ?? 'GET',
+    headers: { 'x-api-key': key(), 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(20_000),
+  });
+  const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  if (!res.ok) throw new ChooseHealthError(`Choose Health ${init.method ?? 'GET'} ${path} failed (${res.status}): ${String(json.error ?? json.message ?? 'no detail')}`);
+  return json as T;
+}
+
+// Responses wrap their payload in `data` (per the docs); accept a bare object too.
+const payload = (r: Record<string, unknown>) => ((r.data && typeof r.data === 'object' ? r.data : r) as Record<string, unknown>);
+
+export interface ChProduct { productId: string; name: string; cost?: string; includedMarkers?: unknown[] }
+
+let productCache: { at: number; list: ChProduct[] } | null = null;
+export async function listProducts(): Promise<ChProduct[]> {
+  if (productCache && Date.now() - productCache.at < 10 * 60_000) return productCache.list;
+  const r = await call<Record<string, unknown>>('/store/products');
+  const raw = (Array.isArray(r.data) ? r.data : Array.isArray(r) ? r : []) as ChProduct[];
+  productCache = { at: Date.now(), list: raw };
+  return raw;
+}
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+export async function productIdFor(name: string) {
+  const match = (await listProducts()).find((p) => norm(p.name) === norm(name));
+  if (!match) throw new ChooseHealthError(`Choose Health has no dropship product named "${name}"`);
+  return match.productId;
+}
+
+export interface ChCustomer {
+  email: string; firstName: string; lastName: string; dob: string; gender: 'female' | 'male';
+  streetAddress: string; city: string; state: string; zip: string; phoneNumber: string;
+}
+export async function createCustomer(c: ChCustomer) {
+  const r = payload(await call<Record<string, unknown>>('/customers', { method: 'POST', body: c }));
+  const id = r.userId ?? r.id;
+  if (!id) throw new ChooseHealthError('Choose Health created the customer but returned no userId');
+  return String(id);
+}
+
+export interface ChOrder {
+  productId: string; shipToFirstName: string; shipToLastName: string; shipToEmail: string; shipToPhoneNumber: string;
+  shipToAddress: string; shipToCity: string; shipToState: string; shipToZip: string;
+}
+export async function createOrder(o: ChOrder) {
+  const r = payload(await call<Record<string, unknown>>('/store/order', { method: 'POST', body: o }));
+  const id = r.orderId ?? r.id;
+  if (!id) throw new ChooseHealthError('Choose Health accepted the order but returned no orderId');
+  return String(id);
+}
+
+export async function orderStatus(orderId: string) {
+  return payload(await call<Record<string, unknown>>(`/store/order-status/${encodeURIComponent(orderId)}`));
+}

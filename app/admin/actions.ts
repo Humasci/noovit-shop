@@ -9,6 +9,7 @@ import { stripe } from '@/lib/stripe/server';
 import { syncSubscription } from '@/lib/orders/ingest';
 import { sendShippedEmail } from '@/lib/email';
 import { klaviyoEvent } from '@/lib/marketing/klaviyo';
+import { KIT_SUPPLIER, markKitPlacedManually, placeKitOrder } from '@/lib/kits/orders';
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 const back = (path: string, msg: string): never => redirect(`${path}${path.includes('?') ? '&' : '?'}msg=${encodeURIComponent(msg)}`);
@@ -29,7 +30,7 @@ export async function updateFulfilment(f: FormData) {
 
   const { data: current, error: readError } = await db()
     .from('fulfilments')
-    .select('status, order_id, orders(order_number, email, status)')
+    .select('status, supplier, order_id, orders(order_number, email, status)')
     .eq('id', id)
     .single();
   if (readError || !current) back(returnTo, 'Fulfilment not found.');
@@ -53,11 +54,17 @@ export async function updateFulfilment(f: FormData) {
   if (nextOrderStatus && !['refunded', 'cancelled'].includes(order.status)) {
     await db().from('orders').update({ status: nextOrderStatus }).eq('id', current!.order_id);
   }
+  // A kit placed by hand in the lab partner's portal: the partner now has the date of birth, so we drop ours.
+  if (current!.supplier === KIT_SUPPLIER && ['submitted', 'accepted', 'shipped', 'delivered'].includes(status)) {
+    await markKitPlacedManually(current!.order_id, patch.supplier_order_ref);
+  }
+  // Test kits are never reported to marketing tools (FTC Health Breach Notification Rule).
+  const isKit = current!.supplier === KIT_SUPPLIER;
   if (status === 'shipped' && current!.status !== 'shipped') {
     await sendShippedEmail(order.email, order.order_number, patch.carrier, patch.tracking_url, patch.tracking_number).catch((e) =>
       console.error('Shipped email failed', e)
     );
-    await klaviyoEvent('Fulfilled Order', order.email, `fulfilled-${order.order_number}`, 0, {
+    if (!isKit) await klaviyoEvent('Fulfilled Order', order.email, `fulfilled-${order.order_number}`, 0, {
       OrderNumber: order.order_number,
       Carrier: patch.carrier,
       TrackingNumber: patch.tracking_number,
@@ -69,12 +76,28 @@ export async function updateFulfilment(f: FormData) {
   back(returnTo, 'Fulfilment updated.');
 }
 
+// Retry sending a paid kit order to Choose Health through its API (Admin → Fulfilment, kit orders).
+export async function sendKitToPartner(f: FormData) {
+  await requireAdmin('fulfilment');
+  const kitOrderId = str(f, 'kit_order');
+  let msg = 'Kit sent to Choose Health.';
+  try {
+    const r = await placeKitOrder(kitOrderId);
+    if (r === 'manual') msg = 'The Choose Health API is not set up yet: place this kit by hand in their portal, then save it as submitted.';
+  } catch (err) {
+    msg = `Choose Health refused the order: ${err instanceof Error ? err.message : String(err)}`;
+  }
+  revalidatePath('/admin', 'layout');
+  back('/admin/fulfilment', msg);
+}
+
 export async function markQueuedSubmitted() {
   await requireAdmin('fulfilment');
   const { data, error } = await db()
     .from('fulfilments')
     .update({ status: 'submitted', submitted_at: new Date().toISOString() })
     .eq('status', 'queued')
+    .neq('supplier', KIT_SUPPLIER)
     .not('exported_at', 'is', null)
     .select('order_id');
   if (error) back('/admin/fulfilment', `Update failed: ${error.message}`);

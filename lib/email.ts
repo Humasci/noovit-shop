@@ -47,7 +47,7 @@ export interface EmailOrder {
   email: string;
   name?: string | null;
   totalCents: number;
-  items: { name: string; bottles: number; quantity: number; frequencyDays?: number | null; unitCents?: number }[];
+  items: { name: string; bottles: number; quantity: number; frequencyDays?: number | null; unitCents?: number; kit?: boolean }[];
   accountUrl?: string; // signs the customer in and opens this order (7 days)
 }
 
@@ -70,7 +70,7 @@ export function sendOrderConfirmation(order: EmailOrder) {
   const rows = order.items
     .map(
       (i) =>
-        `<li>${esc(i.name)} — ${i.bottles} ${i.bottles === 1 ? 'bottle' : 'bottles'} × ${i.quantity}${
+        i.kit ? `<li>${esc(i.name)}: at-home test kit. It ships within a few days with a prepaid return envelope; results go to your secure results page, never to this email.</li>` : `<li>${esc(i.name)} — ${i.bottles} ${i.bottles === 1 ? 'bottle' : 'bottles'} × ${i.quantity}${
           i.frequencyDays ? ` (every ${i.frequencyDays} days)` : ''
         }</li>`
     )

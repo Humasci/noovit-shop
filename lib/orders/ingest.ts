@@ -13,6 +13,8 @@ import { subscribe } from '@/lib/marketing/subscribers';
 import { markRecovered } from '@/lib/marketing/abandoned';
 import { klaviyoEvent } from '@/lib/marketing/klaviyo';
 import { attributeCheckout, attributeRenewal, syncCommission } from '@/lib/affiliates';
+import { findKit } from '@/lib/tests';
+import { KIT_SUPPLIER, attachKitOrder, placeKitOrder } from '@/lib/kits/orders';
 
 type Kind = 'one_time' | 'subscription_initial' | 'subscription_renewal';
 
@@ -114,6 +116,8 @@ async function createOrder(input: {
   invoiceId?: string | null;
   paymentIntentId: string | null;
   items: ItemRow[];
+  supplier?: string;
+  healthItems?: boolean; // test kits: never sent to marketing tools (FTC Health Breach Notification Rule)
 }) {
   const skus = await supplierSkus();
   const { data, error } = await db().rpc('create_order', {
@@ -136,7 +140,7 @@ async function createOrder(input: {
       stripe_payment_intent_id: input.paymentIntentId,
     },
     p_items: input.items.map((i) => ({ ...i, supplier_sku: skus.get(i.product_slug) ?? null })),
-    p_supplier: fulfilmentSupplier(),
+    p_supplier: input.supplier ?? fulfilmentSupplier(),
   });
 
   if (error) {
@@ -151,10 +155,10 @@ async function createOrder(input: {
     email: input.email,
     name: input.name,
     totalCents: input.total,
-    items: input.items.map((i) => ({ name: i.product_name, bottles: i.bottles, quantity: i.quantity, frequencyDays: i.frequency_days, unitCents: i.unit_amount_cents })),
+    items: input.items.map((i) => ({ name: i.product_name, bottles: i.bottles, quantity: i.quantity, frequencyDays: i.frequency_days, unitCents: i.unit_amount_cents, kit: input.healthItems })),
     accountUrl: `${SITE_URL}/api/account/session?token=${encodeURIComponent(accountLinkToken(input.email, ORDER_LINK_TTL))}&next=${encodeURIComponent(`/account/orders/${order.order_number}`)}`,
   }).catch((err) => console.error(`Confirmation email for order ${order.order_number} failed`, err));
-  await klaviyoEvent('Placed Order', input.email.toLowerCase(), `order-${order.order_number}`, input.total / 100, {
+  if (!input.healthItems) await klaviyoEvent('Placed Order', input.email.toLowerCase(), `order-${order.order_number}`, input.total / 100, {
     OrderNumber: order.order_number,
     Kind: input.kind,
     ItemNames: input.items.map((i) => i.product_name),
@@ -192,8 +196,15 @@ export async function handleCheckoutCompleted(sessionId: string) {
   if (stripeSubId) subscriptionId = await syncSubscription(await s.subscriptions.retrieve(stripeSubId));
 
   const lineItems = await s.checkout.sessions.listLineItems(sessionId, { limit: 100, expand: ['data.price'] });
-  const catalog = await getCatalog();
-  const items = lineItems.data.map((li) => itemFromPrice(catalog, li.price!, li.quantity ?? 1, li.price?.unit_amount ?? 0));
+  // At-home test kits (3 Dec): one inline-priced line, described by the session metadata (lib/kits).
+  const kit = session.metadata?.kind === 'kit' ? findKit(session.metadata.kit ?? '') : undefined;
+  const catalog = kit ? [] : await getCatalog();
+  const items: ItemRow[] = kit
+    ? lineItems.data.slice(0, 1).map((li) => ({
+        product_slug: kit.slug, product_name: kit.name, purchase_mode: 'one-time' as const, bottles: 1, frequency_days: null,
+        unit_amount_cents: li.price?.unit_amount ?? session.amount_subtotal ?? 0, quantity: 1, stripe_price_id: li.price?.id ?? 'inline',
+      }))
+    : lineItems.data.map((li) => itemFromPrice(catalog, li.price!, li.quantity ?? 1, li.price?.unit_amount ?? 0));
 
   const invoiceId = idOf(session.invoice);
   const orderId = await createOrder({
@@ -214,7 +225,18 @@ export async function handleCheckoutCompleted(sessionId: string) {
     invoiceId,
     paymentIntentId: idOf(session.payment_intent) ?? (invoiceId ? await paymentIntentForInvoice(invoiceId) : null),
     items,
+    ...(kit ? { supplier: KIT_SUPPLIER, healthItems: true } : {}),
   });
+
+  // Kit orders: link the pre-checkout details, then place the kit with the lab partner (or leave it for Admin).
+  if (orderId && kit && session.metadata?.kit_order) {
+    try {
+      const status = await attachKitOrder(session.metadata.kit_order, orderId, email, ship?.address?.state ?? null);
+      if (status === 'paid') await placeKitOrder(session.metadata.kit_order);
+    } catch (err) {
+      console.error(`Kit order ${session.metadata.kit_order} could not be placed automatically`, err);
+    }
+  }
 
   // The order is saved and a retry would skip it, so attribution problems are logged, not thrown.
   if (orderId) await attributeCheckout(session, orderId, subscriptionId, email).catch((err) => console.error(`Affiliate attribution for ${sessionId} failed`, err));

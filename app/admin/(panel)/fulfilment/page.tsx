@@ -6,7 +6,9 @@ import { dbConfigured, fulfilmentSupplier } from '@/lib/config';
 import { loadCatalog } from '@/lib/catalog/server';
 import { shipLines } from '@/lib/orders/fulfilment';
 import { CopyBlock } from '@/components/admin/CopyBlock';
-import { markQueuedSubmitted } from '@/app/admin/actions';
+import { markQueuedSubmitted, sendKitToPartner } from '@/app/admin/actions';
+import { KIT_SUPPLIER } from '@/lib/kits/orders';
+import { chooseHealthConfigured } from '@/lib/kits/choose-health';
 import { FulfilmentForm, FulfilmentRow } from '@/components/admin/FulfilmentForm';
 import { Badge, Card, FilterLinks, Flash, NotConfigured, PageTitle, btnSm, btnSmOutline, dateTime } from '@/components/admin/ui';
 
@@ -43,6 +45,13 @@ export default async function FulfilmentPage({ searchParams }: { searchParams: P
   const { data: settings } = await db().from('products').select('slug, supplier_sku');
   const currentSku = new Map((settings ?? []).map((r) => [r.slug as string, r.supplier_sku as string | null]));
   const catalog = await loadCatalog();
+  // Test kits (3 Dec): the lab partner needs date of birth and sex, kept in kit_orders until the kit is placed.
+  const kitOrderIds = (data ?? []).filter((f) => f.supplier === KIT_SUPPLIER).map((f) => f.order_id);
+  const { data: kitRows } = kitOrderIds.length
+    ? await db().from('kit_orders').select('id, order_id, partner_product, dob, sex, status, error').in('order_id', kitOrderIds)
+    : { data: [] as { id: string; order_id: string; partner_product: string; dob: string | null; sex: string | null; status: string; error: string | null }[] };
+  const kitFor = new Map((kitRows ?? []).map((k) => [k.order_id as string, k]));
+  const apiOn = chooseHealthConfigured();
 
   return (
     <>
@@ -87,6 +96,32 @@ export default async function FulfilmentPage({ searchParams }: { searchParams: P
                   <span className="text-[var(--color-muted)]">{o.shipping_address?.city}, {o.shipping_address?.state}</span>
                   <span className="text-[var(--color-muted)]">· ordered {dateTime(o.created_at)}</span>
                 </div>
+                {f.supplier === KIT_SUPPLIER ? (() => {
+                  const kit = kitFor.get(f.order_id);
+                  return (
+                    <div className="mb-3 space-y-2 text-sm">
+                      <p>
+                        1 × {o.order_items[0]?.product_name ?? 'Test kit'} <span className="text-[var(--color-muted)]">→ Choose Health: <b>{kit?.partner_product ?? 'unknown kit'}</b></span>
+                      </p>
+                      {kit?.error && <p className="text-red-600">{kit.error}</p>}
+                      {f.status !== 'submitted' && kit?.dob && (
+                        <CopyBlock
+                          label="Copy for Choose Health"
+                          text={`${addressText(o.shipping_name, o.shipping_address, o.email)}\nDate of birth: ${kit.dob}\nSex: ${kit.sex}\nKit: ${kit.partner_product}`}
+                        />
+                      )}
+                      {kit && ['paid', 'failed'].includes(kit.status) && apiOn && (
+                        <form action={sendKitToPartner}>
+                          <input type="hidden" name="kit_order" value={kit.id} />
+                          <button className={btnSm}>Send to Choose Health</button>
+                        </form>
+                      )}
+                      {kit && !apiOn && f.status === 'queued' && (
+                        <p className="text-xs text-[var(--color-muted)]">Place it in the Choose Health portal (Dropship store), then save it below as &quot;submitted&quot; with their order ID. That deletes the date of birth here.</p>
+                      )}
+                    </div>
+                  );
+                })() : (
                 <ul className="mb-3 text-sm">
                   {shipLines(o.order_items, catalog, currentSku).map((line, idx) => (
                     <li key={idx}>
@@ -96,7 +131,8 @@ export default async function FulfilmentPage({ searchParams }: { searchParams: P
                     </li>
                   ))}
                 </ul>
-                {f.status === 'queued' && (
+                )}
+                {f.status === 'queued' && f.supplier !== KIT_SUPPLIER && (
                   // Everything needed to place this order by hand in the supplier's dashboard.
                   <div className="mb-3">
                     <CopyBlock label="Copy address" text={addressText(o.shipping_name, o.shipping_address, o.email)} />
