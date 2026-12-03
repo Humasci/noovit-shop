@@ -10,8 +10,8 @@ Send me a screenshot whenever Supliful shows a warning or asks a question you're
   every `<slug>.label.pdf` is now that size. Supliful's editors can differ by product (their older CoQ10 template was
   6" × 2.25"), so **check the size each editor shows**: 6" × 2.5" → upload `<slug>.label.pdf`; 6" × 2.25" → upload
   `<slug>.label-6x2.25.pdf`. Anything else → screenshot to me.
-- **Tubs:** `<slug>.tub.pdf` is **11" × 3" trim = 11.25" × 3.25" with bleed** (Supliful's tub template). Not yet
-  checked against the tub editor: compare before uploading, as for the bottles.
+- **Tubs (confirmed 3 Dec in the Creatine editor):** `<slug>.tub.pdf` is **11" × 3" trim = 11.25" × 3.25" with bleed**,
+  exactly what Supliful asks. All files are RGB, under 0.5 MB (limit 10 MB), and carry Noovit LLC + the Sheridan, WY address.
 - No "organic", "Made in USA", GMP or "third-party tested" on any label.
 - Files are in `design/labels/` (I'm also sending them to you again).
 
