@@ -13,7 +13,7 @@ import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import { PDFDocument } from 'pdf-lib';
 import { SEED_PRODUCTS } from '@/data/products';
-import { fullLabelSvg, tubLabelSvg, TUB_LABEL, LABEL, labelOverflow } from '@/lib/labels/svg';
+import { fullLabelSvg, tubLabelSvg, TUB_LABEL, LABEL, labelOverflow, DEFAULT_BOTTLE_TRIM_H, BOTTLE_TRIM_HEIGHTS } from '@/lib/labels/svg';
 
 const RETIRED = ['niacinamide', 'odorless-garlic']; // hidden with no supplier; no label needed
 const only = process.argv.slice(2);
@@ -50,12 +50,19 @@ const pdf = async (svg: string, wIn: number, hIn: number, file: string) => {
 for (const p of SEED_PRODUCTS) {
   // Bundles ship their component bottles, so they have no label of their own.
   if (only.length ? !only.includes(p.slug) : p.productType === 'pets' || RETIRED.includes(p.slug) || p.bundleItems?.length) continue;
-  const guides = fullLabelSvg(p, { mode: 'print', guides: true });
-  writeFileSync(`design/labels/${p.slug}.svg`, fullLabelSvg(p, { mode: 'print' }));
+  // Bottles: the upload file is 6" × 2.5" trim (Supliful's Magnesium Glycinate editor, 3 Dec); a 6" × 2.25" copy is
+  // kept for any editor that asks for the smaller size (the CoQ10 template). Check the size each editor shows.
+  const trimH = DEFAULT_BOTTLE_TRIM_H;
+  const guides = fullLabelSvg(p, { mode: 'print', guides: true, trimH });
+  writeFileSync(`design/labels/${p.slug}.svg`, fullLabelSvg(p, { mode: 'print', trimH }));
   writeFileSync(`design/labels/${p.slug}.guides.svg`, guides);
   const png = new Resvg(guides, { fitTo: { mode: 'width', value: 2000 }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Inter' } }).render().asPng();
   writeFileSync(`design/labels/${p.slug}.png`, png);
-  if (p.form !== 'powder') await pdf(fullLabelSvg(p, { mode: 'print' }), (LABEL.trimW + LABEL.bleed * 2) / 100, (LABEL.trimH + LABEL.bleed * 2) / 100, `design/labels/${p.slug}.label.pdf`);
+  if (p.form !== 'powder') {
+    await pdf(fullLabelSvg(p, { mode: 'print', trimH }), (LABEL.trimW + LABEL.bleed * 2) / 100, (trimH + LABEL.bleed * 2) / 100, `design/labels/${p.slug}.label.pdf`);
+    const small = BOTTLE_TRIM_HEIGHTS['6x2.25'];
+    await pdf(fullLabelSvg(p, { mode: 'print', trimH: small }), (LABEL.trimW + LABEL.bleed * 2) / 100, (small + LABEL.bleed * 2) / 100, `design/labels/${p.slug}.label-6x2.25.pdf`);
+  }
   // Powders ship in Supliful's tub: 11" × 3" label. <slug>.tub.png is the upload file (300 dpi, bleed included).
   if (p.form === 'powder') {
     writeFileSync(`design/labels/${p.slug}.tub.svg`, tubLabelSvg(p));

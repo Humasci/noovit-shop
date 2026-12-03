@@ -952,14 +952,22 @@ export function labelOverflow(p: Product) {
 // directions and Supplement Facts on white cards so the small type stays dark on white. `style: 'v2'` gives the
 // clinical-white particle front, `style: 'a3'` the earlier colour-block front (both on white).
 export type LabelStyle = 'elegant' | 'v2' | 'a3';
-export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boolean; style?: LabelStyle } = {}) {
+// Supliful's bottle editors differ by product (3 Dec): the CoQ10 template is 6" × 2.25" trim, the Magnesium Glycinate
+// editor asks for 6" × 2.5". `trimH` sets the printed height (label units, 100 = 1"); the 2.25" design keeps its
+// proportions and sits centred, with the label colour filling the extra height (so the safe margins only grow).
+export const BOTTLE_TRIM_HEIGHTS = { '6x2.5': 250, '6x2.25': 225 } as const;
+export const DEFAULT_BOTTLE_TRIM_H = BOTTLE_TRIM_HEIGHTS['6x2.5'];
+
+export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boolean; style?: LabelStyle; trimH?: number } = {}) {
   const mode = opts.mode ?? 'print';
   const style = opts.style ?? 'elegant';
   const v2 = style === 'v2';
   const elegant = style === 'elegant';
   const { trimW, trimH, bleed, frontW, infoW } = LABEL;
   const W = trimW + bleed * 2;
-  const H = trimH + bleed * 2;
+  const outTrimH = Math.max(trimH, opts.trimH ?? trimH);
+  const pad = (outTrimH - trimH) / 2;
+  const H = outTrimH + bleed * 2;
   // Long panels (blends) are laid out wider, then scaled down to fill the panel's width and fit its height, but
   // never below 0.875, so the smallest (8-unit) facts type stays at 5 pt, Supliful's minimum (1 unit = 0.72 pt).
   // The FDA type-size rules (101.2(c), 101.36(i)) still need checking against Supliful's guide: see docs/TODO.md.
@@ -971,8 +979,8 @@ export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boole
   const f = font('body', mode);
   const guides = opts.guides
     ? `<g id="guides-do-not-print" fill="none" stroke-width="0.6">
-        <rect x="${bleed}" y="${bleed}" width="${trimW}" height="${trimH}" stroke="#e11d48"/>
-        <rect x="${bleed + 10}" y="${bleed + 10}" width="${trimW - 20}" height="${trimH - 20}" stroke="#2563eb" stroke-dasharray="3 3"/>
+        <rect x="${bleed}" y="${bleed}" width="${trimW}" height="${outTrimH}" stroke="#e11d48"/>
+        <rect x="${bleed + 10}" y="${bleed + 10}" width="${trimW - 20}" height="${outTrimH - 20}" stroke="#2563eb" stroke-dasharray="3 3"/>
         <line x1="${fx}" y1="0" x2="${fx}" y2="${H}" stroke="#94a3b8" stroke-dasharray="2 4"/>
         <line x1="${sx}" y1="0" x2="${sx}" y2="${H}" stroke="#94a3b8" stroke-dasharray="2 4"/>
       </g>`
@@ -980,6 +988,7 @@ export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boole
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W / 100}in" height="${H / 100}in" viewBox="0 0 ${W} ${H}">
   <title>Noovit label — ${esc(p.name)} (draft)</title>
   <rect width="${W}" height="${H}" fill="${elegant ? labelPaper(p) : '#fff'}"/>
+  <g id="content" transform="translate(0 ${n(pad)})">
   <!-- The white Facts card hugs its content (owner, 29 Nov: as little white as possible). -->
   ${elegant ? `<rect x="${sx + 5}" y="${bleed + 5}" width="${LABEL.factsW - 10}" height="${n(Math.min(trimH - 10, facts.height * factsScale + 3))}" rx="3" fill="#fff"/>` : ''}
   <g id="info" transform="translate(${bleed + 12} ${bleed + 12})">${info.svg}
@@ -993,11 +1002,12 @@ export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boole
     </g>
   </g>
   ${elegant
-    ? `<g id="front" transform="translate(${fx} ${bleed})">${frontLabel(p, mode, bleed)}</g>`
+    ? `<g id="front" transform="translate(${fx} ${bleed})">${frontLabel(p, mode, bleed + pad)}</g>`
     : v2
     ? `<clipPath id="v2front-${p.slug}"><rect x="${fx}" y="0" width="${FRONT.w}" height="${H}"/></clipPath><g clip-path="url(#v2front-${p.slug})"><g id="front" transform="translate(${fx} ${bleed})">${frontPanelClinical(p, mode, bleed, { accent: 'band', color: p.color, form: 'molecule-spectrum' })}</g></g>`
     : `<g id="front" transform="translate(${fx} ${bleed})">${frontPanel(p, mode, bleed)}</g>`}
   <g id="facts" transform="translate(${sx + 10} ${bleed + 12}) scale(${n(factsScale)})">${facts.svg}</g>
+  </g>
   ${guides}
 </svg>`;
 }

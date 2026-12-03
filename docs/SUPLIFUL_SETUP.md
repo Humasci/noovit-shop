@@ -1,17 +1,23 @@
-# Supliful setup pack (29 Nov 2026)
+# Supliful setup pack (29 Nov 2026; bottle size fixed 3 Dec)
 
 Everything you need to add our 8 branded products to Supliful. Do them in order, one at a time.
 Send me a screenshot whenever Supliful shows a warning or asks a question you're not sure about.
 
-## Before you start (checked 29 Nov)
-- All 8 label files re-rendered today: **no overflow, all text ≥ 5 pt, nothing outside the safe zone**.
-- Sizes match Supliful's templates: bottles **6.25" × 2.5"** (6.0" × 2.25" + 0.125" bleed), tubs **11.25" × 3.25"** (11" × 3" + 0.125" bleed).
+## Before you start (re-checked 3 Dec)
+- All 8 label files re-rendered 3 Dec: **no overflow, all text ≥ 5 pt, nothing outside the safe zone**.
+  (The 29 Nov note that the bottles matched Supliful was wrong: they matched the old CoQ10 template only.)
+- **Bottles (fixed 3 Dec):** the Magnesium Glycinate editor asks for **6" × 2.5" trim = 6.25" × 2.75" with bleed**, so
+  every `<slug>.label.pdf` is now that size. Supliful's editors can differ by product (their older CoQ10 template was
+  6" × 2.25"), so **check the size each editor shows**: 6" × 2.5" → upload `<slug>.label.pdf`; 6" × 2.25" → upload
+  `<slug>.label-6x2.25.pdf`. Anything else → screenshot to me.
+- **Tubs:** `<slug>.tub.pdf` is **11" × 3" trim = 11.25" × 3.25" with bleed** (Supliful's tub template). Not yet
+  checked against the tub editor: compare before uploading, as for the bottles.
 - No "organic", "Made in USA", GMP or "third-party tested" on any label.
 - Files are in `design/labels/` (I'm also sending them to you again).
 
 ## The same 6 steps for every product
 1. Supliful → **Catalog** → find the product in the table below → **Start designing** / **Customize**.
-2. **Upload** our PDF as the whole label (one file, no extra text or logos from the editor).
+2. Check the **trim size** the editor shows and pick the file that matches (see above). **Upload** our PDF as the whole label (one file, no extra text or logos from the editor).
 3. Check the preview. If you see a **warning** (safe zone, text size, resolution, bleed) → screenshot to me, don't fix it in their editor.
 4. If it asks about **lot number / best-by date** → screenshot to me (our label has no space reserved; Supliful usually stamps or stickers it).
 5. Name it as in the table (column "Name in Supliful") and **save**.
