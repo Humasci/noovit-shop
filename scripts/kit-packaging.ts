@@ -6,6 +6,7 @@
 //   design/packaging/kits/<slug>.box.png     simple 3D mock-up (front + side) on the studio backdrop
 //   design/packaging/kits/lineup.png         four boxes together
 //   design/packaging/kits/<slug>.lid.png     horizontal box: flat lid 7" × 4" at 300 dpi (no marker list)
+//   design/packaging/kits/<slug>.lid-back.png back: markers, how it works (draft wording)
 //   design/packaging/kits/<slug>.flat-box.png horizontal box mock-up; lineup-flat.png four of them
 //   public/images/kits/<slug>.jpg            the horizontal mock-up as JPG for kits on sale (shopping feeds: lib/feeds/kits.ts)
 // Drafts only: final dielines come from the lab partner (IHD Lab) once they confirm box sizes and print options.
@@ -121,37 +122,68 @@ const defs = `<defs><filter id="blur" x="-20%" y="-200%" width="140%" height="50
 // Horizontal box (owner, 3 Dec: "horizontal, less details, discreet from the outside", as in the homepage hero photo).
 // A flat lid 7" × 4": category, kit name and the sample type only; no marker names outside. The colour band carries
 // the wordmark and "At-home test kit". The markers go on the back or inside (lab partner's leaflet).
-const HW = 2100, HH = 1200, HM = 120, EDGE = 300; // 300 = 1" box depth at 300 dpi
+const HW = 2100, HH = 1050, HM = 130, EDGE = 300; // 300 = 1" box depth at 300 dpi
 function lid(kit: (typeof TEST_KITS)[number]) {
   const cat = TEST_CATEGORIES.find((c) => c.id === kit.category)!;
   const color = cat.color;
-  const nameLines = wrap(kit.name, 116, HW - 2 * HM - 420, 0.56);
-  const nameY = 400;
+  const nameLines = wrap(kit.name, 136, HW - 2 * HM - 360, 0.56);
+  const nameY = 390;
   const shortLines: string[] = []; // discreet outside (owner, 3 Dec): no marker names on the lid
-  const shortY = nameY + (nameLines.length - 1) * 126 + 40;
+  const shortY = nameY + (nameLines.length - 1) * 146 + 40;
   const n = kit.markers.length;
   const sample = kit.collection.replace(/,? at home/i, '');
   const metaY = shortY + shortLines.length * 66 + 70;
-  const bandY = HH - 300;
+  const bandY = HH - 260;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${HW}" height="${HH}" viewBox="0 0 ${HW} ${HH}">
     <rect width="${HW}" height="${HH}" fill="#ffffff"/>
     ${corner(HW - 90, 90, 70, color)}
     <rect x="${HM}" y="${HM + 70}" width="30" height="30" rx="6" fill="${color}"/>
     <text x="${HM + 52}" y="${HM + 96}" font-family="Inter" font-weight="600" font-size="36" letter-spacing="3.6" fill="${MUTED}">${esc(cat.name.toUpperCase())}</text>
-    ${textLines(nameLines, HM, nameY, 126, `font-family="Manrope" font-weight="600" font-size="116" letter-spacing="-3" fill="${NAVY}"`)}
+    ${textLines(nameLines, HM, nameY, 146, `font-family="Manrope" font-weight="600" font-size="136" letter-spacing="-3.5" fill="${NAVY}"`)}
     ${textLines(shortLines, HM, shortY, 66, `font-family="Inter" font-size="50" fill="${INK}" fill-opacity="0.82"`)}
     <line x1="${HM}" y1="${metaY + 40}" x2="${HW - HM}" y2="${metaY + 40}" stroke="${LINE}" stroke-width="3"/>
     <text x="${HM}" y="${metaY}" font-family="Inter" font-size="38" fill="${MUTED}">${n} ${n === 1 ? 'marker' : 'markers'} · ${esc(sample)} at home</text>
-    <rect x="0" y="${bandY}" width="${HW}" height="300" fill="${color}"/>
-    ${wordmark(HM + (3.46 * 96) / 2, bandY + 190, 96, 'print', '#ffffff')}
-    <text x="${HW - HM}" y="${bandY + 172}" text-anchor="end" font-family="Inter" font-weight="600" font-size="44" fill="#ffffff">At-home test kit</text>
+    <rect x="0" y="${bandY}" width="${HW}" height="260" fill="${color}"/>
+    ${wordmark(HM + (3.46 * 96) / 2, bandY + 168, 96, 'print', '#ffffff')}
+    <text x="${HW - HM}" y="${bandY + 150}" text-anchor="end" font-family="Inter" font-weight="600" font-size="44" fill="#ffffff">At-home test kit</text>
   </svg>`;
 }
-// The box's long front edge: plain colour, no text (what a courier or neighbour could see).
+// The box's long front edge: plain colour with a small wordmark only, nothing about the test.
 function edge(kit: (typeof TEST_KITS)[number]) {
   const color = TEST_CATEGORIES.find((c) => c.id === kit.category)!.color;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${HW}" height="${EDGE}" viewBox="0 0 ${HW} ${EDGE}">
     <rect width="${HW}" height="${EDGE}" fill="${color}"/><rect width="${HW}" height="${EDGE}" fill="#000" opacity="0.12"/>
+    ${wordmark(HW - HM - (3.46 * 70) / 2, EDGE / 2 + 24, 70, 'print', '#ffffff')}
+  </svg>`;
+}
+// Back of the horizontal box: what it measures (the marker list moved off the lid), what's inside, how it works.
+// Kit contents and lab lines are drafts until Choose Health confirms them.
+function back(kit: (typeof TEST_KITS)[number]) {
+  const color = TEST_CATEGORIES.find((c) => c.id === kit.category)!.color;
+  const colW = (HW - 2 * HM - 100) / 2, x2 = HM + colW + 100;
+  const rows = kit.markers.slice(0, 8).map((mk, i) => {
+    const y = 300 + i * 74;
+    return `<line x1="${HM}" y1="${y - 48}" x2="${HM + colW}" y2="${y - 48}" stroke="${LINE}" stroke-width="3"/>
+      <text x="${HM}" y="${y}" font-family="Inter" font-size="28" fill="${MUTED}">${String(i + 1).padStart(2, '0')}</text>
+      <text x="${HM + 70}" y="${y}" font-family="Inter" font-weight="600" font-size="36" fill="${NAVY}">${esc(mk.name)}</text>`;
+  }).join('');
+  const steps = ['Register your kit online with the code inside.', 'Collect a finger-prick sample at home.', 'Post it back the same day in the prepaid envelope.', 'View your results online, usually 3–5 business days after the lab receives it.'];
+  let sy = 300;
+  const stepSvg = steps.map((t, i) => {
+    const lines = wrap(`${i + 1}. ${t}`, 32, colW, 0.53);
+    const svg = textLines(lines, x2, sy, 42, `font-family="Inter" font-size="32" fill="${INK}"`);
+    sy += lines.length * 42 + 34;
+    return svg;
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${HW}" height="${HH}" viewBox="0 0 ${HW} ${HH}">
+    <rect width="${HW}" height="${HH}" fill="#ffffff"/>
+    <rect x="0" y="0" width="${HW}" height="24" fill="${color}"/>
+    <text x="${HM}" y="190" font-family="Inter" font-weight="600" font-size="30" letter-spacing="3" fill="${MUTED}">WHAT IT MEASURES</text>
+    ${rows}
+    <text x="${x2}" y="190" font-family="Inter" font-weight="600" font-size="30" letter-spacing="3" fill="${MUTED}">HOW IT WORKS</text>
+    ${stepSvg}
+    ${textLines(wrap('For adults 18+. A wellness screen, not a diagnosis: share your results with your doctor. Samples are analyzed by a CLIA-certified US lab partner.', 26, HW - 2 * HM, 0.53), HM, HH - 150, 36, `font-family="Inter" font-size="26" fill="${MUTED}"`)}
+    ${wordmark(HW - HM - (3.46 * 60) / 2, HH - 50, 60, 'print', NAVY)}
   </svg>`;
 }
 // Mock-up: the lid seen from slightly above (foreshortened), the front edge below it, soft shadow.
@@ -175,6 +207,7 @@ for (const k of kits) {
   out(`${OUT}/${k.slug}.box.png`, box);
   // Horizontal version (both kept until Choose Health says which box they can run).
   out(`${OUT}/${k.slug}.lid.png`, render(lid(k), HW));
+  out(`${OUT}/${k.slug}.lid-back.png`, render(back(k), HW));
   const fm = flatMock(k);
   const flat = render(`<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}">${defs}<rect width="${cw}" height="${ch}" fill="${CREAM}"/>${fm.body((cw - fm.fw) / 2, (ch - fm.fh) / 2)}</svg>`, cw);
   out(`${OUT}/${k.slug}.flat-box.png`, flat);
