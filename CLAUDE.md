@@ -27,6 +27,13 @@ Read this first. It is the standing context for any session working on this repo
   Wellness $179, Kidney $99, Liver $99, Egg Reserve (AMH) $150. Iron & Nutrient waits for another lab (custom panels need 50 kits). To confirm: marker lists, what the cost includes, white-label, states,
   API. Spot missed the 2 Dec call (email sent); IHD silent (deadline 5 Dec); SiPhox Provider Program not suitable
   ($150–170/kit, we'd report results, $1M insurances). Kits never interpret or store results.
+  **Kit sales (built 3 Dec, off until `KITS_OPEN=true`):** `lib/tests.ts` kits carry `price`, `chooseHealth` (their dropship
+  kit name) and `sex`; `kitForSale()`. Buy box `components/tests/KitOrder.tsx` (DOB, sex, state, consent) →
+  `/api/kits/checkout` (kit_orders row, migration 0011; inline Stripe price; metadata kind=kit, never DOB) → webhook ingest
+  (`lib/orders/ingest.ts`) → `lib/kits/orders.ts` (`placeKitOrder` via `lib/kits/choose-health.ts`, DOB cleared after
+  hand-over; manual mode in Admin → Fulfilment) → `/api/choose-health/webhook` (x-api-key; shipping only, lab results
+  dropped). Kits excluded from the Supliful CSV and from Klaviyo. Hidden kits redirect (`HIDDEN_KITS` in `lib/urls.ts`).
+  Tests: `tests/e2e/kits.mjs` (fake Choose Health in fake-stripe.mjs).
 
 ## Product decisions (keep consistent everywhere)
 - **Core range:** Magnesium Sleep+ (275 mg elemental as glycinate, 90 caps), Ashwagandha Calm+ (KSM-66 600 mg),
