@@ -32,6 +32,12 @@ export interface FeedItem {
   kit?: boolean; // at-home test kit (lib/feeds/kits.ts): no returns once shipped
 }
 
+// Only what can be bought right now goes into any shopping feed (3 Dec 2026). Google Merchant Center suspended the
+// account ("destination URL down", "usefulness") after crawling product pages that only said "Coming soon": until
+// orders (and, for kits, KITS_OPEN) are open, every feed is empty, so no catalog can send shoppers to a page with no
+// way to buy.
+export const buyable = (items: FeedItem[]) => items.filter((i) => i.inStock);
+
 // Shopping titles: brand + product + the spec people search for + count, e.g.
 // "Noovit Magnesium Sleep+ – Magnesium Glycinate 275 mg – 90 Capsules". No promo words (Google disapproves them).
 // Specs live in lib/seo.ts (PRODUCT_SPECS), shared with image alt text and structured data.
