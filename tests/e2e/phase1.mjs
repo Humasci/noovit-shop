@@ -127,7 +127,8 @@ await toastFor(/Saved/);
 await p.waitForTimeout(500);
 check('activated product is live', (await page200('/products/electrolyte-mix')) === 200);
 const feed = await (await fetch(`${base}/feeds/google.xml`)).text();
-check('feed includes new product, lists out-of-stock', feed.includes('<g:id>electrolyte-mix</g:id>') && feed.includes('<g:availability>out_of_stock</g:availability>'));
+// 3 Dec: feeds list only what can be bought now (Merchant Center suspended the account over "Coming soon" pages).
+check('feed includes new product, leaves out-of-stock out', feed.includes('<g:id>electrolyte-mix</g:id>') && !feed.includes('<g:availability>out_of_stock</g:availability>'));
 
 // --- Hide a product
 await p.goto(`${base}/admin/products/zinc`);
