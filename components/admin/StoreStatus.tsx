@@ -8,7 +8,9 @@ import { SITE_URL } from '@/lib/site';
 import { notifyCounts } from '@/lib/marketing/notify';
 import { openNoticePlan } from '@/lib/marketing/launch';
 import { sendOpenNoticesAction } from '@/app/admin/launch-actions';
-import { findKit } from '@/lib/tests';
+import { findKit, TEST_KITS, kitForSale } from '@/lib/tests';
+import { kitsEnabled } from '@/lib/kits/config';
+import { chooseHealthConfigured } from '@/lib/kits/choose-health';
 
 // "Store status" on the admin overview (25 Nov): what stands between the store and taking orders, plus the lists that
 // are filling up while products are in coming-soon mode. Each line is a plain yes/no with the next step.
@@ -29,11 +31,17 @@ export async function StoreStatus() {
   const active = catalog.filter((p) => p.status === 'active' && p.productType !== 'pets' && !p.bundleItems?.length);
   const noSku = active.filter((p) => !p.supplierSku);
   const key = process.env.STRIPE_SECRET_KEY ?? '';
+  // Test kits (3 Dec): the kit_orders table (migration 0011) must exist before kits go on sale.
+  const kitTable = await Promise.resolve(db().from('kit_orders').select('id', { count: 'exact', head: true })).then((r) => !r.error, () => false);
+  const kitsReady = TEST_KITS.filter(kitForSale).length;
   const rows: { ok: boolean; label: string; note: string; href?: string }[] = [
     { ok: siteLive(), label: 'Site is public', note: siteLive() ? 'Visitors and Google see the full store.' : 'Visitors see the coming-soon page. Set SITE_LIVE=true in Vercel and redeploy.' },
     { ok: stripeLive(), label: 'Stripe is in live mode', note: stripeLive() ? 'Real payments can be taken.' : key.startsWith('sk_test_') ? 'Test keys are in use: only test orders work. Add the live secret key in Vercel when the account is activated.' : 'No Stripe key found. Add STRIPE_SECRET_KEY in Vercel.' },
     { ok: ordersOpen(), label: 'Orders are open', note: ordersOpen() ? 'Shoppers can add to cart and check out.' : 'Coming-soon mode: product pages show "Notify me". Set ORDERS_OPEN=true in Vercel (with live Stripe keys) and redeploy.' },
     { ok: noSku.length === 0, label: 'Supplier SKUs set', note: noSku.length ? `${noSku.length} active ${noSku.length === 1 ? 'product has' : 'products have'} no supplier SKU: ${noSku.slice(0, 4).map((p) => p.name).join(', ')}${noSku.length > 4 ? '…' : ''}` : 'Every active product maps to a supplier product.', href: '/admin/products' },
+    { ok: kitTable, label: 'Test kit table ready', note: kitTable ? 'Kit orders can be saved.' : 'Run supabase/migrations/0011_kit_orders.sql in the Supabase SQL editor before selling kits.' },
+    { ok: chooseHealthConfigured(), label: 'Choose Health API connected', note: chooseHealthConfigured() ? 'Paid kits are sent to Choose Health automatically.' : 'Not connected: paid kits wait in Fulfilment to be placed by hand. Add CHOOSE_HEALTH_API_URL and CHOOSE_HEALTH_API_KEY in Vercel when Choose Health sends them.', href: '/admin/fulfilment' },
+    { ok: kitsEnabled(), label: 'Test kits on sale', note: kitsEnabled() ? `${kitsReady} kits can be ordered (when orders are open).` : `Kit pages show the waiting list. ${kitsReady} kits are priced and mapped to Choose Health; set KITS_OPEN=true in Vercel and redeploy once the lab partner is confirmed.` },
     { ok: advisorEnabled(), label: 'AI advisor is on', note: advisorEnabled() ? 'The chat button shows on every page.' : 'Add the advisor API key in Vercel to switch it on.' },
   ];
   const preview = `${SITE_URL}/preview?token=${previewToken()}`;

@@ -9,12 +9,13 @@ export async function GET(req: NextRequest) {
   const email = dbConfigured() ? await accountEmail() : null;
   if (!email) return NextResponse.redirect(`${origin}/account`);
   const { data: customer } = await db().from('customers').select('email, name, created_at, id').eq('email', email).maybeSingle();
-  const [orders, subscriptions, reviews, subscriber, programs] = await Promise.all([
+  const [orders, subscriptions, reviews, subscriber, programs, kits] = await Promise.all([
     db().from('orders').select('order_number, created_at, kind, status, email, currency, subtotal_cents, discount_cents, tax_cents, shipping_cents, total_cents, shipping_name, shipping_address, order_items(product_slug, product_name, purchase_mode, bottles, quantity, unit_amount_cents), fulfilments(status, carrier, tracking_number, shipped_at)').eq('email', email).order('created_at'),
     customer ? db().from('subscriptions').select('status, frequency_days, amount_cents, current_period_end, cancel_at_period_end, paused, created_at').eq('customer_id', customer.id) : Promise.resolve({ data: [] }),
     db().from('reviews').select('product_slug, name, rating, title, body, status, created_at').eq('email', email),
     db().from('subscribers').select('email, source, status, goal, created_at').eq('email', email).maybeSingle(),
     db().from('program_enrollments').select('program, started_at, last_step, completed_at').eq('email', email),
+    db().from('kit_orders').select('kit_slug, status, dob, sex, state, partner_order_id, barcode, created_at').eq('email', email),
   ]);
   const body = {
     exported_at: new Date().toISOString(),
@@ -25,6 +26,7 @@ export async function GET(req: NextRequest) {
     reviews: reviews.data ?? [],
     marketing: subscriber.data ?? null,
     programs: programs.data ?? [],
+    test_kits: kits.data ?? [],
   };
   return new NextResponse(JSON.stringify(body, null, 2), {
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': 'attachment; filename="noovit-my-data.json"', 'Cache-Control': 'no-store' },

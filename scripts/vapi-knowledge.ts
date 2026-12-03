@@ -7,7 +7,8 @@ import type { Product } from '@/types';
 import { readCatalog } from './catalog-source';
 import { asLowAs, packOptions, PUBLIC_DIETARY_TAGS } from '@/data/products';
 import { GENERAL_FAQS, SUBSCRIPTION_PERKS } from '@/data/content';
-import { TEST_KITS } from '@/lib/tests';
+import { TEST_KITS, kitForSale } from '@/lib/tests';
+import { kitsEnabled, kitExcludedStates } from '@/lib/kits/config';
 import { PROGRAM, WEEKS, FAQS as PROGRAM_FAQS } from '@/lib/programs/perimenopause';
 import { GUIDES } from '@/lib/guides';
 import { productPath, testPath, HUB_URL } from '@/lib/urls';
@@ -150,11 +151,14 @@ ${bundles.map((p) => productBlock(p, bySlug)).join('\n\n')}
 - Free evidence guides at noovit dot com/guides explain what the research says about an ingredient, how strong the evidence is, typical doses, side effects and who should avoid it. Topics: ${GUIDES.map((g) => g.ingredient).join(', ')}.
 - Shop by audience: Women's Health at noovit dot com${HUB_URL.women}, Men's Health at noovit dot com${HUB_URL.men}.
 
-## At-home tests (all coming soon)
-- None of the at-home tests are available yet. There is no price yet. Each test page has a waitlist: tap Notify me to hear when it launches. All tests are listed at noovit dot com${HUB_URL.tests}.
-- The tests are for wellness screening, not diagnosis. Results should be discussed with a doctor.
+${kitsEnabled() ? `## At-home tests
+- Kits marked "available" can be ordered on their page; the others are coming soon with a waitlist (Notify me). All tests are listed at noovit dot com${HUB_URL.tests}.
+- How it works: order online (date of birth and sex are needed for the lab's reference ranges), the kit ships free in plain packaging, collect a finger-prick sample at home, post it back in the prepaid envelope. A licensed clinician reviews the order and a CLIA-certified lab partner analyzes the sample. Results arrive online on the lab's secure results page, usually 3 to 5 business days after the lab gets the sample. Noovit never sees results.
+- Adults 18 and over only. Not available in ${kitExcludedStates().join(', ')}. Cancel for a full refund until the kit ships; shipped kits can't be returned. If the lab can't analyze a sample, the team arranges a replacement.` : `## At-home tests (all coming soon)
+- None of the at-home tests are available yet. There is no price yet. Each test page has a waitlist: tap Notify me to hear when it launches. All tests are listed at noovit dot com${HUB_URL.tests}.`}
+- The tests are for wellness screening, not diagnosis. Results should be discussed with a doctor. Never interpret a caller's results.
 - When summarizing a call or taking a message, do not name the test the caller asked about.
-${humanKits.map((k) => (k.sensitive ? `- ${k.name}: coming soon.` : `- ${k.name}: ${sentence(k.short)}${/finger-prick/i.test(k.short) ? '' : ` ${sentence(k.collection)}`} Coming soon. Page: noovit dot com${testPath(k.slug)}`)).join('\n')}
+${humanKits.map((k) => (k.sensitive ? `- ${k.name}: coming soon.` : `- ${k.name}: ${sentence(k.short)}${/finger-prick/i.test(k.short) ? '' : ` ${sentence(k.collection)}`} ${kitsEnabled() && kitForSale(k) ? `Available, $${k.price}.` : 'Coming soon.'} Page: noovit dot com${testPath(k.slug)}`)).join('\n')}
 ${petKits.length ? `\nPet tests (coming soon, for dogs and cats${petsOnSale ? '' : '; Noovit has no pet supplements for sale yet'}):\n${petKits.map((k) => `- ${k.name}: ${sentence(k.short)} Coming soon.`).join('\n')}` : ''}
 
 ## Free program: ${PROGRAM.name}

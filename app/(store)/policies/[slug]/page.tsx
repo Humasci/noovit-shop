@@ -8,7 +8,7 @@ import { pageLd } from '@/lib/structured-data';
 // Drafts (21 Nov audit): written to match what the site actually does. Have a US lawyer review them before launch
 // (docs/hiring brief 02). `id` gives a section an anchor (e.g. /policies/privacy#choices).
 type Section = { h: string; p: string | string[]; id?: string };
-const UPDATED = 'November 21, 2026';
+const UPDATED = 'December 3, 2026';
 const POLICIES: Record<string, { title: string; intro?: string; sections: Section[] }> = {
   'delivery-returns': {
     title: 'Delivery & Returns',
@@ -16,6 +16,11 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
       { h: 'Shipping', p: 'Free standard shipping on all US orders. Orders usually ship within 2–5 business days and arrive 2–4 business days after shipping (USPS). You get a tracking link by email as soon as your order ships. We ship to US addresses only.' },
       { h: '90-day first-bottle guarantee', p: "If the first bottle you try of any product isn't right for you, tell us within 90 days of delivery and we'll refund the price of that bottle, opened or not. No need to send it back. One refund per product per customer. Damaged, missing or wrong items are replaced free (see below)." },
       { h: 'Damaged or missing items', p: 'Let us know within 14 days of delivery and we will send a replacement at no cost.' },
+      { id: 'test-kits', h: 'At-home test kits', p: [
+        'Test kits ship from our lab partner, Choose Health, in plain packaging with a prepaid envelope to return your sample. Kits can’t ship to New York, New Jersey or Rhode Island, and are for adults 18+ only.',
+        'You can cancel for a full refund until your kit ships. Once a kit has shipped it can’t be returned, because it is a single-use medical collection kit. If your kit arrives damaged, or the lab can’t analyze your sample, contact us and we will arrange a replacement.',
+        'The 90-day first-bottle guarantee applies to supplements, not to test kits.',
+      ] },
     ],
   },
   privacy: {
@@ -24,12 +29,13 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
     sections: [
       { h: 'What we collect', p: [
         'Information you give us: your name, email, shipping address and order details when you buy; your email when you join our list, a waitlist (including which at-home test you are interested in) or contact us; reviews you submit; your answers to the quiz; and questions you type into the AI advisor.',
+        'If you order an at-home test kit: your date of birth, sex and phone number, which our lab partner needs to process the test. We pass them to the lab partner and delete the date of birth from our systems once the lab has your order. We never receive or store your test results.',
         'Payment details are entered on Stripe’s secure checkout page. We never see or store your full card number.',
         'Information collected automatically: pages visited, device and browser type, approximate location from your IP address, and cookies or similar technologies (see “Cookies, analytics and ads”).',
       ] },
       { h: 'How we use it', p: 'To process and ship orders, manage subscriptions, provide support, send the emails you asked for (order updates, and marketing only if you opted in), improve the site, prevent fraud and meet legal obligations.' },
       { h: 'Who we share it with', p: [
-        'Service providers who work for us: Stripe (payments), Supliful (manufacturing and shipping; receives your name and address), Supabase (database), Vercel (hosting), Resend (email delivery), Google (Tag Manager and Analytics; and Gemini, which answers AI advisor questions), and, if enabled, Klaviyo (email marketing).',
+        'Service providers who work for us: Stripe (payments), Supliful (manufacturing and shipping; receives your name and address), Choose Health and its affiliated clinicians and CLIA-certified labs (at-home test kits: receive the details above to ship your kit, review the order, run the test and give you your results under their own privacy policy and HIPAA), Supabase (database), Vercel (hosting), Resend (email delivery), Google (Tag Manager and Analytics; and Gemini, which answers AI advisor questions), and, if enabled, Klaviyo (email marketing).',
         'Advertising partners (Meta, TikTok, Google) receive limited browsing information through cookies so we can measure and show ads, unless you opt out (below). Under some US state laws this counts as “sharing” or “selling” for targeted advertising.',
         'We may also disclose information to comply with the law, protect our rights, or as part of a business transfer.',
       ] },
@@ -39,7 +45,7 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
         'Unsubscribe from marketing emails with the link in any email.',
         'Depending on where you live (for example California, Colorado, Connecticut, Virginia, Texas, Oregon and other states), you may have the right to know, access, correct, delete or get a copy of your personal information, to limit the use of sensitive information, and to appeal our decision. Email us to make a request; we will verify it and reply within the time the law requires. We will not discriminate against you for using these rights.',
       ] },
-      { h: 'Health-related information', p: 'Some information can relate to your health: products you buy, quiz answers, which at-home test you join a waitlist for, or questions you ask the AI advisor. We use it only to provide what you asked for, never for advertising. See our Consumer Health Data Privacy Policy.' },
+      { h: 'Health-related information', p: 'Some information can relate to your health: products you buy, the at-home tests you order or join a waitlist for, quiz answers, or questions you ask the AI advisor. We use it only to provide what you asked for, never for advertising, and we never share which test you ordered with advertising or analytics partners. See our Consumer Health Data Privacy Policy.' },
       { id: 'ai-advisor', h: 'AI advisor', p: 'Questions you type are sent to Google’s Gemini service to generate an answer and are processed under Google’s terms. Please don’t enter personal health details, names or contact information.' },
       { h: 'Retention and security', p: 'We keep order records as long as tax and accounting rules require, and other information only as long as needed for the purposes above. We use encryption in transit and access controls, but no system is perfectly secure.' },
       { h: 'Children', p: 'Our site is not directed to children under 13 and we do not knowingly collect their information. Some products are for adults 18+ only.' },
@@ -50,10 +56,11 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
     title: 'Consumer Health Data Privacy Policy',
     intro: `Last updated ${UPDATED}. This policy applies to “consumer health data” as defined by Washington’s My Health My Data Act, Nevada SB 370 and similar laws.`,
     sections: [
-      { h: 'What we collect', p: 'Products you buy or view that relate to a health goal, your quiz answers (for example goals, symptoms, diet or pregnancy status), which at-home test you join a waitlist for, and questions you ask the AI advisor.' },
-      { h: 'Where it comes from', p: 'Directly from you when you shop, take the quiz, join a waitlist or use the advisor.' },
-      { h: 'Why we use it', p: 'Only to provide the products and services you request: fulfilling orders, recommending products in the quiz, telling you when a test launches, and answering your question. We do not use it for advertising and we do not sell it.' },
-      { h: 'Who we share it with', p: 'Only the service providers needed to deliver those services (Stripe, Supliful, Supabase, Vercel, Resend, and Google Gemini for the advisor), under contracts that limit their use. We do not share it with advertising partners: no analytics or ad tags run on our at-home test pages.' },
+      { h: 'What we collect', p: 'Products you buy or view that relate to a health goal, the at-home tests you order (with the date of birth and sex the lab needs) or join a waitlist for, your quiz answers (for example goals, symptoms, diet or pregnancy status), and questions you ask the AI advisor. We do not collect or store test results: they stay with the lab partner.' },
+      { h: 'Where it comes from', p: 'Directly from you when you shop, order a test, take the quiz, join a waitlist or use the advisor.' },
+      { h: 'Why we use it', p: 'Only to provide the products and services you request: fulfilling orders, sending your test kit to our lab partner, recommending products in the quiz, telling you when a test launches, and answering your question. We do not use it for advertising and we do not sell it.' },
+      { h: 'Who we share it with', p: 'Only the service providers needed to deliver those services (Stripe, Supliful, Choose Health and its clinicians and labs for test kits, Supabase, Vercel, Resend, and Google Gemini for the advisor), under contracts that limit their use. We do not share it with advertising partners: no analytics or ad tags run on our at-home test pages, and test orders are never sent to marketing tools.' },
+      { h: 'How long we keep it', p: 'The date of birth you give for a test kit is deleted once the lab partner has your order. Order records are kept as long as tax and accounting rules require.' },
       { h: 'Your rights', p: 'You can confirm whether we hold your consumer health data, see it, ask us to delete it, and withdraw consent. Email us from the address you used with us; we will respond within 45 days. You can appeal a decision by replying to our response.' },
     ],
   },
@@ -66,6 +73,11 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
       { h: 'Orders and pricing', p: 'Prices are in USD and may change. We may refuse or cancel an order (for example a pricing error or suspected fraud) and will refund any payment in full.' },
       { h: 'Subscriptions', p: 'Subscriptions renew automatically at the frequency and price shown when you subscribed until you cancel. You can change or cancel online from “My Account” at any time before your next billing date. If a subscription price changes, we email you before your next renewal so you can cancel or change it.' },
       { h: 'Returns and guarantee', p: 'See Delivery & Returns for our 90-day first-bottle guarantee and how to claim it.' },
+      { id: 'test-kits', h: 'At-home test kits', p: [
+        'Our at-home tests are wellness screens, not a diagnosis, and not a substitute for care from your doctor. They are for adults 18+ and can’t be shipped to every state.',
+        'Kits are processed by our lab partner, Choose Health: its affiliated licensed clinicians review each order, CLIA-certified labs analyze your sample, and Choose Health gives you your results on its secure results page, under its own terms and privacy policy. Noovit never sees your results.',
+        'Follow the collection instructions in the kit. If the lab can’t analyze your sample, we will arrange a replacement. Discuss any result outside the normal range with your doctor. If you have symptoms that worry you, contact your doctor; in an emergency, call 911.',
+      ] },
       { h: 'Discount codes', p: 'One code per order unless stated. Codes have no cash value and may expire.' },
       { h: 'Reviews', p: 'Reviews must be honest and about your own experience. We moderate reviews for spam and offensive content, but we do not remove reviews because they are negative.' },
       { h: 'Intellectual property', p: 'The site’s content, design and brand belong to Noovit LLC and may not be copied without permission.' },

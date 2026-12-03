@@ -37,6 +37,8 @@ export async function eraseCustomer(f: FormData) {
     db().from('reviews').delete().eq('email', c.email),
     db().from('subscribers').delete().eq('email', c.email),
     db().from('abandoned_checkouts').delete().eq('email', c.email),
+    // Test kits: keep the row (and the lab partner's order id) for support, without personal details.
+    db().from('kit_orders').update({ email: placeholder, dob: null, sex: null, state: null }).eq('email', c.email),
   ]);
   const failed = steps.find((s) => s.error);
   if (failed) return back(`Delete failed: ${failed.error!.message}`);

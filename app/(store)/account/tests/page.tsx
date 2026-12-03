@@ -28,9 +28,10 @@ export default async function TestsPage() {
                   </div>
                   <p className="mt-1 text-[var(--color-muted)]">Order <Link href={`/account/orders/${o.number}`} className="font-semibold underline">#{o.number}</Link> · {day(o.placed)}</p>
                   <ol className="mt-4 grid gap-2 text-[var(--color-muted)]">
-                    <li>1. Your kit arrives with a prepaid return envelope.</li>
-                    <li>2. Collect your sample at home and mail it back the same day.</li>
-                    <li>3. The lab emails you when your results are ready, with a link to its secure results page.</li>
+                    <li>1. Your kit arrives in plain packaging with a prepaid return envelope.</li>
+                    <li>2. Register it online with the code in the box, so the lab can match your sample to you.</li>
+                    <li>3. Collect your sample at home and mail it back the same day.</li>
+                    <li>4. A clinician reviews the order and the lab analyzes your sample. You get an email when results are ready (usually 3–5 business days after the lab receives it), with a link to the lab&apos;s secure results page.</li>
                   </ol>
                   <Link href={testPath(i.slug)} className="mt-4 inline-block font-semibold underline">How this test works</Link>
                 </Card>

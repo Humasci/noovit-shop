@@ -6,7 +6,9 @@ import { siteLive } from '@/lib/launch';
 import { PUBLIC_EARLY_GUIDES } from '@/lib/public-early';
 import { getStoreProducts } from '@/lib/catalog/server';
 import { getPublishedPosts } from '@/lib/blog';
-import { TEST_KITS } from '@/lib/tests';
+import { TEST_KITS, kitForSale } from '@/lib/tests';
+import { kitsEnabled } from '@/lib/kits/config';
+import { ordersOpen } from '@/lib/launch';
 import { productPath } from '@/lib/urls';
 
 export const revalidate = 3600;
@@ -30,8 +32,9 @@ export async function GET() {
     '## Products',
     ...products.filter((p) => p.status === 'active').map((p) => `- [${p.name}](${SITE_URL}${productPath(p.slug)}): ${p.description}`),
     '',
-    '## At-home tests (coming soon)',
-    ...TEST_KITS.map((k) => `- [${k.name}](${SITE_URL}/at-home-tests/${k.slug}): ${k.short}`),
+    '## At-home tests',
+    // Sensitive kits are listed by name only; available kits show their price.
+    ...TEST_KITS.filter((k) => !k.pets).map((k) => `- [${k.name}](${SITE_URL}/at-home-tests/${k.slug})${k.sensitive ? '' : `: ${k.short}`}${kitsEnabled() && ordersOpen() && kitForSale(k) ? ` ($${k.price}, finger-prick sample at home, CLIA-certified lab partner)` : ' (coming soon)'}`),
     '',
     '## Policies',
     `- [Delivery & returns](${SITE_URL}/policies/delivery-returns): free US shipping, 90-day first-bottle guarantee (refund on the first bottle of any product, opened or not)`,

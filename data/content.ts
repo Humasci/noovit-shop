@@ -36,6 +36,9 @@ export const GENERAL_FAQS: FAQ[] = [
   { q: 'When will my order ship?', a: 'Orders usually ship within 2–5 business days, and delivery takes 2–4 business days after dispatch.' },
   { q: 'How do I track my order?', a: 'You will receive a tracking link by email as soon as your order ships.' },
   { q: 'Can I change or cancel my subscription?', a: 'Yes — anytime from My Account, with no fees. You can also skip the next order or pause there.' },
+  { q: 'How do your at-home tests work?', a: 'You collect a finger-prick sample at home and post it back in the prepaid envelope. A licensed clinician reviews each order, a CLIA-certified, CAP-accredited US lab partner analyzes your sample, and your results arrive online, usually 3–5 business days after the lab receives it. Kits are for adults 18+ and can’t ship to New York, New Jersey or Rhode Island. They are wellness screens, not a diagnosis: share your results with your doctor.' },
+  { q: 'Do you see my test results?', a: 'No. Your results go to you on our lab partner’s secure results page. We never see or store them, and we never use which test you ordered for advertising.' },
+  { q: 'Can I return a test kit?', a: 'You can cancel for a full refund until your kit ships. Once shipped, a kit can’t be returned because it’s a single-use collection kit. If it arrives damaged, or the lab can’t analyze your sample, contact us and we’ll arrange a replacement. The 90-day first-bottle guarantee covers supplements.' },
   { q: 'How can I contact customer service?', a: 'Use our contact form or email us. We reply within one business day.' },
 ];
 

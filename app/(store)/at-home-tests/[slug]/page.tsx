@@ -35,6 +35,7 @@ export default async function TestKitPage({ params }: { params: Promise<{ slug: 
     ? ['Order your kit; it ships free.', 'Collect a sample at home in minutes.', 'Read the result, or get it from our testing partner, and share it with your vet.']
     : [
         'Order online. Your kit ships free, in plain packaging.',
+        'Register your kit online with the code in the box, so the lab can match your sample to you.',
         `Collect your sample at home: ${k.collection.replace(/,? at home/i, '').toLowerCase()}. It takes a few minutes, with step-by-step instructions in the box.`,
         'Post it back the same day in the prepaid return envelope.',
         'A licensed clinician reviews your order, and a CLIA-certified, CAP-accredited US lab analyzes your sample.',
@@ -84,7 +85,7 @@ export default async function TestKitPage({ params }: { params: Promise<{ slug: 
       <section className="border-b border-[var(--color-line)] bg-white">
         <div className="container px-6 py-12">
           <h2 className="text-3xl md:text-4xl">How it works</h2>
-          <ol className={`mt-8 grid gap-4 sm:grid-cols-2 ${steps.length > 3 ? 'lg:grid-cols-5' : 'lg:grid-cols-3'}`}>
+          <ol className={`mt-8 grid gap-4 sm:grid-cols-2 ${steps.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-3'}`}>
             {steps.map((s, i) => (
               <li key={s} className="relative rounded-3xl border border-[var(--color-line)] bg-[var(--color-soft)] p-6">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold text-white" style={{ background: categoryColor(k.category) }}>{i + 1}</span>

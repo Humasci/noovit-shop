@@ -39,14 +39,17 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
   // Signed in by /api/account/after-checkout (this browser started the checkout), or already signed in as the buyer.
   const signedIn = (await accountEmail()) === session.customer_details?.email?.trim().toLowerCase();
   const { gcr_merchant_id } = await getSettings();
+  // Test kits are health purchases: never reported to analytics or ad tags, or to Google Customer Reviews
+  // (FTC Health Breach Notification Rule), and the page explains the next steps instead.
+  const kit = session.metadata?.kind === 'kit';
 
   return (
     <div className="container max-w-2xl px-6 py-20">
       <ClearCart />
-      {gcr_merchant_id && session.customer_details?.email && (
+      {!kit && gcr_merchant_id && session.customer_details?.email && (
         <CustomerReviewsOptIn merchantId={gcr_merchant_id} orderId={session.id} email={session.customer_details.email} />
       )}
-      <PurchaseTracker
+      {!kit && <PurchaseTracker
         transactionId={session.id}
         value={(session.amount_total ?? 0) / 100}
         items={(session.line_items?.data ?? []).map((li) => ({
@@ -55,13 +58,18 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
           price: (li.price?.unit_amount ?? 0) / 100,
           quantity: li.quantity ?? 1,
         }))}
-      />
+      />}
       <div className="text-center">
         <CheckCircle2 className="mx-auto h-14 w-14 text-[var(--color-green)]" />
         <h1 className="mt-4 text-4xl">Thank you{firstName ? `, ${firstName}` : ''}!</h1>
         <p className="mt-3 text-[var(--color-muted)]">
           Your order is confirmed. We&apos;ve sent a receipt to <b>{session.customer_details?.email}</b> and will email tracking as soon as it ships.
         </p>
+        {kit && (
+          <p className="mx-auto mt-4 max-w-lg text-sm text-[var(--color-ink)]/80" data-testid="kit-next-steps">
+            Your test kit ships from our lab partner in plain packaging. When it arrives, register it with the code in the box, collect your sample and post it back the same day. Your results go to the lab&apos;s secure results page; we never see them.
+          </p>
+        )}
       </div>
 
       <div className="mt-10 rounded-3xl bg-[var(--color-soft)] p-8">
