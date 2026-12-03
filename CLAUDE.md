@@ -55,7 +55,7 @@ Read this first. It is the standing context for any session working on this repo
 - **Label ("A3", 29 Oct):** colour block with category, name, benefit* and vertical "noovit" wordmark; white band with
   the dose per serving (single-ingredient products; blends show key ingredients) on the left and the net quantity at
   legal size on the right; "Dietary supplement" + servings below. Supliful tub template = 11" × 3" trim + 0.125" bleed
-  (`tubLabelSvg`, `npm run labels` → `design/labels/<slug>.tub.png`/`.tub.pdf`). Bottle = Supliful template 6.0" × 2.25" + 0.125" bleed,
+  (`tubLabelSvg`, `npm run labels` → `design/labels/<slug>.tub.png`/`.tub.pdf`). Bottle = 6.0" × 2.5" trim + 0.125" bleed (3 Dec: Supliful's Magnesium editor; `DEFAULT_BOTTLE_TRIM_H`; the 2.25" design sits centred, colour fills the rest; `<slug>.label-6x2.25.pdf` for editors that ask 6" × 2.25", like the old CoQ10 template),
   panels Info | Front | Facts (`LABEL`, template in `design/supliful-templates/bottle`); upload file `design/labels/<slug>.label.pdf`
   (text outlined). All label text ≥ 5 pt (Supliful's minimum; 1 unit = 0.72 pt); `npm run labels` warns on overflow;
   long ingredient names can take a shorter `label` for the printed panel. Origin claim on the info panel. Distributor line:

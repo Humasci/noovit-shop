@@ -1,6 +1,6 @@
 # Label readiness: core range (checked 16 Nov 2026)
 
-Files: `design/labels/<slug>.label.pdf` (bottle upload file, 6.25" × 2.5" with bleed, text outlined) and
+Files: `design/labels/<slug>.label.pdf` (bottle upload file, 6.25" × 2.75" with bleed = 6" × 2.5" trim since 3 Dec, Supliful's Magnesium editor; `<slug>.label-6x2.25.pdf` for 6" × 2.25" editors; text outlined) and
 `design/labels/creatine.tub.png` / `.tub.pdf` (tub). Regenerate with `npm run labels`.
 
 ## What every label already has (checked on all six)
