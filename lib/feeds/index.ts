@@ -7,6 +7,7 @@ import { GOAL_PAGES } from '@/lib/goals';
 import { goalsForProduct } from '@/lib/quiz';
 import { FOR_HER_WEB } from '@/lib/for-her';
 import { labelCounts, netQuantity } from '@/lib/labels/svg';
+export { kitFeedItems } from '@/lib/feeds/kits';
 
 const GOOGLE_CATEGORY = {
   human: 'Health & Beauty > Health Care > Fitness & Nutrition > Vitamins & Supplements',
@@ -28,6 +29,7 @@ export interface FeedItem {
   isBundle: boolean;
   goal: string;
   forHer: boolean;
+  kit?: boolean; // at-home test kit (lib/feeds/kits.ts): no returns once shipped
 }
 
 // Shopping titles: brand + product + the spec people search for + count, e.g.
@@ -172,8 +174,8 @@ export function openaiFeed(items: FeedItem[], site: string) {
         target_countries: ['US'],
         store_country: 'US',
         shipping_price: '0.00 USD',
-        accepts_returns: true,
-        return_deadline_in_days: 90,
+        // Kits: cancel for a refund until shipped, no returns after (policies/delivery-returns).
+        ...(i.kit ? { accepts_returns: false } : { accepts_returns: true, return_deadline_in_days: 90 }),
         return_policy: `${site}/policies/delivery-returns`,
         seller_privacy_policy: `${site}/policies/privacy`,
         seller_tos: `${site}/policies/terms`,

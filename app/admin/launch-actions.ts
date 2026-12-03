@@ -4,6 +4,7 @@ import { redirect, unstable_rethrow } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { requireAdmin } from '@/lib/admin/auth';
 import { sendOpenNotices } from '@/lib/marketing/launch';
+import { submitIndexNow } from '@/lib/indexnow';
 
 const back = (msg: string): never => redirect(`/admin?msg=${encodeURIComponent(msg)}`);
 
@@ -20,4 +21,13 @@ export async function sendOpenNoticesAction() {
   }
   revalidatePath('/admin');
   back(msg);
+}
+
+// Admin overview → Store status → "Send all pages to Bing": every sitemap address through IndexNow (lib/indexnow.ts).
+export async function submitSitemapToIndexNow() {
+  await requireAdmin('marketing');
+  const { default: sitemap } = await import('@/app/sitemap');
+  const urls = (await sitemap()).map((e) => e.url);
+  const r = await submitIndexNow(urls);
+  back(r.ok ? `${urls.length} pages sent to Bing through IndexNow.` : `Not sent: ${r.skipped ?? `IndexNow answered ${r.status}`}.`);
 }

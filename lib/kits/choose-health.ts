@@ -7,7 +7,12 @@ import 'server-only';
 
 const base = () => (process.env.CHOOSE_HEALTH_API_URL ?? '').replace(/\/+$/, '');
 const key = () => process.env.CHOOSE_HEALTH_API_KEY ?? '';
-export const chooseHealthConfigured = () => Boolean(base() && key());
+// Placeholders in Vercel (owner, 3 Dec: added before Choose Health sent real keys) must not count as connected: the URL
+// has to be Choose Health's own HTTPS address (or the local test fake) and the key a real-looking token.
+const PLACEHOLDER = /placeholder|change.?me|todo|tbd|xxx|example|your[-_ ]?key|^test$/i;
+export const realKey = (k: string) => k.length >= 16 && !PLACEHOLDER.test(k);
+const realUrl = (u: string) => /^https:\/\/([a-z0-9-]+\.)*choosehealth\.io(\/|$)/i.test(u) || (!!process.env.STRIPE_MOCK_PORT && /^http:\/\/127\.0\.0\.1:\d+\//.test(u));
+export const chooseHealthConfigured = () => realUrl(base()) && realKey(key());
 
 export class ChooseHealthError extends Error {}
 

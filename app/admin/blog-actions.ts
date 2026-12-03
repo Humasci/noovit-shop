@@ -6,6 +6,8 @@ import { requireAdmin } from '@/lib/admin/auth';
 import { db } from '@/lib/db/server';
 import { BLOG_TAG } from '@/lib/blog';
 import { deleteImage, uploadImage } from '@/lib/storage';
+import { submitIndexNow } from '@/lib/indexnow';
+import { SITE_URL } from '@/lib/site';
 
 const str = (f: FormData, k: string, max: number) => String(f.get(k) ?? '').trim().slice(0, max);
 const back = (path: string, msg: string): never => redirect(`${path}?msg=${encodeURIComponent(msg)}`);
@@ -57,6 +59,7 @@ export async function savePost(f: FormData) {
   if (error) back(path, error.message);
   updateTag(BLOG_TAG);
   revalidatePath('/admin/blog', 'layout');
+  if (status === 'published') await submitIndexNow([`${SITE_URL}/blog/${slug}`, `${SITE_URL}/blog`]);
   back(`/admin/blog/${slug}`, status === 'published' ? 'Post published.' : 'Draft saved.');
 }
 

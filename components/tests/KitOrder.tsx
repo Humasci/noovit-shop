@@ -79,7 +79,7 @@ export function KitOrder({ kit, name, price, sex, excluded, addon }: { kit: stri
           <input name="addon" type="checkbox" className="mt-1" />
           <span>
             <b>Add {addon.name}</b> (1 bottle) for <b>${addon.price}</b> <span className="text-[var(--color-muted)] line-through">${addon.regular}</span>
-            <span className="block text-xs text-[var(--color-muted)]">Test-and-supplement price. It ships separately from our supplement partner.</span>
+            <span className="block text-xs text-[var(--color-muted)]">Test-and-supplement price. Two packages: the kit comes from our lab partner, the supplement from our supplement partner, so they arrive separately, often a few days apart.</span>
           </span>
         </label>
       )}

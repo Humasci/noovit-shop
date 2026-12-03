@@ -68,6 +68,11 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
         {kit && (
           <p className="mx-auto mt-4 max-w-lg text-sm text-[var(--color-ink)]/80" data-testid="kit-next-steps">
             Your test kit ships from our lab partner in plain packaging. When it arrives, register it with the code in the box, collect your sample and post it back the same day. Your results go to the lab&apos;s secure results page; we never see them.
+            {session.metadata?.addon && (
+              <span className="mt-2 block" data-testid="kit-separate">
+                Your supplement ships separately from our supplement partner, so expect two packages, often a few days apart. You&apos;ll get tracking for each.
+              </span>
+            )}
           </p>
         )}
       </div>

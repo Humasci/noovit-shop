@@ -1,5 +1,9 @@
 'use server';
 
+import { submitIndexNow } from '@/lib/indexnow';
+import { SITE_URL } from '@/lib/site';
+import { productPath } from '@/lib/urls';
+
 import { revalidatePath, updateTag } from 'next/cache';
 import { requireAdmin } from '@/lib/admin/auth';
 import { db } from '@/lib/db/server';
@@ -138,6 +142,8 @@ export async function saveProduct(input: ProductInput, isNew: boolean): Promise<
   refresh();
   const { data: saved } = await db().from('products').select('*').eq('slug', slug).single();
   const stripeNote = await syncToStripe(buildProduct(saved));
+  // Tell Bing the page changed (IndexNow; skipped pre-launch, outside production or without a key).
+  if (status === 'active') await submitIndexNow([`${SITE_URL}${productPath(slug)}`]);
   return { ok: true, slug, message: `${isNew ? 'Product created' : 'Saved'}.${stripeNote}` };
 }
 

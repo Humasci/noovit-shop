@@ -5,6 +5,9 @@
 //   design/packaging/kits/<slug>.front.png   flat front panel (5" × 7" at 300 dpi), for the lab/printer brief
 //   design/packaging/kits/<slug>.box.png     simple 3D mock-up (front + side) on the studio backdrop
 //   design/packaging/kits/lineup.png         four boxes together
+//   design/packaging/kits/<slug>.lid.png     horizontal box: flat lid 7" × 4" at 300 dpi (no marker list)
+//   design/packaging/kits/<slug>.flat-box.png horizontal box mock-up; lineup-flat.png four of them
+//   public/images/kits/<slug>.jpg            the horizontal mock-up as JPG for kits on sale (shopping feeds: lib/feeds/kits.ts)
 // Drafts only: final dielines come from the lab partner (IHD Lab) once they confirm box sizes and print options.
 // Run: npx tsx --conditions=react-server scripts/kit-packaging.ts
 import { readdirSync, writeFileSync, mkdirSync } from 'fs';
@@ -14,7 +17,8 @@ import { wordmark as wm, ORANGE } from '@/lib/labels/svg';
 // On the colour band and side panel the cross goes white (orange on saffron or berry turns muddy).
 const wordmark = (cx: number, y: number, size: number, mode: 'print', color: string) => wm(cx, y, size, mode, color).split(`fill="${ORANGE}"`).join(`fill="${color}"`);
 import { CORNER_TILES } from '@/components/brand/MosaicCorner';
-import { TEST_KITS, TEST_CATEGORIES } from '@/lib/tests';
+import sharp from 'sharp';
+import { TEST_KITS, TEST_CATEGORIES, kitForSale } from '@/lib/tests';
 
 const NAVY = '#14213d';
 const INK = '#1f2937';
@@ -114,12 +118,71 @@ function boxMock(kit: (typeof TEST_KITS)[number], scale = 0.42) {
 }
 const defs = `<defs><filter id="blur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="10"/></filter></defs>`;
 
+// Horizontal box (owner, 3 Dec: "horizontal, less details, discreet from the outside", as in the homepage hero photo).
+// A flat lid 7" × 4": category, kit name and the sample type only; no marker names outside. The colour band carries
+// the wordmark and "At-home test kit". The markers go on the back or inside (lab partner's leaflet).
+const HW = 2100, HH = 1200, HM = 120, EDGE = 300; // 300 = 1" box depth at 300 dpi
+function lid(kit: (typeof TEST_KITS)[number]) {
+  const cat = TEST_CATEGORIES.find((c) => c.id === kit.category)!;
+  const color = cat.color;
+  const nameLines = wrap(kit.name, 116, HW - 2 * HM - 420, 0.56);
+  const nameY = 400;
+  const shortLines: string[] = []; // discreet outside (owner, 3 Dec): no marker names on the lid
+  const shortY = nameY + (nameLines.length - 1) * 126 + 40;
+  const n = kit.markers.length;
+  const sample = kit.collection.replace(/,? at home/i, '');
+  const metaY = shortY + shortLines.length * 66 + 70;
+  const bandY = HH - 300;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${HW}" height="${HH}" viewBox="0 0 ${HW} ${HH}">
+    <rect width="${HW}" height="${HH}" fill="#ffffff"/>
+    ${corner(HW - 90, 90, 70, color)}
+    <rect x="${HM}" y="${HM + 70}" width="30" height="30" rx="6" fill="${color}"/>
+    <text x="${HM + 52}" y="${HM + 96}" font-family="Inter" font-weight="600" font-size="36" letter-spacing="3.6" fill="${MUTED}">${esc(cat.name.toUpperCase())}</text>
+    ${textLines(nameLines, HM, nameY, 126, `font-family="Manrope" font-weight="600" font-size="116" letter-spacing="-3" fill="${NAVY}"`)}
+    ${textLines(shortLines, HM, shortY, 66, `font-family="Inter" font-size="50" fill="${INK}" fill-opacity="0.82"`)}
+    <line x1="${HM}" y1="${metaY + 40}" x2="${HW - HM}" y2="${metaY + 40}" stroke="${LINE}" stroke-width="3"/>
+    <text x="${HM}" y="${metaY}" font-family="Inter" font-size="38" fill="${MUTED}">${n} ${n === 1 ? 'marker' : 'markers'} · ${esc(sample)} at home</text>
+    <rect x="0" y="${bandY}" width="${HW}" height="300" fill="${color}"/>
+    ${wordmark(HM + (3.46 * 96) / 2, bandY + 190, 96, 'print', '#ffffff')}
+    <text x="${HW - HM}" y="${bandY + 172}" text-anchor="end" font-family="Inter" font-weight="600" font-size="44" fill="#ffffff">At-home test kit</text>
+  </svg>`;
+}
+// The box's long front edge: plain colour, no text (what a courier or neighbour could see).
+function edge(kit: (typeof TEST_KITS)[number]) {
+  const color = TEST_CATEGORIES.find((c) => c.id === kit.category)!.color;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${HW}" height="${EDGE}" viewBox="0 0 ${HW} ${EDGE}">
+    <rect width="${HW}" height="${EDGE}" fill="${color}"/><rect width="${HW}" height="${EDGE}" fill="#000" opacity="0.12"/>
+  </svg>`;
+}
+// Mock-up: the lid seen from slightly above (foreshortened), the front edge below it, soft shadow.
+function flatMock(kit: (typeof TEST_KITS)[number], scale = 0.42) {
+  const l = `data:image/png;base64,${render(lid(kit), HW).toString('base64')}`;
+  const e = `data:image/png;base64,${render(edge(kit), HW).toString('base64')}`;
+  const fw = HW * scale, fh = HH * scale * 0.82, eh = EDGE * scale * 0.7;
+  return { fw, fh: fh + eh, body: (x: number, y: number) => `
+    <ellipse cx="${x + fw / 2}" cy="${y + fh + eh + 4}" rx="${fw * 0.54}" ry="16" fill="#000" opacity="0.12" filter="url(#blur)"/>
+    <image href="${l}" x="${x}" y="${y}" width="${fw}" height="${fh}" preserveAspectRatio="none"/>
+    <image href="${e}" x="${x}" y="${y + fh}" width="${fw}" height="${eh}" preserveAspectRatio="none"/>
+    <rect x="${x}" y="${y}" width="${fw}" height="${fh + eh}" fill="none" stroke="#000" stroke-opacity="0.06" stroke-width="1.5"/>` };
+}
+
 const kits = TEST_KITS.filter((k) => !k.pets);
 for (const k of kits) {
   out(`${OUT}/${k.slug}.front.png`, render(front(k), W));
   const b = boxMock(k);
   const cw = 1100, ch = 1100, x = (cw - b.fw - b.sw) / 2, y = (ch - b.fh) / 2 + b.rise / 2;
-  out(`${OUT}/${k.slug}.box.png`, render(`<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}">${defs}<rect width="${cw}" height="${ch}" fill="${CREAM}"/>${b.body(x, y)}</svg>`, cw));
+  const box = render(`<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}">${defs}<rect width="${cw}" height="${ch}" fill="${CREAM}"/>${b.body(x, y)}</svg>`, cw);
+  out(`${OUT}/${k.slug}.box.png`, box);
+  // Horizontal version (both kept until Choose Health says which box they can run).
+  out(`${OUT}/${k.slug}.lid.png`, render(lid(k), HW));
+  const fm = flatMock(k);
+  const flat = render(`<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}">${defs}<rect width="${cw}" height="${ch}" fill="${CREAM}"/>${fm.body((cw - fm.fw) / 2, (ch - fm.fh) / 2)}</svg>`, cw);
+  out(`${OUT}/${k.slug}.flat-box.png`, flat);
+  // Shopping-feed image: the horizontal box (owner's preference, 3 Dec).
+  if (kitForSale(k)) {
+    mkdirSync('public/images/kits', { recursive: true });
+    void sharp(flat).flatten({ background: CREAM }).jpeg({ quality: 86 }).toFile(`public/images/kits/${k.slug}.jpg`);
+  }
 }
 // Line-up: the four launch-candidate kits, one per colour.
 const four = ['iron-test', 'perimenopause-test', 'thyroid-test', 'cholesterol-test'].map((s) => kits.find((k) => k.slug === s)!);
@@ -129,4 +192,12 @@ const LW = 2000, LH = 1100;
 let lx = (LW - totalW) / 2;
 const body = mocks.map((m) => { const s = m.body(lx, (LH - m.fh) / 2 + m.rise / 2); lx += m.fw + m.sw + gapX; return s; }).join('');
 out(`${OUT}/lineup.png`, render(`<svg xmlns="http://www.w3.org/2000/svg" width="${LW}" height="${LH}" viewBox="0 0 ${LW} ${LH}">${defs}<rect width="${LW}" height="${LH}" fill="${CREAM}"/>${body}</svg>`, LW));
+// Horizontal line-up: the same four kits stacked two by two.
+{
+  const fl = four.map((k) => flatMock(k, 0.36));
+  const cw2 = 2000, ch2 = 1300, gx = 60, gy = 70;
+  const tw = fl[0].fw * 2 + gx, th = fl[0].fh * 2 + gy, x0 = (cw2 - tw) / 2, y0 = (ch2 - th) / 2;
+  const bodies = fl.map((m, i) => m.body(x0 + (i % 2) * (m.fw + gx), y0 + Math.floor(i / 2) * (m.fh + gy))).join('');
+  out(`${OUT}/lineup-flat.png`, render(`<svg xmlns="http://www.w3.org/2000/svg" width="${cw2}" height="${ch2}" viewBox="0 0 ${cw2} ${ch2}">${defs}<rect width="${cw2}" height="${ch2}" fill="${CREAM}"/>${bodies}</svg>`, cw2));
+}
 console.log(`${kits.length} kits → ${OUT}`);

@@ -7,7 +7,8 @@ import { advisorEnabled } from '@/lib/advisor';
 import { SITE_URL } from '@/lib/site';
 import { notifyCounts } from '@/lib/marketing/notify';
 import { openNoticePlan } from '@/lib/marketing/launch';
-import { sendOpenNoticesAction } from '@/app/admin/launch-actions';
+import { sendOpenNoticesAction, submitSitemapToIndexNow } from '@/app/admin/launch-actions';
+import { indexNowKey } from '@/lib/indexnow';
 import { findKit, TEST_KITS, kitForSale } from '@/lib/tests';
 import { kitsEnabled } from '@/lib/kits/config';
 import { chooseHealthConfigured } from '@/lib/kits/choose-health';
@@ -62,6 +63,12 @@ export async function StoreStatus() {
             </li>
           ))}
         </ul>
+        {siteLive() && indexNowKey() && (
+          <form action={submitSitemapToIndexNow} className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--color-line)] pt-3 text-xs">
+            <span className="text-[var(--color-muted)]">IndexNow is on: product and Journal changes go to Bing automatically. After big changes, send every page at once.</span>
+            <button className="shrink-0 rounded-full border border-[var(--color-navy)] px-3 py-1.5 font-semibold text-[var(--color-navy)]">Send all pages to Bing</button>
+          </form>
+        )}
         {!ordersOpen() && (
           <div className="mt-4 border-t border-[var(--color-line)] pt-3">
             <p className="text-xs font-semibold text-[var(--color-navy)]">Preview link with working checkout (30 days), for test orders</p>
