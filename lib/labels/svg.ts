@@ -16,7 +16,7 @@ import { LEGAL_NAME } from '@/lib/site';
 export type FontMode = 'web' | 'print';
 
 // Bump when the photo mockup (lib/labels/photo.ts) changes, so cached product image URLs refresh.
-export const MOCKUP_VERSION = 'studio-v15'; // v15 (24 Nov): mosaic cross on the creatine tubs (scripts/fix-cross.ts) // v14 (21 Nov): creatine products use the owner's tub photos (lib/labels/tub.ts) // v13 (20 Nov): stacks use studio group shots // v12 (20 Nov): For Her badge off Ashwagandha // v11 (20 Nov): women's range colours // v10 (20 Nov): For Her badge // v9 (19 Nov): "organic" removed from Lion's Mane // v6 (17 Nov): cream backdrop // studio-v1 (16 Nov): photoreal studio bottle (lib/labels/studio.ts); was photo-v14 // v12 (14 Nov): elegant dark label; v13: studio lighting; v14: label edges curve round the bottle
+export const MOCKUP_VERSION = 'studio-v16'; // v16 (3 Dec): Turmeric label on ochre // v15 (24 Nov): mosaic cross on the creatine tubs (scripts/fix-cross.ts) // v14 (21 Nov): creatine products use the owner's tub photos (lib/labels/tub.ts) // v13 (20 Nov): stacks use studio group shots // v12 (20 Nov): For Her badge off Ashwagandha // v11 (20 Nov): women's range colours // v10 (20 Nov): For Her badge // v9 (19 Nov): "organic" removed from Lion's Mane // v6 (17 Nov): cream backdrop // studio-v1 (16 Nov): photoreal studio bottle (lib/labels/studio.ts); was photo-v14 // v12 (14 Nov): elegant dark label; v13: studio lighting; v14: label edges curve round the bottle
 
 const NAVY = '#14213d';
 const INK = '#4b5563';
@@ -626,10 +626,10 @@ export const elegantPaper = (col: string) => {
   const l = (Math.max(r, g, b) + Math.min(r, g, b)) / 2;
   return hueShiftDarken(col, 6, Math.max(0.5, 1 - 0.28 / Math.max(l, 0.01)));
 };
-// Products whose label paper isn't simply a deep shade of their colour. Turmeric (owner's pick E, 14 Nov): saffron gold
-// on charcoal, because any deep orange reads brown.
-// Men's versions (20 Nov): spare palette G, gold on navy.
-const ELEGANT_PAPER: Record<string, string> = { 'turmeric-complex': '#232327', 'creatine-for-men': '#1E2A3A', 'magnesium-for-men': '#1E2A3A' };
+// Products whose label paper isn't simply a deep shade of their colour. Turmeric (owner, 3 Dec: "something lighter"):
+// ochre #8C6410 (white type ≈ 5:1), replacing the charcoal of 14 Nov; a deeper orange reads brown.
+// Men's versions (20 Nov): spare palette G, gold on navy; Creatine for Men takes Turmeric's old charcoal (owner, 3 Dec).
+const ELEGANT_PAPER: Record<string, string> = { 'turmeric-complex': '#8C6410', 'creatine-for-men': '#232327', 'magnesium-for-men': '#1E2A3A' };
 // Spare palettes kept for future products (owner, 14 Nov; first tried for Turmeric). To use one: set the product's colour
 // to `color` and add its slug to ELEGANT_PAPER with `paper`. Previews: design/label-v3-2026-11/spare-palettes-G-H.png.
 export const SPARE_LABEL_PALETTES = {

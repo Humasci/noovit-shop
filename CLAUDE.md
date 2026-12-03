@@ -69,7 +69,7 @@ Read this first. It is the standing context for any session working on this repo
   `/art/drift-<slug>.svg` (`lib/labels/web-art.ts`).
 - **Label E2 dark (14 Nov, the label in use; supersedes V2/M2 for print and product photos):** `frontLabel` =
   `frontPanelElegant(p, mode, bleed, { align: 'left', tone: 'dark' })` in `lib/labels/svg.ts`. Whole wrap in a deep shade of
-  the product colour (`labelPaper`: `elegantPaper(color)`, or `ELEGANT_PAPER` overrides; Turmeric = charcoal `#232327`),
+  the product colour (`labelPaper`: `elegantPaper(color)`, or `ELEGANT_PAPER` overrides; Turmeric = ochre `#8C6410` since 3 Dec (was charcoal); Creatine for Men = charcoal `#232327`),
   7-unit bright colour edge, wordmark 24 leading, name max 17.5, one hero number (`ELEGANT_HERO` for blends; Turmeric
   900 mg), vertical rhythm from cap heights (gap 12). Since 29 Nov (owner): the information panel sits on the product
   colour with white type (no card); only the Supplement Facts stay on a white card that hugs its content (FDA: one colour

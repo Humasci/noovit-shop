@@ -303,3 +303,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 3 Dec (135): Supplement Facts "blended" option (white type in a white hairline box on the label colour, owner's UK reference) for bottles and tubs; previews for six products; print default unchanged until Supliful confirms.
 - [x] 3 Dec (135): Supliful Creatine editor confirms the tub size (11" × 3" trim, 11.25" × 3.25" with bleed); tub PDFs match, RGB, < 0.5 MB
 - [x] 3 Dec (136): Supliful pack zip (8 products: labels both bottle sizes, previews, SKUs NV-*, prices, descriptions, setup steps, white-facts email); horizontal kit box tightened (bigger name, 3.5" lid, wordmark on the edge, back panel with markers + how it works).
+- [x] 3 Dec (137): Turmeric label paper → ochre #8C6410 (owner: lighter), Creatine for Men → charcoal #232327; Creatine for Men added to the Supliful pack (NV-CREAHIM-281); options sheet `design/label-v3-2026-11/turmeric-paper-options.png`; MOCKUP_VERSION v16.

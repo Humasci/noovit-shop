@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="6.25in" height="2.75in" viewBox="0 0 625 275">
   <title>Noovit label — Creatine for Men (draft)</title>
-  <rect width="625" height="275" fill="#1E2A3A"/>
+  <rect width="625" height="275" fill="#232327"/>
   <g id="content" transform="translate(0 12.5)">
   <!-- The white Facts card hugs its content (owner, 29 Nov: as little white as possible). -->
   <rect x="427.5" y="17.5" width="180" height="116" rx="3" fill="#fff"/>
@@ -15,8 +15,8 @@
     </g>
   </g>
   <g id="front" transform="translate(202.5 12.5)"><g>
-    <rect x="0" y="-12.5" width="220" height="250" fill="#1E2A3A"/>
-    <rect x="0" y="-12.5" width="7" height="250" fill="#eecb74"/>
+    <rect x="0" y="-25" width="220" height="275" fill="#232327"/>
+    <rect x="0" y="-25" width="7" height="275" fill="#eecb74"/>
     <text x="24" y="39" font-size="24" font-weight="500" letter-spacing="-0.24" font-family="'Funnel Display'"><tspan fill="#ffffff">noo</tspan><tspan fill="#ffffff" fill-opacity="1">vit</tspan></text>
     <rect x="100.17" y="23.49" width="3.18" height="3.18" rx="0.38" fill="#ff5f00" opacity="1"/><rect x="100.17" y="19.8" width="3.18" height="3.18" rx="0.38" fill="#ff5f00" opacity="0.6"/><rect x="103.86" y="23.49" width="3.18" height="3.18" rx="0.38" fill="#ff5f00" opacity="0.8"/><rect x="100.17" y="27.18" width="3.18" height="3.18" rx="0.38" fill="#ff5f00" opacity="0.5"/><rect x="96.48" y="23.49" width="3.18" height="3.18" rx="0.38" fill="#ff5f00" opacity="0.4"/>
     <rect x="24" y="49" width="24" height="1.1" fill="#eecb74"/>
