@@ -32,7 +32,7 @@ Read this first. It is the standing context for any session working on this repo
   `/api/kits/checkout` (kit_orders row, migration 0011; inline Stripe price; metadata kind=kit, never DOB) → webhook ingest
   (`lib/orders/ingest.ts`) → `lib/kits/orders.ts` (`placeKitOrder` via `lib/kits/choose-health.ts`, DOB cleared after
   hand-over; manual mode in Admin → Fulfilment) → `/api/choose-health/webhook` (x-api-key; shipping only, lab results
-  dropped). Kits excluded from the Supliful CSV and from Klaviyo. Hidden kits redirect (`HIDDEN_KITS` in `lib/urls.ts`).
+  dropped). Kits excluded from the Supliful CSV and from Klaviyo. Kits are in the Google + ChatGPT shopping feeds (`lib/feeds/kits.ts`), never Meta/TikTok. Kit + supplement orders tell the buyer it's two packages. Kit box: tall and horizontal (discreet, no markers outside) drafts, `scripts/kit-packaging.ts`; owner prefers horizontal, final pick after Choose Health confirms white-label. Placeholder Choose Health env values are ignored (`realKey`). IndexNow: `lib/indexnow.ts`, key `INDEX_NOW_KEY`. Hidden kits redirect (`HIDDEN_KITS` in `lib/urls.ts`).
   Tests: `tests/e2e/kits.mjs` (fake Choose Health in fake-stripe.mjs). Bundle add-on (`lib/kits/bundle.ts`): the kit's first
   active paired supplement, 1 bottle, $5 off, as a second inline line; ships as its own Supliful fulfilment (`shipLines`
   skips kit items). Kit purchases never reach analytics/ads (success page skips PurchaseTracker and Google Customer

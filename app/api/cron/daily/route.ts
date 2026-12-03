@@ -5,7 +5,6 @@ import { sendReviewRequests } from '@/lib/marketing/review-requests';
 import { approveDueCommissions } from '@/lib/affiliates';
 import { loadSettings } from '@/lib/settings';
 import { sendProgramEmails } from '@/lib/marketing/programs';
-import { pingChangedPages } from '@/lib/indexnow';
 
 // Vercel Cron calls this daily (vercel.json) with "Authorization: Bearer <CRON_SECRET>".
 export async function GET(req: NextRequest) {
@@ -19,7 +18,5 @@ export async function GET(req: NextRequest) {
   const holdDays = Number((await loadSettings()).affiliate_hold_days || 30);
   const commissionsApproved = await approveDueCommissions(holdDays);
   const programEmails = await sendProgramEmails();
-  // New or changed pages → Bing/Copilot/ChatGPT search via IndexNow. Never fails the cron.
-  const indexNow = await pingChangedPages().catch((e: unknown) => ({ sent: 0, error: String(e) }));
-  return NextResponse.json({ ok: true, reviewRequests, commissionsApproved, programEmails, indexNow });
+  return NextResponse.json({ ok: true, reviewRequests, commissionsApproved, programEmails });
 }

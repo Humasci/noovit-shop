@@ -82,6 +82,7 @@ export function sendOrderConfirmation(order: EmailOrder) {
       <h1 style="font-size:20px">Thanks${order.name ? `, ${esc(order.name.split(' ')[0])}` : ''}! Your order is confirmed.</h1>
       <p>Order <b>#${order.orderNumber}</b></p>
       <ul>${rows}</ul>
+      ${order.items.some((i) => i.kit) && order.items.some((i) => !i.kit) ? '<p>Your order comes in two packages: the test kit from our lab partner and the supplement from our supplement partner. They ship separately, often a few days apart, and you get tracking for each.</p>' : ''}
       <p><b>Total: ${formatPrice(order.totalCents / 100)}</b></p>
       ${subscriptionTerms(order.items)}
       ${order.accountUrl ? `<p><a href="${esc(order.accountUrl)}" style="display:inline-block;background:#14213d;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:bold">View your order</a></p>` : ''}

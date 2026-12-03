@@ -87,18 +87,18 @@ check('kit purchase not sent to Klaviyo', !/Placed Order[^\n]*kit@example\.com|k
 // Choose Health webhooks
 r = await post('/api/choose-health/webhook', { orderId: 'cho-1', status: 'TRANSIT', trackingNumber: '9400100000000000000001', trackingLink: 'https://tools.usps.com/x' }, { 'x-api-key': 'wrong' });
 check('webhook with wrong key refused', r.status === 401);
-r = await post('/api/choose-health/webhook', { userId: 'chu-1', markers: [{ name: 'FSH', value: 5 }], reportDate: '2026-12-10' }, { 'x-api-key': 'ch_test_key' });
+r = await post('/api/choose-health/webhook', { userId: 'chu-1', markers: [{ name: 'FSH', value: 5 }], reportDate: '2026-12-10' }, { 'x-api-key': 'ch_test_key_e2e_0001' });
 check('lab result webhook acknowledged and dropped', r.ok);
-r = await post('/api/choose-health/webhook', { orderId: 'cho-1', status: 'TRANSIT', barcodeId: 'BC123', trackingNumber: '9400100000000000000001', trackingLink: 'https://tools.usps.com/x' }, { 'x-api-key': 'ch_test_key' });
+r = await post('/api/choose-health/webhook', { orderId: 'cho-1', status: 'TRANSIT', barcodeId: 'BC123', trackingNumber: '9400100000000000000001', trackingLink: 'https://tools.usps.com/x' }, { 'x-api-key': 'ch_test_key_e2e_0001' });
 await new Promise((res) => setTimeout(res, 300));
 const [shipped] = await rest(`orders?id=eq.${order?.id}&select=status,fulfilments(status,tracking_number,tracking_url)`);
 check('kit shipped: order and fulfilment updated with tracking', r.ok && shipped?.status === 'shipped' && shipped.fulfilments[0].status === 'shipped' && shipped.fulfilments[0].tracking_number === '9400100000000000000001', shipped);
 check('kit shipped email sent', readFileSync(`${dir}next.log`, 'utf8').includes(`to=kit@example.com subject="Order #${order?.order_number} has shipped"`));
 // The sample's return trip has its own tracking number: it must not mark the kit as delivered.
-await post('/api/choose-health/webhook', { orderId: 'cho-1', status: 'DELIVERED', trackingNumber: '9400199999999999999999' }, { 'x-api-key': 'ch_test_key' });
+await post('/api/choose-health/webhook', { orderId: 'cho-1', status: 'DELIVERED', trackingNumber: '9400199999999999999999' }, { 'x-api-key': 'ch_test_key_e2e_0001' });
 let [still] = await rest(`orders?id=eq.${order?.id}&select=status`);
 check('return-trip tracking ignored for kit status', still?.status === 'shipped', still);
-await post('/api/choose-health/webhook', { orderId: 'cho-1', status: 'DELIVERED', trackingNumber: '9400100000000000000001' }, { 'x-api-key': 'ch_test_key' });
+await post('/api/choose-health/webhook', { orderId: 'cho-1', status: 'DELIVERED', trackingNumber: '9400100000000000000001' }, { 'x-api-key': 'ch_test_key_e2e_0001' });
 [still] = await rest(`orders?id=eq.${order?.id}&select=status`);
 check('kit delivered', still?.status === 'delivered', still);
 [kitRow] = await rest('kit_orders?checkout_session_id=eq.cs_kit&select=status,barcode');
@@ -118,6 +118,30 @@ await new Promise((res) => setTimeout(res, 800));
 const [bOrder] = await rest('orders?email=eq.bundle@example.com&select=order_items(product_slug),fulfilments(supplier,status)');
 const sups = (bOrder?.fulfilments ?? []).map((f) => `${f.supplier}:${f.status}`).sort();
 check('bundle order: kit to Choose Health, bottle queued for the supplement supplier', bOrder?.order_items?.length === 2 && sups.length === 2 && sups.includes('choose-health:submitted') && sups.some((x) => /:queued$/.test(x) && !x.startsWith('choose-health')), { items: bOrder?.order_items, sups });
+
+// Two packages: the buyer is told the kit and the supplement arrive separately
+{
+  const one = await (await fetch(`${base}/checkout/success?session_id=cs_kit`)).text();
+  const two = await (await fetch(`${base}/checkout/success?session_id=cs_kit2`)).text();
+  check('success page: bundle buyers told the kit and supplement arrive separately', two.includes('data-testid="kit-separate"') && two.includes('two packages') && !one.includes('data-testid="kit-separate"'));
+}
+
+// Shopping feeds (3 Dec): sellable kits in Google and ChatGPT feeds only, never in the Meta/TikTok retargeting catalogs
+{
+  const g = await (await fetch(`${base}/feeds/google.xml`)).text();
+  const item = g.split('<item>').find((x) => x.includes('<g:id>perimenopause-test</g:id>')) ?? '';
+  check('google feed: kit listed with price, Medical Tests category, box image', item.includes('<g:price>130.00 USD</g:price>') && item.includes('Medical Tests') && item.includes('/images/kits/perimenopause-test.jpg') && item.includes('FSH'), item.slice(0, 400));
+  check('google feed: hidden or unpriced kits left out', !g.includes('<g:id>psa-test</g:id>') && !g.includes('<g:id>sti-test</g:id>') && !g.includes('<g:id>iron-test</g:id>'));
+  check('google feed csv: kit listed', (await (await fetch(`${base}/feeds/google.csv`)).text()).includes('"thyroid-test"'));
+  const oa = (await (await fetch(`${base}/feeds/openai.jsonl`)).text()).trim().split('\n').map((l) => JSON.parse(l));
+  const k = oa.find((x) => x.item_id === 'thyroid-test');
+  check('openai feed: kit listed, no returns once shipped', k && k.accepts_returns === false && !('return_deadline_in_days' in k) && k.price === '125.00 USD', k);
+  const meta = await (await fetch(`${base}/feeds/meta.csv`)).text();
+  const tt = await (await fetch(`${base}/feeds/tiktok.csv`)).text();
+  check('meta and tiktok catalogs never list kits', !/-test"/.test(meta) && !/-test"/.test(tt));
+  check('kit feed image is served', (await fetch(`${base}/images/kits/perimenopause-test.jpg`)).headers.get('content-type')?.includes('image/jpeg'));
+  check('IndexNow key file 404 without a key', (await fetch(`${base}/indexnow-key.txt`)).status === 404);
+}
 
 // Admin: kits never go into the Supliful export
 {

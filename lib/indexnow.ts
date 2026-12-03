@@ -1,58 +1,32 @@
-// IndexNow (3 Dec): tells Bing (and through it Copilot and ChatGPT search), Yandex, Seznam and Naver that a page is new
-// or changed, so they crawl it within hours instead of weeks. Google does not use IndexNow (Search Console + sitemap).
-// The key is public by design: it is served at /<key>.txt (public/), which proves we own the host.
-import { db } from '@/lib/db/server';
+import 'server-only';
 import { SITE_URL } from '@/lib/site';
 import { siteLive } from '@/lib/launch';
-import sitemap from '@/app/sitemap';
 
-export const INDEXNOW_KEY = 'beb1ff9d139fcdff3923ce5a852e0635';
-const ENDPOINT = 'https://api.indexnow.org/indexnow';
-const STATE_KEY = 'indexnow.state'; // settings row: { "<url>": "<lastModified or ''>" } as last submitted
-const MAX_PER_REQUEST = 10_000;
+// IndexNow (3 Dec 2026): tells Bing (and Yandex, Seznam, Naver; Bing shares it with ChatGPT search and Copilot) the
+// moment a page changes, instead of waiting for a crawl. The key (Vercel env INDEX_NOW_KEY, 8–128 letters, digits or
+// dashes) is published at /indexnow-key.txt and named as keyLocation in every submission. Production only, and only
+// while the site is public (pre-launch pages are noindex, so there is nothing to submit).
+export const indexNowKey = () => {
+  const k = (process.env.INDEX_NOW_KEY ?? '').trim();
+  return /^[a-zA-Z0-9-]{8,128}$/.test(k) ? k : null;
+};
 
-type State = Record<string, string>;
-
-const stamp = (d: string | Date | undefined) => (d ? new Date(d).toISOString().slice(0, 10) : '');
-
-export async function submitToIndexNow(urls: string[]): Promise<{ status: number; sent: number }> {
-  if (!urls.length) return { status: 200, sent: 0 };
-  const host = new URL(SITE_URL).host;
-  let status = 200;
-  for (let i = 0; i < urls.length; i += MAX_PER_REQUEST) {
-    const res = await fetch(ENDPOINT, {
+export async function submitIndexNow(urls: string[]): Promise<{ ok: boolean; status?: number; skipped?: string }> {
+  const key = indexNowKey();
+  if (!key) return { ok: false, skipped: 'no INDEX_NOW_KEY' };
+  if (process.env.VERCEL_ENV !== 'production') return { ok: false, skipped: 'not production' };
+  if (!siteLive()) return { ok: false, skipped: 'site not public yet' };
+  const list = [...new Set(urls)].filter((u) => u.startsWith(SITE_URL)).slice(0, 10_000);
+  if (!list.length) return { ok: false, skipped: 'nothing to send' };
+  try {
+    const res = await fetch('https://api.indexnow.org/indexnow', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({ host, key: INDEXNOW_KEY, keyLocation: `${SITE_URL}/${INDEXNOW_KEY}.txt`, urlList: urls.slice(i, i + MAX_PER_REQUEST) }),
+      body: JSON.stringify({ host: new URL(SITE_URL).host, key, keyLocation: `${SITE_URL}/indexnow-key.txt`, urlList: list }),
+      signal: AbortSignal.timeout(10_000),
     });
-    status = res.status;
-    // 200 = accepted, 202 = accepted while the key is checked. Anything else: stop and report.
-    if (res.status !== 200 && res.status !== 202) return { status, sent: i };
+    return { ok: res.status === 200 || res.status === 202, status: res.status };
+  } catch {
+    return { ok: false, skipped: 'IndexNow did not answer' };
   }
-  return { status, sent: urls.length };
-}
-
-/**
- * Daily (cron): sends the sitemap URLs that are new, or whose lastModified moved, since the last successful submit.
- * The first run sends every URL. Only while the site is live: pre-launch pages are noindex.
- */
-export async function pingChangedPages(): Promise<{ sent: number; status?: number; skipped?: string }> {
-  if (!siteLive()) return { sent: 0, skipped: 'site not live' };
-  if (!/^https:\/\/(www\.)?noovit\.com$/.test(SITE_URL)) return { sent: 0, skipped: 'not production' };
-
-  const entries = await sitemap();
-  const current: State = Object.fromEntries(entries.map((e) => [e.url, stamp(e.lastModified)]));
-
-  const { data } = await db().from('settings').select('value').eq('key', STATE_KEY).maybeSingle();
-  let previous: State = {};
-  try { previous = data?.value ? (JSON.parse(data.value) as State) : {}; } catch { previous = {}; }
-
-  const changed = Object.keys(current).filter((u) => !(u in previous) || previous[u] !== current[u]);
-  if (!changed.length) return { sent: 0 };
-
-  const result = await submitToIndexNow(changed);
-  if (result.status === 200 || result.status === 202) {
-    await db().from('settings').upsert({ key: STATE_KEY, value: JSON.stringify(current), updated_at: new Date().toISOString() }, { onConflict: 'key' });
-  }
-  return { sent: result.sent, status: result.status };
 }

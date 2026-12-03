@@ -83,7 +83,7 @@ http.createServer((req, res) => {
     if (p === '/__last_checkout') return send(200, LAST_CHECKOUT ?? {});
     if (p === '/__ch') return send(200, CH);
     if (p.startsWith('/ch/')) {
-      if (req.headers['x-api-key'] !== 'ch_test_key') return send(401, { message: 'failure', error: 'Invalid API key' });
+      if (req.headers['x-api-key'] !== 'ch_test_key_e2e_0001') return send(401, { message: 'failure', error: 'Invalid API key' });
       const j = body ? JSON.parse(body) : {};
       if (p === '/ch/store/products') return send(200, { data: CH.products });
       if (p === '/ch/customers' && req.method === 'POST') {

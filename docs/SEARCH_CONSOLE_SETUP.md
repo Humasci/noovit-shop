@@ -46,7 +46,9 @@ The guides (done 21 Nov):
   search and Copilot.
 
 ## 5. Bing, Copilot and ChatGPT search (3 Dec)
-- **IndexNow is on:** the daily job (15:00 UTC) sends every new or changed sitemap page to Bing and the other IndexNow
-  engines; the first run sends all 79. Nothing to do. Key file: https://noovit.com/beb1ff9d139fcdff3923ce5a852e0635.txt
 - **Bing Webmaster Tools** (5 minutes): https://www.bing.com/webmasters → sign in → **Import from Google Search
   Console** → pick noovit.com. It verifies the site and imports the sitemap in one step. Then Sitemaps should show 79 URLs.
+- **IndexNow** (built 3 Dec): tells Bing the moment a product or Journal post changes. Turn it on: Vercel → Settings →
+  Environment Variables → add `INDEX_NOW_KEY` (Production) with any 32 letters/digits (it is public, not a secret;
+  e.g. `beb1ff9d139fcdff3923ce5a852e0635`) → Redeploy. Check https://noovit.com/indexnow-key.txt shows it, then
+  Admin → Overview → Store status → **Send all pages to Bing** once.
