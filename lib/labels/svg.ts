@@ -830,26 +830,27 @@ export function factsRow(name: string, amount: string): { amount: string; dv: st
   return { amount: shown, dv: `${Math.round((inUnit / dv[1]) * 100)}%` };
 }
 
-export function factsPanel(p: Product, mode: FontMode, w = 190) {
+// `ink`: one type colour for the whole panel (21 CFR 101.36(e)); white for the reversed panel on the label colour.
+export function factsPanel(p: Product, mode: FontMode, w = 190, ink = '#000') {
   const { perServing, servingsPerContainer } = labelCounts(p);
   const unit = UNITS[p.form][perServing === 1 ? 0 : 1];
   const f = font('body', mode);
   let y = 17;
-  const out: string[] = [`<text x="0" y="${y}" font-size="17" font-weight="700" letter-spacing="-0.3" fill="#000" ${f}>Supplement Facts</text>`];
+  const out: string[] = [`<text x="0" y="${y}" font-size="17" font-weight="700" letter-spacing="-0.3" fill="${ink}" ${f}>Supplement Facts</text>`];
   y += 4;
-  out.push(`<rect x="0" y="${y}" width="${w}" height="0.8" fill="#000"/>`);
+  out.push(`<rect x="0" y="${y}" width="${w}" height="0.8" fill="${ink}"/>`);
   y += 11;
-  out.push(`<text x="0" y="${y}" font-size="8" fill="#000" ${f}>Serving Size: ${perServing} ${esc(unit)}${p.form === 'powder' ? ` (${esc(p.dosage.match(/\(([\d.]+\s*g)\)/)?.[1] ?? 'see directions')})` : ''}</text>`);
+  out.push(`<text x="0" y="${y}" font-size="8" fill="${ink}" ${f}>Serving Size: ${perServing} ${esc(unit)}${p.form === 'powder' ? ` (${esc(p.dosage.match(/\(([\d.]+\s*g)\)/)?.[1] ?? 'see directions')})` : ''}</text>`);
   y += 11;
-  out.push(`<text x="0" y="${y}" font-size="8" fill="#000" ${f}>Servings Per Container: ${servingsPerContainer}</text>`);
+  out.push(`<text x="0" y="${y}" font-size="8" fill="${ink}" ${f}>Servings Per Container: ${servingsPerContainer}</text>`);
   y += 4;
-  out.push(`<rect x="0" y="${y}" width="${w}" height="5" fill="#000"/>`);
+  out.push(`<rect x="0" y="${y}" width="${w}" height="5" fill="${ink}"/>`);
   // Long blends (7+ rows) use tighter spacing so the panel, allergen line included, fits the label at 5 pt.
   const tight = p.ingredients.length > 6;
   y += tight ? 11.5 : 13;
-  out.push(`<text x="0" y="${y}" font-size="8" font-weight="700" fill="#000" ${f}>Amount Per Serving</text><text x="${w}" y="${y}" text-anchor="end" font-size="8" font-weight="700" fill="#000" ${f}>% Daily Value</text>`);
+  out.push(`<text x="0" y="${y}" font-size="8" font-weight="700" fill="${ink}" ${f}>Amount Per Serving</text><text x="${w}" y="${y}" text-anchor="end" font-size="8" font-weight="700" fill="${ink}" ${f}>% Daily Value</text>`);
   y += 3;
-  out.push(`<rect x="0" y="${y}" width="${w}" height="1.5" fill="#000"/>`);
+  out.push(`<rect x="0" y="${y}" width="${w}" height="1.5" fill="${ink}"/>`);
   let undeclared = false;
   const lead = tight ? 8.8 : 10;
   for (const ing of p.ingredients.slice(0, 14)) {
@@ -857,28 +858,28 @@ export function factsPanel(p: Product, mode: FontMode, w = 190) {
     if (row.dv === '†') undeclared = true;
     const name = wrap(ing.label ?? ing.name, w - 70, 8);
     y += tight ? 8.9 : 11;
-    out.push(textBlock(name, 0, y, 8, lead, `fill="#000" ${f}`));
-    out.push(`<text x="${w - 34}" y="${y}" text-anchor="end" font-size="8" fill="#000" ${f}>${esc(row.amount)}</text><text x="${w}" y="${y}" text-anchor="end" font-size="8" font-weight="700" fill="#000" ${f}>${esc(row.dv)}</text>`);
+    out.push(textBlock(name, 0, y, 8, lead, `fill="${ink}" ${f}`));
+    out.push(`<text x="${w - 34}" y="${y}" text-anchor="end" font-size="8" fill="${ink}" ${f}>${esc(row.amount)}</text><text x="${w}" y="${y}" text-anchor="end" font-size="8" font-weight="700" fill="${ink}" ${f}>${esc(row.dv)}</text>`);
     y += (name.length - 1) * lead + (tight ? 2.1 : 3);
-    out.push(`<rect x="0" y="${y}" width="${w}" height="0.6" fill="#000"/>`);
+    out.push(`<rect x="0" y="${y}" width="${w}" height="0.6" fill="${ink}"/>`);
   }
   y += 2;
-  out.push(`<rect x="0" y="${y}" width="${w}" height="5" fill="#000"/>`);
+  out.push(`<rect x="0" y="${y}" width="${w}" height="5" fill="${ink}"/>`);
   y += 12;
   if (undeclared) {
-    out.push(`<text x="0" y="${y}" font-size="8" fill="#000" ${f}>† Daily Value not established.</text>`);
+    out.push(`<text x="0" y="${y}" font-size="8" fill="${ink}" ${f}>† Daily Value not established.</text>`);
     y += tight ? 10 : 12;
   }
   const other = wrap(`Other ingredients: ${p.otherIngredients}`, w, 8, 0.5); // 0.47 let long words cross the safe zone
-  out.push(textBlock(other, 0, y, 8, 10, `fill="#000" ${f}`));
+  out.push(textBlock(other, 0, y, 8, 10, `fill="${ink}" ${f}`));
   y += other.length * 10;
   // Iron: the mandatory warning (21 CFR 101.17(e)) sits on the information panel, i.e. the panel right of the front,
   // which on our label is this one, set off in a hairline box. Same text, word for word.
   if (p.ingredients.some((i) => /\biron\b/i.test(i.name))) {
     const lines = wrap(IRON_WARNING, w - 8, 7.5, 0.5);
     y += 2;
-    out.push(`<rect x="0" y="${n(y)}" width="${w}" height="${n(lines.length * 9 + 7)}" fill="none" stroke="#000" stroke-width="0.6"/>`);
-    out.push(textBlock(lines, 4, y + 10, 7.5, 9, `fill="#000" ${f}`).replace('>WARNING:', '><tspan font-weight="700">WARNING:</tspan>'));
+    out.push(`<rect x="0" y="${n(y)}" width="${w}" height="${n(lines.length * 9 + 7)}" fill="none" stroke="${ink}" stroke-width="0.6"/>`);
+    out.push(textBlock(lines, 4, y + 10, 7.5, 9, `fill="${ink}" ${f}`).replace('>WARNING:', '><tspan font-weight="700">WARNING:</tspan>'));
     y += lines.length * 9 + 10;
   }
   return { svg: `<g>${out.join('')}</g>`, height: y };
@@ -927,13 +928,13 @@ function infoPanel(p: Product, mode: FontMode, w = 190, ink = NAVY) {
 // Panels in Supliful's order: Information | Front | Supplement Facts. No barcode or LOT/EXP area (Supliful prints neither).
 export const LABEL = { trimW: 600, trimH: 225, bleed: 12.5, infoW: 190, frontW: 220, factsW: 190 };
 
-function layoutPanels(p: Product, mode: FontMode, infoInk = NAVY) {
+function layoutPanels(p: Product, mode: FontMode, infoInk = NAVY, factsInk = '#000') {
   const { trimH, factsW, infoW } = LABEL;
-  let facts = factsPanel(p, mode, factsW - 22);
+  let facts = factsPanel(p, mode, factsW - 22, factsInk);
   let factsScale = 1;
   for (let i = 0; i < 3 && facts.height > trimH - 24; i++) {
     factsScale = Math.max(0.875, factsScale * ((trimH - 24) / facts.height));
-    facts = factsPanel(p, mode, (factsW - 22) / factsScale);
+    facts = factsPanel(p, mode, (factsW - 22) / factsScale, factsInk);
   }
   return { facts, factsScale, info: infoPanel(p, mode, infoW - 22, infoInk) };
 }
@@ -952,7 +953,11 @@ export function labelOverflow(p: Product) {
 // directions and Supplement Facts on white cards so the small type stays dark on white. `style: 'v2'` gives the
 // clinical-white particle front, `style: 'a3'` the earlier colour-block front (both on white).
 export type LabelStyle = 'elegant' | 'v2' | 'a3';
-export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boolean; style?: LabelStyle } = {}) {
+// Supplement Facts on the elegant label: 'card' = dark type on a white card (default, the safest reading of 21 CFR
+// 101.36(e)); 'reversed' = white type on the label colour inside a white hairline box (owner, 3 Dec: "blending in",
+// like many US and UK brands). Draft for comparison until the owner picks; see docs/TODO.md.
+export type FactsStyle = 'card' | 'reversed';
+export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boolean; style?: LabelStyle; facts?: FactsStyle } = {}) {
   const mode = opts.mode ?? 'print';
   const style = opts.style ?? 'elegant';
   const v2 = style === 'v2';
@@ -965,7 +970,8 @@ export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boole
   // The FDA type-size rules (101.2(c), 101.36(i)) still need checking against Supliful's guide: see docs/TODO.md.
   // Elegant: the whole information panel sits on the product colour with white type (owner, 29 Nov); the Supplement
   // Facts stay dark on white (21 CFR 101.36(e): one colour type on a white or neutral contrasting background).
-  const { facts, factsScale, info } = layoutPanels(p, mode, elegant ? '#fff' : NAVY);
+  const reversed = elegant && opts.facts === 'reversed';
+  const { facts, factsScale, info } = layoutPanels(p, mode, elegant ? '#fff' : NAVY, reversed ? '#fff' : '#000');
   const fx = bleed + infoW; // front panel's left edge
   const sx = fx + frontW; // facts panel's left edge
   const f = font('body', mode);
@@ -981,7 +987,7 @@ export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boole
   <title>Noovit label — ${esc(p.name)} (draft)</title>
   <rect width="${W}" height="${H}" fill="${elegant ? labelPaper(p) : '#fff'}"/>
   <!-- The white Facts card hugs its content (owner, 29 Nov: as little white as possible). -->
-  ${elegant ? `<rect x="${sx + 5}" y="${bleed + 5}" width="${LABEL.factsW - 10}" height="${n(Math.min(trimH - 10, facts.height * factsScale + 3))}" rx="3" fill="#fff"/>` : ''}
+  ${elegant ? `<rect x="${sx + 5}" y="${bleed + 5}" width="${LABEL.factsW - 10}" height="${n(Math.min(trimH - 10, facts.height * factsScale + 3))}" rx="3" ${reversed ? 'fill="none" stroke="#fff" stroke-width="0.8"' : 'fill="#fff"'}/>` : ''}
   <g id="info" transform="translate(${bleed + 12} ${bleed + 12})">${info.svg}
     <!-- Supliful prints its lot/QR code in the bottom-left corner of the info panel (seen in their editor, 29 Nov), so
          the distributor lines sit to the right of it, on three lines (7 units = 5 pt, Supliful's minimum, so no smaller).
@@ -1116,7 +1122,7 @@ export function bottleSvg(p: Product, variant: BottleVariant = 'front', opts: { 
 // the right. Text stays 0.25" inside the trim. Their editor adds a lot/QR code bottom-left, so that corner stays clear.
 export const TUB_LABEL = { trimW: 1100, trimH: 300, bleed: 12.5 };
 
-export function tubLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boolean; style?: LabelStyle } = {}) {
+export function tubLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boolean; style?: LabelStyle; facts?: FactsStyle } = {}) {
   const mode = opts.mode ?? 'print';
   const style = opts.style ?? 'elegant'; // as on the bottles (14 Nov)
   const v2 = style === 'v2';
@@ -1133,7 +1139,8 @@ export function tubLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boolea
   const ink = elegant ? '#fff' : NAVY;
   const info = infoPanel(p, mode, 250, ink);
   const is = Math.min(1.36, 205 / info.height);
-  const facts = factsPanel(p, mode, 210);
+  const reversed = elegant && opts.facts === 'reversed';
+  const facts = factsPanel(p, mode, 210, reversed ? '#fff' : '#000');
   const fs = Math.min(1.3, 250 / facts.height);
   const factsMid = (fx + fw + 12 + bleed + trimW - 12) / 2;
   const guides = opts.guides
@@ -1146,7 +1153,7 @@ export function tubLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boolea
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W / 100}in" height="${H / 100}in" viewBox="0 0 ${W} ${H}">
   <title>Noovit tub label — ${esc(p.name)}</title>
   <rect width="${W}" height="${H}" fill="${elegant ? labelPaper(p) : '#fff'}"/>
-  ${elegant ? `<rect x="${n(factsMid - (210 * fs) / 2 - 13)}" y="${bleed + 12}" width="${n(210 * fs + 26)}" height="${n(Math.min(trimH - 24, facts.height * fs + 9))}" rx="4" fill="#fff"/>` : ''}
+  ${elegant ? `<rect x="${n(factsMid - (210 * fs) / 2 - 13)}" y="${bleed + 12}" width="${n(210 * fs + 26)}" height="${n(Math.min(trimH - 24, facts.height * fs + 9))}" rx="4" ${reversed ? 'fill="none" stroke="#fff" stroke-width="1"' : 'fill="#fff"'}/>` : ''}
   <g id="info" transform="translate(${bleed + 25} ${bleed + 22}) scale(${n(is)})">${info.svg}</g>
   <g id="distributor" transform="translate(${bleed + 100} ${bleed + trimH - 58})">
     <text x="0" y="0" font-size="9" font-weight="700" fill="${ink}" ${f}>Distributed by ${LEGAL_NAME}</text>
