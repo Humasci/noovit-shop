@@ -12,8 +12,20 @@ Read this first. It is the standing context for any session working on this repo
   `noindex`. Staff signed in to Admin, and preview-link holders, see the full store.
   **Exception (20 Nov):** finished guides in `lib/public-early.ts` are public and indexable now (proxy, noindex header,
   sitemap, llms.txt and the guides index all read it); they hide product blocks for public visitors.
-- **Fulfilment:** Supliful print-on-demand dropship (white HDPE bottles only for now). Pets need another supplier
-  (none found that dropships; see the pets plan in the TODO).
+- **Fulfilment:** Supliful print-on-demand dropship (white HDPE bottles only for now). **Manual orders work without
+  Shopify** (Supliful, 30 Nov: draft products in My Products, Orders → Manual order; Pro needed); no CSV, no public API
+  (ask live chat for API access once on Pro); Supliful sends no shipping email on manual orders (we copy tracking into
+  Admin → Fulfilment); claims within 30 days; brand holders are additional insureds on Supliful's policy. COAs/GMP in
+  their Notion folder are internal only (never publish). **Second supplier (owner, 1 Dec): On Demand Fulfillment (ODF)**
+  for new products, better packaging and claims we may publish; Elite package $997 with 6 months tier 4 + no subscription
+  if paid by 31 Dec (then $150/mo), +3.5% card fee, B+ unlaminated labels; decide ~20 Dec (`docs/research/odf/`).
+  Pets need another supplier (none found that dropships; see the pets plan in the TODO).
+- **At-home test lab (status 3 Dec):** **Choose Health approved us as a retailer** (dropship store; costs e.g. Female
+  Hormone without testosterone $100, Adrenal/cortisol $80, Thyroid $95, Cardiovascular $90; no iron/ferritin test).
+  Proposed launch kits: Perimenopause $129, Stress $109, Thyroid $129 (Heart only if its markers beat Everlywell's $99
+  test); Iron & Nutrient waits for another lab. To confirm: marker lists, what the cost includes, white-label, states,
+  API. Spot missed the 2 Dec call (email sent); IHD silent (deadline 5 Dec); SiPhox Provider Program not suitable
+  ($150–170/kit, we'd report results, $1M insurances). Kits never interpret or store results.
 
 ## Product decisions (keep consistent everywhere)
 - **Core range:** Magnesium Sleep+ (275 mg elemental as glycinate, 90 caps), Ashwagandha Calm+ (KSM-66 600 mg),
@@ -46,7 +58,10 @@ Read this first. It is the standing context for any session working on this repo
   `frontPanelElegant(p, mode, bleed, { align: 'left', tone: 'dark' })` in `lib/labels/svg.ts`. Whole wrap in a deep shade of
   the product colour (`labelPaper`: `elegantPaper(color)`, or `ELEGANT_PAPER` overrides; Turmeric = charcoal `#232327`),
   7-unit bright colour edge, wordmark 24 leading, name max 17.5, one hero number (`ELEGANT_HERO` for blends; Turmeric
-  900 mg), vertical rhythm from cap heights (gap 12). Info and Supplement Facts on white cards (small type dark on white).
+  900 mg), vertical rhythm from cap heights (gap 12). Since 29 Nov (owner): the information panel sits on the product
+  colour with white type (no card); only the Supplement Facts stay on a white card that hugs its content (FDA: one colour
+  type on a white/neutral background); the distributor lines (3 lines) sit right of the bottom-left corner where Supliful
+  prints its lot/QR code. Label PDFs carry TrimBox/BleedBox/ArtBox (Supliful's upload check). Tubs follow the same rules.
   `fullLabelSvg`/`tubLabelSvg` take `style: 'elegant' | 'v2' | 'a3'` (default elegant). Colours changed: CoQ10 plum
   `#7B3F86`, Turmeric saffron `#C98F14`. Mockups `design/label-v3-2026-11/`. **Spare palettes for future products**
   (owner, 14 Nov): G gold `#D9A21B` on navy `#1E2A3A`, H gold `#E0A526` on deep teal `#173A3A` (`SPARE_LABEL_PALETTES`;
@@ -90,6 +105,13 @@ Read this first. It is the standing context for any session working on this repo
   medical reviewer, but launch does not wait for one (owner, 19 Nov); "Reviewed by" shows only after a real review. Guides stay neutral on product formats we sell (no "avoid X" for our own spec).
 - **No unverified trust claims** (GMP, third-party tested, Made in USA wording) until Supliful provides proof (TODO).
 - US spelling on the site. Plain, short sentences.
+- **Guarantee (27 Nov):** "90-day first-bottle guarantee": refund on the first bottle of any product within 90 days of
+  delivery, opened or not, no return needed, once per product per customer; damaged/missing/wrong items replaced free.
+- **Social (2–3 Dec):** playbook (Claude Doc "Noovit social media playbook") + "Social posts: week 1"; Search Atlas
+  only schedules; captions from Claude, lifestyle images from Gemini with our real photo as reference, and any slide
+  with doses or numbers from our own templates (Gemini wrote 276 mg / 800 mg on the homepage photo: always check labels).
+- **Portable brand brief for other AI tools (Gemini, Search Atlas, ChatGPT):** `docs/NOOVIT_CONTEXT.md`. Keep it in
+  step with this file when products, prices or rules change.
 
 ## Tech
 - **URLs (20 Nov, owner):** descriptive public addresses in `lib/urls.ts`. Products keep their internal slug as the ID (DB, Stripe, orders, labels, image routes); the web path comes from `productPath(slug)` (e.g. `magnesium-complex` → `/products/magnesium-glycinate`). Tests live at `/at-home-tests/<keyword>-test`. Every old address 301-redirects (`URL_REDIRECTS` in next.config.ts). Always link products with `productPath`, never `/products/${slug}`.
@@ -111,7 +133,7 @@ Read this first. It is the standing context for any session working on this repo
 - Key paths: catalog seed `data/products.ts` (live catalog is the `products` table, jsonb `data`; `status` is a column);
   labels `lib/labels/{svg,photo,png,gallery,gallery-data}.ts`; guides `lib/guides.ts`; quiz `lib/quiz.ts`;
   settings `lib/settings.ts` (admin values > env > defaults); pre-launch gate `proxy.ts` + `lib/launch.ts`;
-  feeds `lib/feeds` (`/feeds/google.xml`, `meta.csv`, `tiktok.csv`, `openai.jsonl`; built per request; availability follows `ordersOpen()`); company name `LEGAL_NAME` in `lib/site.ts`.
+  feeds `lib/feeds` (`/feeds/google.xml`, `meta.csv`, `tiktok.csv`, `openai.jsonl`; built per request; availability follows `ordersOpen()`; descriptions are facts only and there are no product highlights, since 29 Nov, because Google's health-claims check flagged benefit lines); company name `LEGAL_NAME` in `lib/site.ts`.
   Product SEO titles/descriptions: `lib/seo.ts` (Admin SEO fields > that map > name + tagline). Default share image:
   `app/opengraph-image.png` (`npx tsx scripts/og-default.ts`). Launch content plan: `docs/CONTENT_PLAN.md`.
 - Live DB changes: migrations in `supabase/migrations` and one-off SQL in `supabase/manual` are **run by the owner**
