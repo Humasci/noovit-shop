@@ -307,3 +307,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 3 Dec (138): Creatine for Men tub photo recoloured navy → charcoal + gold in the line-up render (white type, cross and shading kept); MOCKUP_VERSION v17.
 - [x] 3 Dec (139): Turmeric photo highlight toned down (`HIGHLIGHT_BY_SLUG` in lib/labels/studio.ts, 0.2 vs 0.6) so the ochre reads like the print; Supliful pack photos added and updated; MOCKUP_VERSION v18.
 - [x] 3 Dec (140): vivid label colour preview (not applied); Supliful email asks about gloss/matte and CMYK.
+- [x] 3 Dec (141): glossy photo option (specular highlight) built and previewed, off until gloss labels are confirmed; TODO: ask Supliful/ODF about lamination.

@@ -20,6 +20,12 @@ const SHADOW = 0.7; // share of the template's fall-off into shadow kept, so typ
 // Mid-tone label colours bloom far more than the deep ones under the key light: Turmeric's ochre (3 Dec) read as bright
 // gold in photos, so its highlight is toned down to stay close to the printed label (owner, 3 Dec).
 const HIGHLIGHT_BY_SLUG: Record<string, number> = { 'turmeric-complex': 0.2 };
+// Gloss (owner, 3 Dec: "under the light they beam"): a glossy label reflects the key light as a bright vertical streak
+// where the light hits the bottle, plus a soft sheen around it. Off (0 = matte) until a supplier confirms gloss labels,
+// so photos match the real bottles; then set 0.5, bump MOCKUP_VERSION and rerun scripts/site-images.ts.
+// Preview: design/label-v3-2026-11/gloss-preview.png.
+let GLOSS = 0;
+export const setStudioGloss = (g: number) => { GLOSS = g; };
 
 type Template = {
   W: number; H: number; data: Buffer;
@@ -173,6 +179,8 @@ export async function studioPhotoRaw(p: Product) {
   const art = labelArt(p);
   const out = Buffer.from(t.data);
   const highlight = HIGHLIGHT_BY_SLUG[p.slug] ?? HIGHLIGHT;
+  let xs = t.x0; for (let x = t.x0; x <= t.x1; x++) if (t.shadeX[x] > t.shadeX[xs]) xs = x; // where the key light hits
+  const gw = t.R * 0.07;
   const sample = (u: number, v: number) => {
     // bilinear sample of the label art; u, v in label units
     const fx = (u - U0) * SCALE - 0.5, fy = v * SCALE - 0.5;
@@ -196,7 +204,12 @@ export async function studioPhotoRaw(p: Product) {
       // The template's light scales the label's colours, as real light does on a matte print (hue kept, brighter or
       // darker). The vertical profile is flat on this photo, so only the across-the-bottle light is used.
       const k = kx > 1 ? 1 + (kx - 1) * highlight : 1 - (1 - kx) * SHADOW;
-      const lit = c.map((ch) => Math.min(255, ch * k));
+      let lit = c.map((ch) => Math.min(255, ch * k));
+      if (GLOSS > 0) {
+        const d = (x - xs) / gw;
+        const spec = GLOSS * (0.9 * Math.exp(-d * d) + 0.22 * Math.exp(-(d * d) / 16));
+        lit = lit.map((ch) => ch + (255 - ch) * Math.min(1, spec));
+      }
       // Anti-alias the top and bottom edges against the template (which shows the white bottle beyond the label).
       const cover = Math.min(1, y + 1 - top, bot - y);
       const i = (y * t.W + x) * 3;
