@@ -305,3 +305,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 3 Dec (136): Supliful pack zip (8 products: labels both bottle sizes, previews, SKUs NV-*, prices, descriptions, setup steps, white-facts email); horizontal kit box tightened (bigger name, 3.5" lid, wordmark on the edge, back panel with markers + how it works).
 - [x] 3 Dec (137): Turmeric label paper → ochre #8C6410 (owner: lighter), Creatine for Men → charcoal #232327; Creatine for Men added to the Supliful pack (NV-CREAHIM-281); options sheet `design/label-v3-2026-11/turmeric-paper-options.png`; MOCKUP_VERSION v16.
 - [x] 3 Dec (138): Creatine for Men tub photo recoloured navy → charcoal + gold in the line-up render (white type, cross and shading kept); MOCKUP_VERSION v17.
+- [x] 3 Dec (139): Turmeric photo highlight toned down (`HIGHLIGHT_BY_SLUG` in lib/labels/studio.ts, 0.2 vs 0.6) so the ochre reads like the print; Supliful pack photos added and updated; MOCKUP_VERSION v18.
