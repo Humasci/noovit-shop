@@ -43,6 +43,7 @@ const m = (name: string, why: string, note: string): Marker => ({ name, why, not
 const KITS: TestKit[] = [
   {
     slug: 'iron-test',
+    hidden: true, // 4 Dec launch trim (Gemini audit): 5 kits at launch, the rest come back later
     category: 'nutrients',
     name: 'Iron & Nutrient Check',
     short: 'Ferritin, iron, vitamin D, B12, folate and magnesium.',
@@ -85,6 +86,7 @@ const KITS: TestKit[] = [
   },
   {
     slug: 'womens-health-test',
+    hidden: true, // 4 Dec launch trim (Gemini audit): 5 kits at launch, the rest come back later
     category: 'womens',
     name: "Women's Wellness Panel",
     short: 'Hormones plus vitamin D, cholesterol, hs-CRP and HbA1c.',
@@ -165,6 +167,7 @@ const KITS: TestKit[] = [
   },
   {
     slug: 'vitamin-d-test',
+    hidden: true, // 4 Dec launch trim (Gemini audit): 5 kits at launch, the rest come back later
     category: 'nutrients',
     name: 'Vitamin D Test',
     short: 'Vitamin D (25-OH) from a finger-prick sample.',
@@ -178,6 +181,7 @@ const KITS: TestKit[] = [
   },
   {
     slug: 'a1c-test',
+    hidden: true, // 4 Dec launch trim (Gemini audit): 5 kits at launch, the rest come back later
     category: 'heart',
     name: 'A1c Test Kit',
     short: 'HbA1c: your average blood sugar over about three months.',
@@ -190,6 +194,7 @@ const KITS: TestKit[] = [
   },
   {
     slug: 'omega-3-test',
+    hidden: true, // 4 Dec launch trim (Gemini audit): 5 kits at launch, the rest come back later
     category: 'nutrients',
     name: 'Omega-3 Index',
     short: 'EPA and DHA in your red blood cells.',
@@ -225,6 +230,7 @@ const KITS: TestKit[] = [
   // 20 Nov (owner): wider range. Same partners (IHD Lab / Spot quotes pending); all coming soon with a waitlist.
   {
     slug: 'b12-test',
+    hidden: true, // 4 Dec launch trim (Gemini audit): 5 kits at launch, the rest come back later
     category: 'nutrients',
     name: 'Vitamin B12 Test',
     short: 'Vitamin B12 and folate from a finger-prick sample.',
@@ -253,6 +259,7 @@ const KITS: TestKit[] = [
   },
   {
     slug: 'kidney-test',
+    hidden: true, // 4 Dec launch trim (Gemini audit): 5 kits at launch, the rest come back later
     category: 'organs',
     name: 'Kidney Check',
     short: 'Creatinine, eGFR, fasting glucose, HbA1c and hs-CRP.',
@@ -271,6 +278,7 @@ const KITS: TestKit[] = [
   },
   {
     slug: 'liver-test',
+    hidden: true, // 4 Dec launch trim (Gemini audit): 5 kits at launch, the rest come back later
     category: 'organs',
     name: 'Liver Check',
     short: 'ALT, AST, GGT, HbA1c and hs-CRP.',
@@ -289,6 +297,7 @@ const KITS: TestKit[] = [
   },
   {
     slug: 'amh-test',
+    hidden: true, // 4 Dec launch trim (Gemini audit): 5 kits at launch, the rest come back later
     category: 'womens',
     name: 'Egg Reserve Test (AMH)',
     short: 'Anti-Müllerian hormone, a marker of ovarian reserve.',

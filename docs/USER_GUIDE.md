@@ -37,7 +37,7 @@ Customer ──► noovit.com ──► Stripe Checkout (payment) ──► Orde
 - **Supplement quiz** (`/quiz`) — nine quick questions (sex, age, up to three goals, everyday symptoms, activity, diet, pregnancy/breastfeeding, medication) and an optional email step. It recommends the three best-matching products on sale, explains why ("For: Sleep & stress"), respects diet and pregnancy filters, warns people on medication to check with their doctor, and offers **Add my plan to cart** (all three on a 30-day subscription). If someone joins the list they're saved as a subscriber with source *quiz* and get the welcome code.
 - **Home page** — best sellers (with Women's / Men's Health tabs), trust badges, reviews, FAQ, newsletter sign-up, subscription benefits.
 - **Shop** (`/shop`) — every product, grouped into Supplements, Sports and Specialties. Filters: product type, dietary needs (vegan, gluten-free, pregnancy-safe, postpartum-safe, low FODMAP, sugar-free) and sorting by name or price.
-- **Pets** — removed from Noovit (4 Dec 2026); `/pets` redirects to the homepage. Pets are now the separate Pawsvit brand (own repo Humasci/noovet). Shop filters only show product types that have products on sale.
+- **Pets** — removed from Noovit (4 Dec 2026); `/pets` redirects to the homepage. Pets are now the separate Noovet brand (own repo Humasci/noovet). Shop filters only show product types that have products on sale.
 - **Product pages** — image gallery, benefits, description, who it's for, ingredients, FAQs, reviews and related products.
 - **Info pages** — About Us, Reviews, FAQ, Contact, Delivery & Returns, Privacy Policy, Terms.
 
@@ -288,7 +288,7 @@ Give creators, coaches and ambassadors their own code and link, and pay them a s
 **Good practice:** ask partners to disclose the relationship in every post (#ad / "paid partnership"), as the FTC requires, and to use only the health wording on the product pages. Keep a simple written agreement with the rate, hold period and payout schedule.
 
 ### Subscribers
-Everyone who joined the newsletter, ticked the marketing box at checkout, or joined a waitlist (tests waitlist, coming-soon page). Old *pets-waitlist* rows (before 4 Dec 2026) stay in the list; export them for Pawsvit. See totals (subscribed, new in 30 days, unsubscribed), search, filter, and **Export subscribed (CSV)** to import into an email tool such as Klaviyo. Unsubscribes are recorded automatically.
+Everyone who joined the newsletter, ticked the marketing box at checkout, or joined a waitlist (tests waitlist, coming-soon page). Old *pets-waitlist* rows (before 4 Dec 2026) stay in the list; export them for Noovet. See totals (subscribed, new in 30 days, unsubscribed), search, filter, and **Export subscribed (CSV)** to import into an email tool such as Klaviyo. Unsubscribes are recorded automatically.
 
 ### Abandoned carts
 A checkout counts as abandoned if it isn't paid within **2 hours**. This page shows the last 30 days: how many carts were abandoned and their value, how many reminder emails were sent, how many were **recovered** (with a link to the resulting order) and the recovered revenue.

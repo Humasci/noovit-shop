@@ -14,7 +14,7 @@ export const GOAL_PAGES: GoalPage[] = [
     slug: 'sleep-stress', goal: 'sleep', name: 'Sleep & Stress', title: 'Supplements for sleep & stress',
     intro: 'Wind down, sleep deeper and handle busy days with calm. Magnesium, ashwagandha and more, at researched doses.',
     seoTitle: 'Sleep & Stress Supplements — Magnesium, Ashwagandha | Noovit',
-    seoDescription: 'Supplements to support restful sleep and everyday calm: magnesium glycinate, ashwagandha and more. Free US shipping, 90-day guarantee.',
+    seoDescription: 'Supplements to support restful sleep and everyday calm: magnesium glycinate, ashwagandha and more. Free US shipping, 90-day first-bottle guarantee.',
   },
   {
     slug: 'gut-health', goal: 'gut', name: 'Gut Health', title: 'Supplements for gut health',
@@ -26,7 +26,7 @@ export const GOAL_PAGES: GoalPage[] = [
     slug: 'joints-mobility', goal: 'joints', name: 'Joints & Mobility', title: 'Supplements for joints & mobility',
     intro: 'Keep moving comfortably with glucosamine, chondroitin, MSM, turmeric and collagen.',
     seoTitle: 'Joint Supplements — Glucosamine, Turmeric, Collagen | Noovit',
-    seoDescription: 'Joint and mobility supplements with glucosamine, chondroitin, MSM, turmeric and collagen. Free US shipping, 90-day guarantee.',
+    seoDescription: 'Joint and mobility supplements with glucosamine, chondroitin, MSM, turmeric and collagen. Free US shipping, 90-day first-bottle guarantee.',
   },
   {
     slug: 'energy', goal: 'energy', name: 'Energy', title: 'Supplements for everyday energy',
@@ -38,7 +38,7 @@ export const GOAL_PAGES: GoalPage[] = [
     slug: 'brain-focus', goal: 'brain', name: 'Brain & Focus', title: 'Supplements for brain & focus',
     intro: 'Support clear thinking and focus with functional mushrooms and the nutrients your brain uses every day.',
     seoTitle: 'Brain & Focus Supplements — Mushroom Blend | Noovit',
-    seoDescription: 'Brain and focus supplements including a functional mushroom blend with lion’s mane. Free US shipping, 90-day guarantee.',
+    seoDescription: 'Brain and focus supplements including a functional mushroom blend with lion’s mane. Free US shipping, 90-day first-bottle guarantee.',
   },
   {
     slug: 'immunity', goal: 'immunity', name: 'Immunity', title: 'Supplements for immune support',

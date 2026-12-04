@@ -22,7 +22,7 @@ import { KitCard } from '@/components/tests/KitCard';
 import { productPath } from '@/lib/urls';
 import { organizationLd, websiteLd } from '@/lib/structured-data';
 
-const HOME_TESTS = ['iron-test', 'perimenopause-test', 'thyroid-test', 'cholesterol-test'].map((s) => findKit(s)!).filter(Boolean).map(kitSummary);
+const HOME_TESTS = ['perimenopause-test', 'thyroid-test', 'cholesterol-test', 'cortisol-test'].map((s) => findKit(s)!).filter(Boolean).map(kitSummary);
 
 const SCENES = [
   { slug: 'lions-mane', src: '/images/scenes/lions-mane.jpg', alt: "Noovit Lion's Mane bottle on lion's mane mushrooms: 1,000 mg per serving, fruiting body and mycelium, vegan capsule" },

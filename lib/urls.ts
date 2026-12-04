@@ -39,7 +39,7 @@ export const KIT_RENAMES: Record<string, string> = {
   'mens-health-check': 'testosterone-test',
 };
 // Keep in step with `hidden: true` in lib/tests.ts (not imported here: next.config reads this file at build time).
-export const HIDDEN_KITS = ['inflammation-test', 'psa-test', 'sti-test'];
+export const HIDDEN_KITS = ['inflammation-test', 'psa-test', 'sti-test', 'iron-test', 'womens-health-test', 'vitamin-d-test', 'a1c-test', 'omega-3-test', 'b12-test', 'kidney-test', 'liver-test', 'amh-test'];
 export const URL_REDIRECTS: { source: string; destination: string }[] = [
   { source: '/women', destination: HUB_URL.women },
   { source: '/men', destination: HUB_URL.men },

@@ -15,8 +15,8 @@ const HERO = '/images/tests/hero-kits-2026-11.jpg';
 const hasHero = () => existsSync(path.join(process.cwd(), 'public', HERO));
 
 export const metadata: Metadata = {
-  title: 'At-Home Health Tests: Iron, Hormones, Thyroid | Noovit',
-  description: 'At-home test kits are coming: iron and nutrients, perimenopause hormones, thyroid, cholesterol, A1c, cortisol and more. Join the waitlist.',
+  title: 'At-Home Lab Tests: Thyroid, Perimenopause, Heart | Noovit',
+  description: 'At-home test kits are coming: perimenopause hormones, thyroid, heart and metabolic health, stress and cortisol, and men’s health. Join the waitlist.',
   alternates: { canonical: '/at-home-tests' },
 };
 

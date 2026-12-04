@@ -11,7 +11,7 @@ import { TEST_KITS, kitSummary } from '@/lib/tests';
 const KITS = TEST_KITS.map(kitSummary);
 
 export const metadata: Metadata = {
-  title: 'Shop Supplements and At-Home Tests | Noovit',
+  title: "Magnesium, Lion's Mane & Creatine Supplements | Noovit",
   description: 'Evidence-led supplements for sleep, stress, focus, joints, skin and energy, plus at-home health tests (coming soon). Filter by vegan, gluten-free and more.',
   alternates: { canonical: '/shop' },
 };
