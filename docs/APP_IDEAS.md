@@ -1,6 +1,6 @@
 # App ideas
 
-> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `pawsvit/docs/`.
+> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `docs/` in the Pawsvit repo (Humasci/noovet).
 
 _Brainstorm, 29 Oct 2026. Nothing here is scheduled yet. Two tracks: **(1) Noovit-branded** tools that sell and retain,
 and **(2) unbranded apps** in the same vertical, published by Noovit LLC as separate products with no link to the shop._

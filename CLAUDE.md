@@ -19,7 +19,7 @@ Read this first. It is the standing context for any session working on this repo
   their Notion folder are internal only (never publish). **Second supplier (owner, 1 Dec): On Demand Fulfillment (ODF)**
   for new products, better packaging and claims we may publish; Elite package $997 with 6 months tier 4 + no subscription
   if paid by 31 Dec (then $150/mo), +3.5% card fee, B+ unlaminated labels; decide ~20 Dec (`docs/research/odf/`).
-  **Pets (4 Dec, owner): removed from Noovit completely; now a separate brand, Pawsvit (working name, will change), in `pawsvit/`** (own app, own docs and TODO; copy of this platform with a pet catalog). Nothing about pets belongs on Noovit: `/pets` and the old pet test pages redirect (`URL_REDIRECTS`); old `pets-waitlist` subscribers stay in the DB for hand-over, never deleted.
+  **Pets (4 Dec, owner): removed from Noovit completely; now a separate brand, Pawsvit (working name, will change), in its own repo, Humasci/noovet** (own app, own docs and TODO; copy of this platform with a pet catalog). Nothing about pets belongs on Noovit: `/pets` and the old pet test pages redirect (`URL_REDIRECTS`); old `pets-waitlist` subscribers stay in the DB for hand-over, never deleted.
 - **At-home test lab (status 3 Dec):** **Choose Health approved us as a retailer** (dropship store; costs e.g. Female
   Hormone without testosterone $100, Adrenal/cortisol $80, Thyroid $95, Cardiovascular $90; no iron/ferritin test).
   Kit prices (owner, 3 Dec: at least $15 net per kit after the $10 shipping and Stripe fee): Perimenopause $130,

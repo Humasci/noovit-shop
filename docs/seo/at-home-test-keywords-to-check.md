@@ -1,6 +1,6 @@
 # At-home test keywords to check in Search Atlas (19 Nov 2026)
 
-> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `pawsvit/docs/`.
+> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `docs/` in the Pawsvit repo (Humasci/noovet).
 
 Paste each block into Search Atlas (US, English). For each keyword, export: **volume, keyword difficulty, CPC, intent,
 and the page-1 sites**. Send the export (CSV) back; Claude ranks them by demand vs competition.

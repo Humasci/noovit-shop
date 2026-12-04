@@ -1,6 +1,6 @@
 # Master keyword list: every product and category (20 Nov 2026)
 
-> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `pawsvit/docs/`.
+> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `docs/` in the Pawsvit repo (Humasci/noovet).
 
 One primary keyword per page (the page's title and H1 target it), plus secondaries for the copy and FAQs.
 Volumes: **SA** = Search Atlas (owner export 19 Nov), **TR** = Google Trends estimate (±2–4×, research 19 Nov), "–" = not

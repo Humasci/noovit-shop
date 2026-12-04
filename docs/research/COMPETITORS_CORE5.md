@@ -1,6 +1,6 @@
 # Competitor Teardown: Noovit Core 5
 
-> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `pawsvit/docs/`.
+> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `docs/` in the Pawsvit repo (Humasci/noovet).
 
 Research date: **2026-10-29** (US). **V** means verified: I saw the price on the brand's own page or its live storefront catalog (`/products/*.js`) on 2026-10-29. **U** means unverified: the price comes from a third-party retailer or a search snippet. Amazon blocked automated fetches (HTTP 503), and so did Sports Research (HTTP 429), so **no Amazon prices are included**. Check those by hand before you quote them. Life Extension, Qualia and Kaneka-branded SKUs were not checked.
 

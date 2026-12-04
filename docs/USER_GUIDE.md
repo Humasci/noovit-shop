@@ -37,7 +37,7 @@ Customer ──► noovit.com ──► Stripe Checkout (payment) ──► Orde
 - **Supplement quiz** (`/quiz`) — nine quick questions (sex, age, up to three goals, everyday symptoms, activity, diet, pregnancy/breastfeeding, medication) and an optional email step. It recommends the three best-matching products on sale, explains why ("For: Sleep & stress"), respects diet and pregnancy filters, warns people on medication to check with their doctor, and offers **Add my plan to cart** (all three on a 30-day subscription). If someone joins the list they're saved as a subscriber with source *quiz* and get the welcome code.
 - **Home page** — best sellers (with Women's / Men's Health tabs), trust badges, reviews, FAQ, newsletter sign-up, subscription benefits.
 - **Shop** (`/shop`) — every product, grouped into Supplements, Sports and Specialties. Filters: product type, dietary needs (vegan, gluten-free, pregnancy-safe, postpartum-safe, low FODMAP, sugar-free) and sorting by name or price.
-- **Pets** — removed from Noovit (4 Dec 2026); `/pets` redirects to the homepage. Pets are now the separate Pawsvit brand (`pawsvit/`). Shop filters only show product types that have products on sale.
+- **Pets** — removed from Noovit (4 Dec 2026); `/pets` redirects to the homepage. Pets are now the separate Pawsvit brand (own repo Humasci/noovet). Shop filters only show product types that have products on sale.
 - **Product pages** — image gallery, benefits, description, who it's for, ingredients, FAQs, reviews and related products.
 - **Info pages** — About Us, Reviews, FAQ, Contact, Delivery & Returns, Privacy Policy, Terms.
 
