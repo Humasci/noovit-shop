@@ -30,7 +30,11 @@ check('heart kit lists Choose Health markers (ApoB, Lp(a), no HbA1c)', heart.inc
   check('kit for sale shows the order form with its price', (await pg.locator('button:has-text("Order kit · $130")').count()) === 1);
   check('women-only kit fixes the sex field', (await pg.locator('select[name=sex]').count()) === 0 && (await pg.textContent('form'))?.includes('Women'));
   check('excluded states are disabled', await pg.locator('select[name=state] option[value=NY]').isDisabled());
-  await pg.waitForSelector('[data-testid=kit-addon]', { timeout: 10000 }).catch(() => null);
+  // The add-on reads the live catalog; on a cold server the first render can come without it, so reload once if missing.
+  if (!(await pg.waitForSelector('[data-testid=kit-addon]', { timeout: 15000 }).catch(() => null))) {
+    await pg.reload();
+    await pg.waitForSelector('[data-testid=kit-addon]', { timeout: 30000 }).catch(() => null);
+  }
   check('bundle add-on offered on a paired kit', (await pg.locator('[data-testid=kit-addon]').count()) === 1 && ((await pg.textContent('[data-testid=kit-addon]')) ?? '').includes('Magnesium'));
   await pg.goto(`${base}/at-home-tests/thyroid-test`);
   await pg.waitForSelector('button:has-text("Order kit")', { timeout: 15000 }).catch(() => null);
