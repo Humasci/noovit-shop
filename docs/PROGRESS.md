@@ -312,3 +312,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 4 Dec (142): owner added 9 products in Supliful (custom SKU IDs NV-*); SKU SQL filled incl. Creatine for Men (+ sets it active); all-in-one SQL ticked; margins checked against Supliful's delivered costs.
 - [x] 4 Dec (143): Choose Health email (API, price, states, packaging, clinician); TODO: IndexNow + Vapi ticked, Supliful gloss questions dropped (regular labels), Microsoft/Meta/ODF/UK-samples notes.
 - [x] 4 Dec (144): owner ran the SKU SQL; Creatine for Men live in the shop ($34, coming soon until orders open), checked on noovit.com.
+- [x] 4 Dec (145): admin sidebar navy with white text (owner); products-page SKU warning counts only products on sale.
