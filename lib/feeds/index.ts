@@ -9,10 +9,7 @@ import { FOR_HER_WEB } from '@/lib/for-her';
 import { labelCounts, netQuantity } from '@/lib/labels/svg';
 export { kitFeedItems } from '@/lib/feeds/kits';
 
-const GOOGLE_CATEGORY = {
-  human: 'Health & Beauty > Health Care > Fitness & Nutrition > Vitamins & Supplements',
-  pets: 'Animals & Pet Supplies > Pet Supplies',
-};
+const GOOGLE_CATEGORY = 'Health & Beauty > Health Care > Fitness & Nutrition > Vitamins & Supplements';
 
 export interface FeedItem {
   id: string;
@@ -67,7 +64,7 @@ export const toFeedItem = (p: Product): FeedItem => ({
   // Google rejects a feed that says "in stock" while the page says "Coming soon": follow the coming-soon switch.
   inStock: p.status === 'active' && ordersOpen(),
   price: `${p.basePrice.toFixed(2)} USD`,
-  category: p.productType === 'pets' ? GOOGLE_CATEGORY.pets : GOOGLE_CATEGORY.human,
+  category: GOOGLE_CATEGORY,
   productType: feedProductType(p),
   // No product highlights for now (29 Nov): they were the benefit lines, which Google's health-claims check flags (see
   // description above). Factual highlights (dose, servings, form) can go here later.
@@ -83,7 +80,6 @@ function feedGoal(p: Product) {
   return g?.name ?? '';
 }
 function feedProductType(p: Product) {
-  if (p.productType === 'pets') return 'Pets';
   const goal = feedGoal(p);
   return [p.bundleItems?.length ? 'Bundles' : 'Supplements', goal].filter(Boolean).join(' > ');
 }

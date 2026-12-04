@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { Menu, X, ShoppingCart, ChevronDown, PawPrint, User } from 'lucide-react';
+import { Menu, X, ShoppingCart, ChevronDown } from 'lucide-react';
 import { useCart, cartCount } from '@/lib/store/cart';
 import { useHydrated } from '@/lib/useHydrated';
 import { Logo, CrossIcon } from '@/components/layout/Logo';
@@ -11,12 +11,10 @@ import { brandify } from '@/components/brand/Brand';
 import { GOAL_PAGES } from '@/lib/goals';
 import { MEN_LIVE } from '@/lib/men';
 
-// Top navigation: Shop (with categories), Best Sellers, Journal and the quiz. Pets is a separate button on the right
-// (and listed in the mobile menu); About, Reviews, FAQ and Contact live in the footer.
+// Top navigation: Shop (with categories), Best Sellers and the quiz. About, Reviews, FAQ and Contact live in the footer.
 interface NavItem {
   name: string;
   href: string;
-  pets?: boolean;
   children?: { name: string; href: string }[];
   goals?: boolean; // dropdown also lists the "Shop by goal" pages
 }
@@ -42,26 +40,15 @@ const NAV: NavItem[] = [
   },
   { name: 'Best Sellers', href: '/shop?type=best-sellers' },
   { name: 'Take the quiz', href: '/quiz' },
-  {
-    name: 'Pets',
-    href: '/pets',
-    pets: true,
-    children: [
-      { name: 'All pets', href: '/pets' },
-      { name: 'Dogs', href: '/pets?species=dog#pet-products' },
-      { name: 'Cats', href: '/pets?species=cat#pet-products' },
-    ],
-  },
 ];
 
-// `bestSellers` / `pets`: shown only once real best sellers are flagged / pet products are on sale (17 Nov).
-export function Header({ trustBar, announcement, advisor = false, bestSellers = false, pets = false }: { trustBar: string[]; announcement?: { text: string; href: string }; advisor?: boolean; bestSellers?: boolean; pets?: boolean }) {
+// `bestSellers`: shown only once real best sellers are flagged (17 Nov).
+export function Header({ trustBar, announcement, advisor = false, bestSellers = false }: { trustBar: string[]; announcement?: { text: string; href: string }; advisor?: boolean; bestSellers?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   // Signed-in hint cookie set with the account session (lib/account/session.ts ACCOUNT_HINT); holds no data.
   const hydrated = useHydrated();
   const signedIn = hydrated && /(?:^|; )noovit_acct=1/.test(document.cookie);
-  const onPets = pathname.startsWith('/pets');
   const [menuPath, setMenuPath] = useState(pathname);
   // Close the mobile menu on navigation and on Escape.
   if (menuPath !== pathname) {
@@ -101,8 +88,8 @@ export function Header({ trustBar, announcement, advisor = false, bestSellers = 
           </Link>
           {/* Top-level items in caps (owner, 17 Nov); dropdown links stay in sentence case. */}
           <nav aria-label="Main" className="hidden items-center gap-7 whitespace-nowrap text-[13px] font-medium uppercase tracking-[0.06em] lg:flex">
-            {NAV.filter((n) => !n.pets && (bestSellers || n.name !== 'Best Sellers')).map((n) => {
-              const tone = n.pets ? 'text-[var(--color-pets)] hover:text-[var(--color-pets-dark)]' : 'hover:text-[var(--color-accent)]';
+            {NAV.filter((n) => bestSellers || n.name !== 'Best Sellers').map((n) => {
+              const tone = 'hover:text-[var(--color-accent)]';
               if (!n.children) return <Link key={n.href} href={n.href} className={tone}>{n.name}</Link>;
               return (
                 // Opens on hover and on keyboard focus (focus-within), no JavaScript needed.
@@ -131,7 +118,7 @@ export function Header({ trustBar, announcement, advisor = false, bestSellers = 
                                 <Link
                                   href={c.href}
                                   onClick={(e) => e.currentTarget.blur()} // close the focus-opened menu after choosing
-                                  className={`block rounded-lg px-3 py-2 hover:bg-[var(--color-soft)] ${n.pets ? 'hover:text-[var(--color-pets-dark)]' : 'hover:text-[var(--color-accent)]'}`}>
+                                  className={`block rounded-lg px-3 py-2 hover:bg-[var(--color-soft)] hover:text-[var(--color-accent)]`}>
                                   {c.name}
                                 </Link>
                               </li>
@@ -179,22 +166,6 @@ export function Header({ trustBar, announcement, advisor = false, bestSellers = 
                 <CrossIcon className="h-3.5 w-3.5" /> Ask Noovit AI
               </button>
             )}
-            {/* Noovit Pets: always a button top right (owner, 20 Nov); on the Pets pages it leads back to the human shop. */}
-            {onPets ? (
-              <Link
-                href="/shop"
-                className="hidden items-center gap-1.5 rounded-full bg-[var(--color-opal)] px-4 py-1.5 text-[14px] font-medium text-[var(--color-navy)] transition-colors hover:bg-[var(--color-accent-light)] lg:flex"
-              >
-                <User className="h-4 w-4" /> Humans
-              </Link>
-            ) : (
-              <Link
-                href="/pets"
-                className="flex items-center gap-1.5 rounded-full bg-[var(--color-pets)] px-3 py-1.5 text-[14px] font-semibold text-[var(--color-navy)] transition hover:brightness-95 sm:px-4"
-              >
-                <PawPrint className="h-4 w-4" /> Pets
-              </Link>
-            )}
             <Link href="/account" className="hidden rounded-full border border-[var(--color-line)] px-4 py-1.5 text-[14px] font-medium hover:border-[var(--color-navy)] sm:block">
               {signedIn ? 'Account' : 'Sign in'}
             </Link>
@@ -220,9 +191,9 @@ export function Header({ trustBar, announcement, advisor = false, bestSellers = 
                 <CrossIcon className="h-3.5 w-3.5" /> Ask Noovit AI
               </button>
             )}
-            {NAV.filter((n) => (pets || !n.pets) && (bestSellers || n.name !== 'Best Sellers')).map((n) => (
+            {NAV.filter((n) => bestSellers || n.name !== 'Best Sellers').map((n) => (
               <div key={n.href}>
-                <Link href={n.href} onClick={() => setMenuOpen(false)} className={n.pets ? 'text-[var(--color-pets)]' : ''}>
+                <Link href={n.href} onClick={() => setMenuOpen(false)}>
                   {n.name}
                 </Link>
                 {n.children && (

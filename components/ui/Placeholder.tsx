@@ -2,7 +2,7 @@
 // Shown only while Settings → "Show placeholder trust content" is on, and only where real content is missing.
 export function PlaceholderNote({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <p className={`inline-flex items-start gap-2 rounded-xl border border-dashed border-[var(--color-orange)] bg-[var(--color-pets-soft)] px-3 py-2 text-xs font-semibold text-[var(--color-navy)] ${className}`}>
+    <p className={`inline-flex items-start gap-2 rounded-xl border border-dashed border-[var(--color-orange)] bg-[var(--color-warm-soft)] px-3 py-2 text-xs font-semibold text-[var(--color-navy)] ${className}`}>
       <span className="shrink-0 rounded bg-[var(--color-orange)] px-1.5 py-0.5 text-[10px] uppercase tracking-wider">Placeholder</span>
       <span>{children}</span>
     </p>

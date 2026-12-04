@@ -27,7 +27,6 @@ const COLUMNS = [
       { name: "Men's Health", href: '/mens-health' },
       { name: 'At-Home Tests', href: '/at-home-tests' },
       { name: 'Supplements', href: '/shop?type=supplements' },
-      { name: 'Noovit Pets', href: '/pets' },
     ],
   },
   {

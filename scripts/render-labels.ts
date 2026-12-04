@@ -53,7 +53,7 @@ const pdf = async (svg: string, wIn: number, hIn: number, file: string) => {
 };
 for (const p of SEED_PRODUCTS) {
   // Bundles ship their component bottles, so they have no label of their own.
-  if (only.length ? !only.includes(p.slug) : p.productType === 'pets' || RETIRED.includes(p.slug) || p.bundleItems?.length) continue;
+  if (only.length ? !only.includes(p.slug) : RETIRED.includes(p.slug) || p.bundleItems?.length) continue;
   // Bottles: the upload file is 6" × 2.5" trim (Supliful's Magnesium Glycinate editor, 3 Dec); a 6" × 2.25" copy is
   // kept for any editor that asks for the smaller size (the CoQ10 template). Check the size each editor shows.
   const trimH = DEFAULT_BOTTLE_TRIM_H;

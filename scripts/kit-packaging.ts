@@ -198,7 +198,7 @@ function flatMock(kit: (typeof TEST_KITS)[number], scale = 0.42) {
     <rect x="${x}" y="${y}" width="${fw}" height="${fh + eh}" fill="none" stroke="#000" stroke-opacity="0.06" stroke-width="1.5"/>` };
 }
 
-const kits = TEST_KITS.filter((k) => !k.pets);
+const kits = TEST_KITS;
 for (const k of kits) {
   out(`${OUT}/${k.slug}.front.png`, render(front(k), W));
   const b = boxMock(k);

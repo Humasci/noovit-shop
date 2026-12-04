@@ -1,5 +1,7 @@
 # Enquiries, version 2 (20 Nov 2026): IHD Lab, Spot, Bimini Pet Health
 
+> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `docs/` in the Pawsvit repo (Humasci/noovet).
+
 Replaces the 19 Nov drafts for IHD Lab and Spot (our test range has grown: vitamin D, A1c, thyroid, cholesterol, cortisol
 and a men's kit). Replace the [brackets] before sending. Send IHD Lab and Spot the same day so the quotes compare.
 We sell in the US only. Don't sign anything or share revenue, customer or bank details yet. Forward the replies and I'll compare them.

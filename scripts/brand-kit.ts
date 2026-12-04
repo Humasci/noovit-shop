@@ -127,7 +127,7 @@ out(`${S}/youtube/youtube-watermark-150.png`, render(iconSquare(150, '#ffffff', 
     const step = tile * (14 / 11);
     return CORNER_TILES.map((t) => `<rect x="${x + t.c * step}" y="${y + t.r * step}" width="${tile}" height="${tile}" rx="${tile * 0.16}" fill="${color}" opacity="${t.o}"/>`).join('');
   };
-  const lines = TEST_CATEGORIES.filter((c) => c.id !== 'pets');
+  const lines = TEST_CATEGORIES;
   for (const c of lines) {
     out(`design/brand/mosaic-corner/corner-${c.id}.png`, render(svg(600, 600, corner(c.color, 90, 90, 88), CREAM), 1200));
   }

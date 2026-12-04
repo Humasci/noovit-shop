@@ -50,7 +50,7 @@ function buildCorpus(products: Product[], posts: Post[]): Passage[] {
     for (const f of g.faqs) out.push({ id: `${g.slug}-faq-${f.q}`, title: `${t}: ${f.q}`, url, text: f.a });
   }
   for (const p of products) {
-    if (p.status !== 'active' || p.productType === 'pets') continue;
+    if (p.status !== 'active') continue;
     const url = productPath(p.slug);
     out.push({
       id: `p-${p.slug}`, title: `${p.name} (product, $${p.basePrice})`, url,
@@ -59,7 +59,7 @@ function buildCorpus(products: Product[], posts: Post[]): Passage[] {
   }
   // At-home test kits (coming soon) and the free program, so questions about them are answered from our own pages.
   for (const k of TEST_KITS) {
-    if (k.pets || k.sensitive) continue;
+    if (k.sensitive) continue;
     out.push({
       id: `kit-${k.slug}`, title: `${k.name} (at-home test, coming soon)`, url: `/at-home-tests/${k.slug}`,
       text: `${k.intro} Measures: ${k.markers.map((mk) => `${mk.name} (${mk.why} ${mk.note})`).join(' ')} Sample: ${k.collection}. Coming soon: join the waitlist on the page. A wellness screen, not a diagnosis; adults 18+.`,

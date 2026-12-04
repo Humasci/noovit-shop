@@ -2,15 +2,15 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { getSettings } from '@/lib/settings';
 import Link from 'next/link';
-import { Check, ArrowRight, PawPrint } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import { CommunitySection, FAQSection, NewsletterSection, SubscriptionPerks } from '@/components/sections/Sections';
 import { ProductImage } from '@/components/product/ProductImage';
-import { findProduct, petProducts } from '@/data/products';
+import { findProduct } from '@/data/products';
 import { getStoreProducts } from '@/lib/catalog/server';
 import { getContent, lines, safeLink } from '@/lib/content';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { LEGAL_NAME, SITE_URL } from '@/lib/site';
-import { GENERAL_FAQS, IMAGES, MEN_IMAGES, PET_IMAGES, WOMEN_IMAGES } from '@/data/content';
+import { GENERAL_FAQS, IMAGES, MEN_IMAGES, WOMEN_IMAGES } from '@/data/content';
 import { unsplashSrcSet } from '@/lib/utils/format';
 import { Brand, brandify } from '@/components/brand/Brand';
 import { AskButton } from '@/components/advisor/AskButton';
@@ -46,12 +46,11 @@ const GOAL_TILES: { label: string; line: string; slug: string; href: string }[] 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default async function HomePage() {
-  // Homepage order (owner, 20 Nov): hero · shop by goal · subscription · Women · Men · Pets · community · quiz · FAQ ·
+  // Homepage order (owner, 20 Nov): hero · shop by goal · subscription · Women · Men · community · quiz · FAQ ·
   // newsletter. (Values row, Lion's Mane masonry, evidence band, AI promo, advisors, approach and reviews removed.)
   const [products, content] = await Promise.all([getStoreProducts(), getContent()]);
   const tiles = GOAL_TILES.map((t) => ({ ...t, product: findProduct(products, t.slug) })).filter((t) => t.product && t.product.status !== 'hidden').slice(0, 4);
   const ask = advisorEnabled();
-  const petsLive = petProducts(products).some((p) => p.status === 'active');
   const men = pickVersioned(products, MEN_FEATURED).slice(0, 3);
   const women = WOMEN_FEATURED.map((s) => findProduct(products, s)).filter((p): p is NonNullable<typeof p> => Boolean(p)).slice(0, 3);
 
@@ -142,7 +141,7 @@ export default async function HomePage() {
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-navy)]/70">Coming soon</p>
               <h2 className="mt-2 text-4xl md:text-5xl">At-home health tests</h2>
-              <p className="mt-3 max-w-xl text-[var(--color-ink)]/80">Know your numbers, then choose what helps. Simple kits you collect at home. We’re choosing a certified US lab partner now.</p>
+              <p className="mt-3 max-w-xl text-[var(--color-ink)]/80">Know your numbers, then choose what helps. Simple kits you collect at home, processed through our lab partner, Choose Health.</p>
             </div>
             <Link href="/at-home-tests" className="hidden items-center gap-1 text-sm font-semibold text-[var(--color-navy)] hover:underline sm:inline-flex">All tests <ArrowRight className="h-4 w-4" /></Link>
           </div>
@@ -152,7 +151,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Men's Health (owner, 20 Nov): one homepage section per audience: Women, Men, Pets. */}
+      {/* Men's Health (owner, 20 Nov): one homepage section per audience: Women, Men. */}
       {MEN_LIVE && men.length > 0 && (
         <section className="section">
           <div className="container px-6">
@@ -198,23 +197,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Noovit Pets teaser, under the quiz (owner, 24 Nov; was above the FAQ): "Coming soon" until pet products are on sale. */}
-      <section className="pb-4">
-        <div className="container px-6">
-          <Link href="/pets" className="group grid overflow-hidden rounded-3xl bg-[var(--color-pets-soft)] md:h-[28rem] md:grid-cols-2">
-            {/* fixed height (owner, 21 Nov: ~40% shorter); the photo crops to fit */}
-            <div className="flex flex-col justify-center p-8 md:p-12">
-              <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-pets-dark)]">
-                <PawPrint className="h-4 w-4" /> {petsLive ? 'New' : 'Coming soon'} · <Brand /> Pets
-              </p>
-              <h2 className="text-3xl md:text-4xl">At-home health checks for dogs and cats</h2>
-              <p className="mt-3 text-[var(--color-muted)]">Simple urine wellness strips and DNA health tests, so you can spot changes early and know when to call your vet.</p>
-              <span className="btn mt-6 self-start bg-[var(--color-pets)] text-[var(--color-navy)] group-hover:brightness-95">{petsLive ? 'Shop Pets' : 'Join the waitlist'}</span>
-            </div>
-            <img src={PET_IMAGES.teaser} alt="A dog and a cat side by side" className="h-56 w-full object-cover object-[50%_35%] md:h-[28rem]" loading="lazy" />
-          </Link>
-        </div>
-      </section>
       <CommunitySection />
 
       {/* Inside the bottle (owner, 20 Nov; moved right before the FAQ 24 Nov): scene shots of the core formulas with their key facts (scripts/scene-shots.ts). */}

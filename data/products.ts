@@ -1,4 +1,4 @@
-import { Audience, DietaryTag, FAQ, PackOption, Product, ProductData, ProductForm, ProductStatus, ProductType, PurchaseMode, Species } from '@/types';
+import { Audience, DietaryTag, FAQ, PackOption, Product, ProductData, ProductForm, ProductStatus, ProductType, PurchaseMode } from '@/types';
 import { buildProduct, withBundleComponents } from '@/lib/catalog/build';
 
 type Seed = Omit<ProductData, 'extraFaqs' | 'rating' | 'reviewCount'> & {
@@ -461,7 +461,6 @@ const seeds: Seed[] = [
     audiences: ['women', 'men'], bestSeller: false, reviewCount: 742,
   },
 
-  // NOOVIT PETS — PLACEHOLDER: formulas and doses need veterinary review and pet-supplement regulatory checks (FDA CVM / state feed rules) before launch.
   // Noovit Focus — draft line (hidden). Match each formula to the chosen supplier's Supplement Facts before publishing.
   {
     name: 'Focus Complex',
@@ -869,120 +868,6 @@ const seeds: Seed[] = [
       { q: 'Does it smell?', a: 'NAC naturally has a slight sulphur smell. That is normal and does not mean the product has gone off.' },
     ],
   },
-  {
-    name: 'Probiotic Chews for Dogs',
-    slug: 'dog-probiotic-chews',
-    status: 'hidden',
-    shortBenefit: 'Supports healthy digestion and firm stools.',
-    description: 'Soft chicken-flavored chews with a dog-specific probiotic blend and pumpkin fiber.',
-    whoFor: 'Dogs with sensitive tummies, diet changes, or occasional loose stools.',
-    benefits: ['Supports digestive balance', 'Supports stool quality', 'Supports immune health', 'Tasty soft chew'],
-    ingredients: [
-      { name: 'Probiotic Blend (6 strains)', amount: '3 Billion CFU' },
-      { name: 'Pumpkin Powder', amount: '200mg' },
-      { name: 'Inulin', amount: '50mg' },
-    ],
-    otherIngredients: 'Chicken liver, oat flour, sunflower oil, natural chicken flavor.',
-    dosage: 'Under 25 lb: 1 chew daily. 25–75 lb: 2 chews. Over 75 lb: 3 chews.',
-    servings: 90, form: 'chews', basePrice: 38, color: '#E8833A',
-    productType: 'pets', dietaryTags: ['sugar-free'], species: ['dog'],
-    audiences: [], bestSeller: false, reviewCount: 612,
-  },
-  {
-    name: 'Hip & Joint Chews for Dogs',
-    slug: 'dog-hip-joint-chews',
-    status: 'hidden',
-    shortBenefit: 'Supports mobility, hips and joints.',
-    description: 'Glucosamine, chondroitin, MSM and green-lipped mussel in a duck-flavored soft chew.',
-    whoFor: 'Senior dogs, large breeds, and active dogs who love to run and jump.',
-    benefits: ['Supports joint comfort', 'Supports cartilage health', 'Supports mobility', 'Great for seniors'],
-    ingredients: [
-      { name: 'Glucosamine HCl', amount: '500mg' },
-      { name: 'Chondroitin Sulfate', amount: '100mg' },
-      { name: 'MSM', amount: '250mg' },
-      { name: 'Green-Lipped Mussel', amount: '50mg' },
-    ],
-    otherIngredients: 'Duck, sweet potato, oat flour, natural duck flavor.',
-    dosage: 'Under 25 lb: 1 chew daily. 25–75 lb: 2 chews. Over 75 lb: 3 chews.',
-    servings: 90, form: 'chews', basePrice: 40, color: '#2E8B7A',
-    productType: 'pets', dietaryTags: [], species: ['dog'],
-    audiences: [], bestSeller: false, reviewCount: 845,
-  },
-  {
-    name: 'Calming Chews for Dogs',
-    slug: 'dog-calming-chews',
-    status: 'hidden',
-    shortBenefit: 'Supports calm during storms, travel and alone time.',
-    description: 'L-theanine, chamomile and thiamine in a turkey-flavored chew for calmer moments.',
-    whoFor: 'Dogs who get anxious with fireworks, car rides, vet visits or separation.',
-    benefits: ['Supports relaxation', 'Non-drowsy formula', 'Fast-acting', 'Great for travel'],
-    ingredients: [
-      { name: 'L-Theanine', amount: '50mg' },
-      { name: 'Chamomile', amount: '75mg' },
-      { name: 'Thiamine (B1)', amount: '25mg' },
-    ],
-    otherIngredients: 'Turkey, oat flour, sunflower oil, natural turkey flavor.',
-    dosage: 'Give 30–60 minutes before a stressful event. Under 25 lb: 1 chew. 25–75 lb: 2. Over 75 lb: 3.',
-    servings: 90, form: 'chews', basePrice: 38, color: '#7B6BB5',
-    productType: 'pets', dietaryTags: [], species: ['dog'],
-    audiences: [], bestSeller: false, reviewCount: 503,
-  },
-  {
-    name: 'Skin & Coat Chews',
-    slug: 'skin-coat-chews',
-    status: 'hidden',
-    shortBenefit: 'Supports a shiny coat and less itchy skin.',
-    description: 'Wild salmon oil omega-3s with biotin and vitamin E for a soft, glossy coat.',
-    whoFor: 'Dogs with dry, itchy skin, dull coats, or seasonal shedding.',
-    benefits: ['Supports skin moisture', 'Supports a shiny coat', 'Supports normal shedding', 'Wild salmon omega-3'],
-    ingredients: [
-      { name: 'Wild Alaskan Salmon Oil', amount: '300mg', description: 'EPA + DHA' },
-      { name: 'Biotin', amount: '100mcg' },
-      { name: 'Vitamin E', amount: '10 IU' },
-    ],
-    otherIngredients: 'Salmon, oat flour, natural salmon flavor.',
-    dosage: 'Under 25 lb: 1 chew daily. 25–75 lb: 2 chews. Over 75 lb: 3 chews.',
-    servings: 90, form: 'chews', basePrice: 38, color: '#D9668F',
-    productType: 'pets', dietaryTags: [], species: ['dog'],
-    audiences: [], bestSeller: false, reviewCount: 398,
-  },
-  {
-    name: 'Probiotic Powder for Cats',
-    slug: 'cat-probiotic-powder',
-    status: 'hidden',
-    shortBenefit: 'Supports digestion and litter-box regularity.',
-    description: 'An unflavored probiotic powder that sprinkles over wet or dry food — even picky cats eat it.',
-    whoFor: 'Cats with sensitive stomachs, hairballs, or recent food changes.',
-    benefits: ['Supports digestive health', 'Supports litter-box regularity', 'Supports immune health', 'Picky-eater friendly'],
-    ingredients: [
-      { name: 'Probiotic Blend (4 strains)', amount: '1 Billion CFU' },
-      { name: 'Inulin', amount: '30mg' },
-    ],
-    otherIngredients: 'Maltodextrin (carrier).',
-    dosage: 'Sprinkle 1 scoop over food once daily.',
-    servings: 60, form: 'powder', basePrice: 35, color: '#4C8BC9',
-    productType: 'pets', dietaryTags: ['gluten-free', 'sugar-free'], species: ['cat'],
-    audiences: [], bestSeller: false, reviewCount: 287,
-  },
-  {
-    name: 'Hairball & Digestive Chews for Cats',
-    slug: 'cat-hairball-chews',
-    status: 'hidden',
-    shortBenefit: 'Supports hairball control and healthy digestion.',
-    description: 'Salmon-flavored soft chews with psyllium, pumpkin and digestive enzymes.',
-    whoFor: 'Long-haired cats, frequent groomers, and cats prone to hairballs.',
-    benefits: ['Supports hairball elimination', 'Supports digestion', 'Supports skin and coat', 'Cats love the taste'],
-    ingredients: [
-      { name: 'Psyllium Husk', amount: '100mg' },
-      { name: 'Pumpkin Powder', amount: '50mg' },
-      { name: 'Digestive Enzyme Blend', amount: '10mg' },
-    ],
-    otherIngredients: 'Salmon, chicken liver, oat flour, natural salmon flavor.',
-    dosage: 'Give 2 chews daily.',
-    servings: 60, form: 'chews', basePrice: 32, color: '#C9A13B',
-    productType: 'pets', dietaryTags: [], species: ['cat'],
-    audiences: [], bestSeller: false, reviewCount: 214,
-  },
 ];
 
 // The launch catalog. Seeds the database (npm run catalog:seed) and is the fallback when no database is connected.
@@ -992,19 +877,15 @@ export const SEED_PRODUCTS: Product[] = withBundleComponents(
 
 export const findProduct = (list: Product[], slug: string) => list.find((p) => p.slug === slug);
 
-export const humanProducts = (list: Product[]) => list.filter((p) => p.productType !== 'pets');
-
-export const petProducts = (list: Product[], species?: Species) =>
-  list.filter((p) => p.productType === 'pets' && (!species || p.species?.includes(species)));
 
 // Real best sellers once flagged (after launch, from sales); until then the core range, hero first, so suggestion
 // rows never come up empty and nothing is called a "best seller" without sales behind it.
 const CORE_ORDER = ['lions-mane', 'magnesium-complex', 'ashwagandha', 'creatine', 'coq10', 'turmeric-complex'];
 export const bestSellers = (list: Product[]) => {
-  const flagged = humanProducts(list).filter((p) => p.bestSeller);
+  const flagged = list.filter((p) => p.bestSeller);
   if (flagged.length) return flagged;
   const rank = (p: Product) => { const i = CORE_ORDER.indexOf(p.slug); return i < 0 ? CORE_ORDER.length : i; };
-  return [...humanProducts(list)].sort((a, b) => rank(a) - rank(b));
+  return [...list].sort((a, b) => rank(a) - rank(b));
 };
 
 export const byAudience = (list: Product[], audience: Audience) => list.filter((p) => p.audiences.includes(audience));
@@ -1027,7 +908,6 @@ export const PRODUCT_TYPES: { value: ProductType; label: string }[] = [
   { value: 'supplements', label: 'Supplements' },
   { value: 'sports', label: 'Sports' },
   { value: 'specialties', label: 'Specialties' },
-  { value: 'pets', label: 'Noovit Pets' },
 ];
 
 export const DIETARY_TAGS: { value: DietaryTag; label: string }[] = [

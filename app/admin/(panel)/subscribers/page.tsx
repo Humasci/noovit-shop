@@ -10,7 +10,7 @@ import { ListSearch, SortHead, sortState } from '@/components/admin/list';
 const SORTS = { email: 'email', source: 'source', goal: 'goal', status: 'status', joined: 'created_at', unsubscribed: 'unsubscribed_at' } as const;
 
 const STATUSES = ['subscribed', 'unsubscribed'];
-const SOURCES = ['newsletter', 'quiz', 'checkout', 'launch-waitlist', 'tests-waitlist', 'pets-waitlist'];
+const SOURCES = ['newsletter', 'quiz', 'checkout', 'launch-waitlist', 'tests-waitlist'];
 
 export default async function SubscribersPage({ searchParams }: { searchParams: Promise<{ status?: string; source?: string; q?: string; sort?: string; dir?: string }> }) {
   await requireAdmin('marketing');
@@ -28,11 +28,10 @@ export default async function SubscribersPage({ searchParams }: { searchParams: 
   // eslint-disable-next-line react-hooks/purity -- server component, evaluated once per request
   const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
   const bySource = async (src: string) => (await db().from('subscribers').select('id', { count: 'exact', head: true }).eq('status', 'subscribed').eq('source', src)).count ?? 0;
-  const [subscribed, unsubscribed, testsWait, petsWait, recent] = await Promise.all([
+  const [subscribed, unsubscribed, testsWait, recent] = await Promise.all([
     count('subscribed'),
     count('unsubscribed'),
     bySource('tests-waitlist'),
-    bySource('pets-waitlist'),
     db().from('subscribers').select('id', { count: 'exact', head: true }).eq('status', 'subscribed').gte('created_at', since).then((r) => r.count ?? 0),
   ]);
 
@@ -50,15 +49,14 @@ export default async function SubscribersPage({ searchParams }: { searchParams: 
           <Download className="h-3.5 w-3.5" /> Export {source && SOURCES.includes(source) ? source : 'subscribed'} (CSV)
         </a>
       </PageTitle>
-      <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-5">
+      <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-4">
         <Stat label="Subscribed" value={String(subscribed)} />
         <Stat label="New (30 days)" value={String(recent)} />
         <Stat label="Tests waitlist" value={String(testsWait)} />
-        <Stat label="Pets waitlist" value={String(petsWait)} />
         <Stat label="Unsubscribed" value={String(unsubscribed)} />
       </div>
       <p className="mb-4 text-sm text-[var(--color-muted)]">
-        People join from the newsletter form, the quiz, the at-home tests and Pets waitlists, or by ticking the marketing box at checkout. For the tests waitlist, the Goal column shows which kit they asked about. Export the list to import into an email tool such as Klaviyo; unsubscribes are
+        People join from the newsletter form, the quiz, the at-home tests waitlist, or by ticking the marketing box at checkout. For the tests waitlist, the Goal column shows which kit they asked about. Export the list to import into an email tool such as Klaviyo; unsubscribes are
         handled automatically by the link in every marketing email.
       </p>
       <div className="mb-4">

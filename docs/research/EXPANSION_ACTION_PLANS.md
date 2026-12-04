@@ -1,5 +1,7 @@
 # Expansion action plans: at-home tests for people and for pets (19 Nov 2026)
 
+> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `docs/` in the Pawsvit repo (Humasci/noovet).
+
 Built from the owner's Gemini conversation (19 Nov) plus our own checks: `LAB_TESTS_WHITE_LABEL.md`, `IHDLAB_ENQUIRY.md`,
 `SPOT_ENQUIRY.md` and `NEW_CATEGORIES_WHITE_LABEL.md`. Gemini's vendor facts are **unverified** unless marked ✅.
 

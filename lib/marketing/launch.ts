@@ -19,7 +19,7 @@ export interface OpenNoticePlan { productPeople: number; generalPeople: number }
 
 async function plan() {
   const catalog = await getCatalog();
-  const live = new Map(catalog.filter((p) => p.status === 'active' && p.productType !== 'pets').map((p) => [p.slug, p]));
+  const live = new Map(catalog.filter((p) => p.status === 'active').map((p) => [p.slug, p]));
   const { data: reqs, error } = await db().from('notify_requests').select('id, email, slug').eq('kind', 'product').is('notified_at', null).limit(5000);
   if (error) throw new Error('The Notify me list needs migration 0009.');
   const { data: unsub } = await db().from('subscribers').select('email').eq('status', 'unsubscribed').limit(20000);

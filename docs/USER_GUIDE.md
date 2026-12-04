@@ -33,11 +33,11 @@ Customer ──► noovit.com ──► Stripe Checkout (payment) ──► Orde
 ## 2. What customers can do
 
 ### Browse
-- **Top menu** — **Shop** (dropdown: Shop all, Supplements, Sports, Specialties), **Best Sellers**, **Journal** and **Take the quiz**; on the right an orange **Pets** button (on the Pets pages it becomes an opal **Humans** button back to the shop), Sign in (My Account) and the cart. On phones the same links open from the ☰ button. About Us, Reviews, FAQ and Contact are in the footer.
+- **Top menu** — **Shop** (dropdown: Shop all, Supplements, Sports, Specialties), **Best Sellers**, **Journal** and **Take the quiz**, Sign in (My Account) and the cart. On phones the same links open from the ☰ button. About Us, Reviews, FAQ and Contact are in the footer.
 - **Supplement quiz** (`/quiz`) — nine quick questions (sex, age, up to three goals, everyday symptoms, activity, diet, pregnancy/breastfeeding, medication) and an optional email step. It recommends the three best-matching products on sale, explains why ("For: Sleep & stress"), respects diet and pregnancy filters, warns people on medication to check with their doctor, and offers **Add my plan to cart** (all three on a 30-day subscription). If someone joins the list they're saved as a subscriber with source *quiz* and get the welcome code.
 - **Home page** — best sellers (with Women's / Men's Health tabs), trust badges, reviews, FAQ, newsletter sign-up, subscription benefits.
-- **Shop** (`/shop`) — every product, grouped into Supplements, Sports, Specialties and Noovit Pets. Filters: product type, dietary needs (vegan, gluten-free, pregnancy-safe, postpartum-safe, low FODMAP, sugar-free) and sorting by name or price.
-- **Noovit Pets** (`/pets`) — the pet range, filterable by Dogs / Cats (`/pets?species=dog`). While no pet product is active, it shows a "coming soon" waitlist instead. Shop filters only show product types that have products on sale.
+- **Shop** (`/shop`) — every product, grouped into Supplements, Sports and Specialties. Filters: product type, dietary needs (vegan, gluten-free, pregnancy-safe, postpartum-safe, low FODMAP, sugar-free) and sorting by name or price.
+- **Pets** — removed from Noovit (4 Dec 2026); `/pets` redirects to the homepage. Pets are now the separate Pawsvit brand (own repo Humasci/noovet). Shop filters only show product types that have products on sale.
 - **Product pages** — image gallery, benefits, description, who it's for, ingredients, FAQs, reviews and related products.
 - **Info pages** — About Us, Reviews, FAQ, Contact, Delivery & Returns, Privacy Policy, Terms.
 
@@ -238,7 +238,7 @@ The list shows every product with photo, type, status, one-bottle price, lowest 
 | **Search engine listing** | The page title and description Google shows, with a live preview and length counters. |
 | **Status** | **Active** (on sale), **Out of stock** (still visible, can't be bought — use when your supplier runs out), **Hidden** (removed from the store, search, sitemap and ad feeds). |
 | **Supplier** | Your supplier's product code; added to every new order and the fulfilment CSV. |
-| **Tags** | Dietary filters, Women's/Men's Health tabs, Dogs/Cats for pet products, Best seller, and 18+ age check. |
+| **Tags** | Dietary filters, Women's/Men's Health tabs, Best seller, and 18+ age check. |
 | **Rating display** | Placeholder rating and count, used only until real reviews are approved (set the count to 0 to hide stars). |
 
 | **Bundle contents** | Leave empty for a normal product. For a bundle (e.g. "Sleep Stack"), add the products inside it and how many of each. Customers buy one item at the bundle's price; the bundle page lists what's inside; fulfilment ships the components. |
@@ -288,7 +288,7 @@ Give creators, coaches and ambassadors their own code and link, and pay them a s
 **Good practice:** ask partners to disclose the relationship in every post (#ad / "paid partnership"), as the FTC requires, and to use only the health wording on the product pages. Keep a simple written agreement with the rate, hold period and payout schedule.
 
 ### Subscribers
-Everyone who joined the newsletter, ticked the marketing box at checkout, or joined the **Noovit Pets waitlist** (source *pets-waitlist* — email them when pets launch). See totals (subscribed, new in 30 days, unsubscribed), search, filter, and **Export subscribed (CSV)** to import into an email tool such as Klaviyo. Unsubscribes are recorded automatically.
+Everyone who joined the newsletter, ticked the marketing box at checkout, or joined a waitlist (tests waitlist, coming-soon page). Old *pets-waitlist* rows (before 4 Dec 2026) stay in the list; export them for Pawsvit. See totals (subscribed, new in 30 days, unsubscribed), search, filter, and **Export subscribed (CSV)** to import into an email tool such as Klaviyo. Unsubscribes are recorded automatically.
 
 ### Abandoned carts
 A checkout counts as abandoned if it isn't paid within **2 hours**. This page shows the last 30 days: how many carts were abandoned and their value, how many reminder emails were sent, how many were **recovered** (with a link to the resulting order) and the recovered revenue.
@@ -362,7 +362,6 @@ Add people with their name, email, role and a temporary password (12+ characters
 |---|---|
 | Add an influencer | Admin → Affiliates → Add a partner → open them → Email them their code & links |
 | Pay partners | Admin → Affiliates → open partner → pay them by PayPal/bank → Record payout |
-| Launch Noovit Pets | Admin → Products → open each pet product → Status *Active*. The Pets page switches from the waitlist to the shop automatically. Then email the *pets-waitlist* subscribers |
 | Ship today's orders | Admin → Fulfilment → Export CSV → send to supplier → Mark as submitted |
 | Add tracking | Admin → Orders → open order → status *shipped* + tracking → Save |
 | Cancel a customer's subscription for them | Admin → Subscriptions → Cancel at period end |

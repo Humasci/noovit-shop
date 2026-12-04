@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { humanProducts } from '@/data/products';
 import { getStoreProducts } from '@/lib/catalog/server';
 import { TrustSection, ReviewsSection, SubscriptionPerks, SectionHeading } from '@/components/sections/Sections';
 import { latestReviews } from '@/lib/reviews';
@@ -24,7 +23,7 @@ const stats = (formulas: number) => [
 ];
 
 export default async function AboutPage() {
-  const STATS = stats(humanProducts(await getStoreProducts()).length);
+  const STATS = stats((await getStoreProducts()).length);
   const real = await latestReviews(12);
   const placeholder = !real.length && placeholdersOn(await getSettings());
   const reviewProps = { reviews: placeholder ? PLACEHOLDER_REVIEWS : real, placeholder };

@@ -5,7 +5,7 @@ so it writes and designs like Noovit. Internal details (accounts, keys, supplier
 
 ## Who we are
 - **Noovit** (noovit.com) is a US evidence-led wellness brand: supplements with every dose clearly labeled, at-home
-  health tests (coming soon) and plain-English guides to the research. Sold only on our own website, US only.
+  health tests (coming soon) and plain-English guides to the research. Sold only on our own website, US only. Humans only: pets are a separate brand (Pawsvit) and never appear on Noovit.
 - **One-line pitch:** Know your numbers. Choose what helps.
 - **Promise:** every dose clearly labeled; the evidence graded honestly (Moderate, Limited, Early, Insufficient), even
   when the answer is "not much"; test first, then choose.

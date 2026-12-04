@@ -1,6 +1,4 @@
-export type ProductType = 'supplements' | 'sports' | 'specialties' | 'pets';
-
-export type Species = 'dog' | 'cat';
+export type ProductType = 'supplements' | 'sports' | 'specialties';
 
 export type DietaryTag =
   | 'vegan'
@@ -51,7 +49,6 @@ export interface ProductData {
   productType: ProductType;
   dietaryTags: DietaryTag[];
   audiences: Audience[];
-  species?: Species[];
   ageRestricted?: boolean;
   bestSeller: boolean;
   // Placeholder display values, replaced by real figures once approved reviews exist.

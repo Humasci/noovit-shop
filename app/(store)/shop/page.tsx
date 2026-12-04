@@ -7,8 +7,8 @@ import { pageLd } from '@/lib/structured-data';
 import { productPath } from '@/lib/urls';
 import { TEST_KITS, kitSummary } from '@/lib/tests';
 
-// Human at-home test kits (owner, 24 Nov: tests on the shop page too). Pet kits stay on /pets.
-const KITS = TEST_KITS.filter((k) => !k.pets).map(kitSummary);
+// At-home test kits (owner, 24 Nov: tests on the shop page too).
+const KITS = TEST_KITS.map(kitSummary);
 
 export const metadata: Metadata = {
   title: 'Shop Supplements and At-Home Tests | Noovit',

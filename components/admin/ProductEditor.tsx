@@ -8,7 +8,7 @@ import { Plus, Trash2, ExternalLink } from 'lucide-react';
 import { saveProduct, ProductInput } from '@/app/admin/product-actions';
 import { DIETARY_TAGS, PRODUCT_FORMS, PRODUCT_TYPES, packOptions } from '@/data/products';
 import { buildProduct } from '@/lib/catalog/build';
-import { Audience, DietaryTag, ProductData, ProductStatus, Species } from '@/types';
+import { Audience, DietaryTag, ProductData, ProductStatus } from '@/types';
 import { formatPrice } from '@/lib/utils/format';
 import { ProductImage } from '@/components/product/ProductImage';
 import { Card, btnSm, btnSmOutline, inputCls } from './ui';
@@ -50,7 +50,6 @@ export const EMPTY_PRODUCT: ProductData = {
   productType: 'supplements',
   dietaryTags: [],
   audiences: [],
-  species: [],
   ageRestricted: false,
   bestSeller: false,
   rating: 0,
@@ -80,7 +79,7 @@ export function ProductEditor({
   const [d, setD] = useState<ProductData>(initial.data);
 
   const set = <K extends keyof ProductData>(key: K, value: ProductData[K]) => setD((prev) => ({ ...prev, [key]: value }));
-  const toggle = <T,>(key: 'dietaryTags' | 'audiences' | 'species', value: T) =>
+  const toggle = <T,>(key: 'dietaryTags' | 'audiences', value: T) =>
     setD((prev) => {
       const cur = (prev[key] ?? []) as T[];
       return { ...prev, [key]: cur.includes(value) ? cur.filter((v) => v !== value) : [...cur, value] };
@@ -355,8 +354,7 @@ export function ProductEditor({
 
         <Card>
           <h2 className="mb-3 text-lg">Tags</h2>
-          {d.productType !== 'pets' && (
-            <>
+          <>
               <p className={label}>Dietary</p>
               <div className="mb-4 grid grid-cols-2 gap-1 text-sm">
                 {DIETARY_TAGS.map((t) => (
@@ -373,20 +371,7 @@ export function ProductEditor({
                   </label>
                 ))}
               </div>
-            </>
-          )}
-          {d.productType === 'pets' && (
-            <>
-              <p className={label}>For</p>
-              <div className="mb-4 flex gap-4 text-sm">
-                {(['dog', 'cat'] as Species[]).map((s) => (
-                  <label key={s} className="flex items-center gap-2">
-                    <input type="checkbox" checked={d.species?.includes(s) ?? false} onChange={() => toggle<Species>('species', s)} /> {s === 'dog' ? 'Dogs' : 'Cats'}
-                  </label>
-                ))}
-              </div>
-            </>
-          )}
+          </>
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={d.bestSeller} onChange={(e) => set('bestSeller', e.target.checked)} /> Best seller
           </label>

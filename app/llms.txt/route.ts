@@ -34,7 +34,7 @@ export async function GET() {
     '',
     '## At-home tests',
     // Sensitive kits are listed by name only; available kits show their price.
-    ...TEST_KITS.filter((k) => !k.pets).map((k) => `- [${k.name}](${SITE_URL}/at-home-tests/${k.slug})${k.sensitive ? '' : `: ${k.short}`}${kitsEnabled() && ordersOpen() && kitForSale(k) ? ` ($${k.price}, finger-prick sample at home, CLIA-certified lab partner)` : ' (coming soon)'}`),
+    ...TEST_KITS.map((k) => `- [${k.name}](${SITE_URL}/at-home-tests/${k.slug})${k.sensitive ? '' : `: ${k.short}`}${kitsEnabled() && ordersOpen() && kitForSale(k) ? ` ($${k.price}, finger-prick sample at home, CLIA-certified lab partner)` : ' (coming soon)'}`),
     '',
     '## Policies',
     `- [Delivery & returns](${SITE_URL}/policies/delivery-returns): free US shipping, 90-day first-bottle guarantee (refund on the first bottle of any product, opened or not)`,

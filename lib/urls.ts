@@ -37,8 +37,6 @@ export const KIT_RENAMES: Record<string, string> = {
   'stress-check': 'cortisol-test',
   'omega-3-index': 'omega-3-test',
   'mens-health-check': 'testosterone-test',
-  'pet-urine-strips': 'pet-urine-test-strips',
-  'pet-dna-test': 'pet-dna-test',
 };
 // Keep in step with `hidden: true` in lib/tests.ts (not imported here: next.config reads this file at build time).
 export const HIDDEN_KITS = ['inflammation-test', 'psa-test', 'sti-test'];
@@ -46,6 +44,13 @@ export const URL_REDIRECTS: { source: string; destination: string }[] = [
   { source: '/women', destination: HUB_URL.women },
   { source: '/men', destination: HUB_URL.men },
   { source: '/tests', destination: HUB_URL.tests },
+  // Pets left Noovit (4 Dec 2026): now a separate brand. Old pet addresses go home / to the tests index.
+  { source: '/pets', destination: '/' },
+  { source: '/pets/:path*', destination: '/' },
+  ...['pet-urine-test-strips', 'pet-dna-test', 'pet-urine-strips'].flatMap((k) => [
+    { source: `/at-home-tests/${k}`, destination: HUB_URL.tests },
+    { source: `/tests/${k}`, destination: HUB_URL.tests },
+  ]),
   ...Object.entries(KIT_RENAMES).map(([o, n]) => ({ source: `/tests/${o}`, destination: testPath(n) })),
   ...Object.entries(PRODUCT_URL).map(([o, n]) => ({ source: `/products/${o}`, destination: `/products/${n}` })),
   // Kits taken off the site (3 Dec; `hidden: true` in lib/tests.ts): their old addresses go to the tests index.

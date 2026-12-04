@@ -1,5 +1,7 @@
 # Plan: adding new product types to the store and Stripe (19 Nov 2026)
 
+> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `docs/` in the Pawsvit repo (Humasci/noovet).
+
 **How it works today:** products live in the `products` table (Admin → Products). Setting one Active and running
 Stripe sync (`syncProducts`, `npm run stripe:sync`) creates the Stripe product and its prices (one-time, packs,
 subscription). Checkout is Stripe Checkout; the webhook records the order, and fulfilment goes to Supliful.

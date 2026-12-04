@@ -18,14 +18,13 @@ export interface TestKit {
   seoDescription: string;
   related?: { href: string; label: string }[];
   figure?: { src: string; alt: string; caption?: string; height?: number }; // full-width illustration under the hero (1600 wide; height default 700)
-  pets?: boolean;
   hidden?: boolean;
   sensitive?: boolean; // privacy-sensitive (STI): no tracking tags on its page, never named in emails or analytics
   price?: number; // our price in USD (whole dollars); kits without one stay waitlist-only
   chooseHealth?: string; // the Choose Health dropship kit's exact name (resolved to its productId through the API)
   sex?: 'female' | 'male'; // kits for one sex only (Choose Health's customer record needs it)
 }
-export type TestCategoryId = 'nutrients' | 'womens' | 'thyroid' | 'heart' | 'organs' | 'stress' | 'mens' | 'sexual' | 'pets';
+export type TestCategoryId = 'nutrients' | 'womens' | 'thyroid' | 'heart' | 'organs' | 'stress' | 'mens' | 'sexual';
 
 // `color` = the service line's colour (owner, 25 Nov): the mosaic tiles on kit cards and pages. From the label palette.
 export const TEST_CATEGORIES: { id: TestCategoryId; name: string; line: string; color: string }[] = [
@@ -37,7 +36,6 @@ export const TEST_CATEGORIES: { id: TestCategoryId; name: string; line: string; 
   { id: 'stress', name: 'Stress', line: 'Cortisol and DHEA-S.', color: '#7B3F86' },
   { id: 'mens', name: "Men's health", line: 'Testosterone, PSA and related markers.', color: '#2F6F4E' },
   { id: 'sexual', name: 'Sexual health', line: 'Private STI screening, results online.', color: '#5B6472' },
-  { id: 'pets', name: 'Pets', line: 'Simple checks for dogs and cats.', color: '#FF5F00' },
 ];
 
 const m = (name: string, why: string, note: string): Marker => ({ name, why, note });
@@ -336,41 +334,6 @@ const KITS: TestKit[] = [
 
     hidden: true, // 3 Dec: no lab partner with clinician follow-up for positive results; strictest privacy and ad rules
   },
-  {
-    slug: 'pet-urine-test-strips',
-    category: 'pets',
-    pets: true,
-    name: 'Pet Urine Wellness Strips',
-    short: 'pH, protein, glucose, blood and more, for dogs and cats.',
-    intro: 'Dip-and-read strips you use at home in minutes. A result outside the range is your cue to call the vet.',
-    markers: [
-      m('pH', 'How acidic or alkaline the urine is.', 'Diet and time since eating change it; one reading isn’t enough.'),
-      m('Protein', 'Protein in urine can be worth a vet check.', 'Strips are a screen, not a diagnosis.'),
-      m('Glucose', 'Sugar in urine.', 'Any positive result is a reason to see your vet.'),
-      m('Blood', 'Traces of blood.', 'See your vet, especially with straining or frequent peeing.'),
-      m('Leukocytes and nitrite', 'Screen for signs your vet may want to look into.', 'False negatives happen; symptoms always need a vet.'),
-    ],
-    collection: 'Urine sample at home (litter or collection pole)',
-    seoTitle: 'Dog & Cat Urine Test Strips at Home | Noovit Pets',
-    seoDescription: 'At-home urine wellness strips for dogs and cats are coming: pH, protein, glucose, blood, leukocytes and nitrite. How to read them and when to call the vet.',
-    related: [{ href: '/pets', label: 'Noovit Pets' }],
-  },
-  {
-    slug: 'pet-dna-test',
-    category: 'pets',
-    pets: true,
-    name: 'Pet DNA Health Test',
-    short: 'Breed and inherited health risks, from a cheek swab.',
-    intro: 'A simple cheek swab for breed ancestry and known inherited health conditions, from trusted testing partners.',
-    markers: [
-      m('Breed ancestry', 'Your dog’s or cat’s breed mix.', 'Accuracy varies by partner and breed.'),
-      m('Inherited health risks', 'Known genetic conditions for which there are tests.', 'A risk result is a conversation for your vet, not a diagnosis.'),
-    ],
-    collection: 'Cheek swab at home',
-    seoTitle: 'Dog & Cat DNA Health Test | Noovit Pets',
-    seoDescription: 'A cheek-swab DNA test for breed ancestry and inherited health risks in dogs and cats is coming to Noovit Pets. What it can tell you and its limits.',
-    related: [{ href: '/pets', label: 'Noovit Pets' }],
-  },
 ];
 
 export const TEST_KITS = KITS.filter((k) => !k.hidden);
@@ -388,10 +351,10 @@ export const TEST_CATEGORY_LIST = TEST_CATEGORIES.filter((c) => kitsIn(c.id).len
 // sharing that someone viewed or joined the waitlist for an STI test with Google/Meta/TikTok would be a disclosure.
 // No analytics or ad tags on any human test page (21 Nov audit: health pages under the FTC Health Breach Notification
 // Rule and Washington's My Health My Data Act). `sensitive` kits (STI) are also never named in emails.
-export const SENSITIVE_PATHS = KITS.filter((k) => !k.pets).map((k) => `/at-home-tests/${k.slug}`);
+export const SENSITIVE_PATHS = KITS.map((k) => `/at-home-tests/${k.slug}`);
 // Free health programs (/programs/*) are health pages too: no tags (23 Nov). The account page lists what someone ordered (test kits included): no tags (25 Nov).
 export const isSensitivePath = (pathname: string | null | undefined) => !!pathname && (pathname === '/account' || pathname.startsWith('/account/') || pathname.startsWith('/programs/') || SENSITIVE_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`)));
 
 // A kit can be sold once it has our price and a matching Choose Health kit (and kits are switched on: lib/kits/config.ts).
 export const kitForSale = (k: TestKit | undefined): k is TestKit & { price: number; chooseHealth: string } =>
-  !!k && !k.pets && !k.hidden && typeof k.price === 'number' && k.price > 0 && !!k.chooseHealth;
+  !!k && !k.hidden && typeof k.price === 'number' && k.price > 0 && !!k.chooseHealth;

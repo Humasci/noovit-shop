@@ -6,13 +6,6 @@ const COMMON_FAQS: FAQ[] = [
   { q: 'When will my order ship?', a: 'Orders usually ship within 2–5 business days and arrive 2–4 business days later, with tracking by email.' },
 ];
 
-const PET_FAQS: FAQ[] = [
-  { q: 'Is it safe for puppies and kittens?', a: 'Most of our pet formulas are suitable from 12 weeks. Check with your vet first for young, pregnant or nursing pets.' },
-  { q: 'Can I give it with medication?', a: 'Please check with your veterinarian before combining supplements with any medication.' },
-  { q: 'What if my pet won’t eat it?', a: 'Our 90-day guarantee covers picky eaters too — contact us for a full refund.' },
-  { q: 'When will my order ship?', a: 'Orders usually ship within 2–5 business days and arrive 2–4 business days later, with tracking by email.' },
-];
-
 export interface ProductRow {
   slug: string;
   data: ProductData;
@@ -29,7 +22,6 @@ export interface RealRating {
 }
 
 export function buildProduct(row: ProductRow, real?: RealRating): Product {
-  const pets = row.data.productType === 'pets';
   return {
     ...row.data,
     id: row.slug,
@@ -45,8 +37,8 @@ export function buildProduct(row: ProductRow, real?: RealRating): Product {
     hasRealReviews: Boolean(real),
     faqs: [
       ...(row.data.extraFaqs ?? []),
-      { q: pets ? 'How much should I give?' : 'How do I take it?', a: row.data.dosage },
-      ...(pets ? PET_FAQS : COMMON_FAQS),
+      { q: 'How do I take it?', a: row.data.dosage },
+      ...COMMON_FAQS,
     ],
   };
 }
@@ -71,7 +63,6 @@ export function toProductData(p: Product): ProductData {
     productType: p.productType,
     dietaryTags: p.dietaryTags,
     audiences: p.audiences,
-    species: p.species,
     ageRestricted: p.ageRestricted,
     bestSeller: p.bestSeller,
     rating: p.rating,

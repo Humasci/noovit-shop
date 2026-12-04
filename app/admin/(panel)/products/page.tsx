@@ -61,9 +61,9 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
     rows.sort((a, b) => { const x = val(a), y = val(b); const c = x < y ? -1 : x > y ? 1 : 0; return dir === 'asc' ? c : -c; });
   }
   const filtered = Boolean(type || params.status || params.kind || params.sku || q);
-  // Only products on sale need a SKU: hidden drafts can't be ordered, stacks ship as their bottles (shipLines) and pets
-  // have no supplier yet. Same rule as Store status on the overview.
-  const noSku = catalog.filter((p) => p.status === 'active' && p.productType !== 'pets' && !p.bundleItems?.length && !p.supplierSku);
+  // Only products on sale need a SKU: hidden drafts can't be ordered, stacks ship as their bottles (shipLines).
+  // Same rule as Store status on the overview.
+  const noSku = catalog.filter((p) => p.status === 'active' && !p.bundleItems?.length && !p.supplierSku);
   const missingSku = noSku.length;
 
   return (
