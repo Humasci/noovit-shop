@@ -40,9 +40,10 @@ check('heart kit lists Choose Health markers (ApoB, Lp(a), no HbA1c)', heart.inc
   await pg.goto(`${base}/at-home-tests/thyroid-test`);
   await pg.waitForSelector('button:has-text("Order kit")', { timeout: 15000 }).catch(() => null);
   check('no add-on where pairing is deliberately absent (thyroid)', (await pg.locator('[data-testid=kit-addon]').count()) === 0);
+  // 4 Dec launch trim: kits not on sale yet (e.g. Vitamin D) are hidden and their pages go to the tests index.
   await pg.goto(`${base}/at-home-tests/vitamin-d-test`);
   await pg.waitForLoadState('networkidle');
-  check('kit without a partner kit keeps the waiting list', (await pg.locator('button:has-text("Notify me")').count()) === 1 && (await pg.locator('button:has-text("Order kit")').count()) === 0);
+  check('kit not in the launch five goes to the tests index', new URL(pg.url()).pathname === '/at-home-tests', pg.url());
   await b.close();
 }
 

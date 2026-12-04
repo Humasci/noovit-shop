@@ -38,7 +38,7 @@ check('feed title has spec', feed.includes('Noovit Magnesium Sleep+ – Magnesiu
   await tp.goto(`${base}/shop`);
   await tp.waitForFunction(() => document.getElementById('bing-uet') !== null, null, { timeout: 15000 }).catch(() => null);
   check('bing uet: tag on the shop', (await tp.content()).includes('bat.bing.net/bat.js') && (await tp.content()).includes('97296488'));
-  await tp.goto(`${base}/at-home-tests/vitamin-d-test`);
+  await tp.goto(`${base}/at-home-tests/thyroid-test`);
   await tp.waitForLoadState('networkidle');
   check('bing uet: never on health pages', !(await tp.content()).includes('bat.bing.net'));
   await tb.close();
@@ -216,7 +216,7 @@ check('compare image 404 for product without it', (await fetch(`${base}/product-
   const notify = (b) => post('/api/newsletter', { email: 'acct@test.com', source: 'launch', ...b });
   await notify({ product: 'lions-mane' });
   await notify({ product: 'coq10' });
-  await post('/api/newsletter', { email: 'acct@test.com', source: 'tests', kit: 'vitamin-d-test' });
+  await post('/api/newsletter', { email: 'acct@test.com', source: 'tests', kit: 'thyroid-test' }); // a kit on sale (4 Dec: 5 launch kits)
   await notify({ product: 'not-a-product' });
   const nr = await rest('notify_requests?email=eq.acct@test.com&select=kind,slug&order=slug');
   check('notify: every product and kit kept, unknown ignored', nr.length === 3 && nr.some((r) => r.slug === 'lions-mane') && nr.some((r) => r.slug === 'coq10') && nr.some((r) => r.kind === 'kit') && !nr.some((r) => r.slug === 'not-a-product'), nr);
