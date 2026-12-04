@@ -4,12 +4,23 @@ import { requireAdmin } from '@/lib/admin/auth';
 import { dbConfigured } from '@/lib/config';
 import { loadPosts } from '@/lib/blog';
 import { Badge, Flash, NotConfigured, PageTitle, Table, btnSm, date, td } from '@/components/admin/ui';
+import { ListSearch, SortHead, sortRows, sortState } from '@/components/admin/list';
 
-export default async function BlogAdmin({ searchParams }: { searchParams: Promise<{ msg?: string }> }) {
+const SORTS = ['post', 'status', 'published', 'author'] as const;
+
+export default async function BlogAdmin({ searchParams }: { searchParams: Promise<{ msg?: string; q?: string; status?: string; sort?: string; dir?: string }> }) {
   await requireAdmin('content');
-  const { msg } = await searchParams;
+  const params = await searchParams;
+  const { msg } = params;
+  const { sort, dir } = sortState(params, SORTS);
+  const head = (k: (typeof SORTS)[number], label: string) => <SortHead base="/admin/blog" params={params} k={k} label={label} current={sort} dir={dir} first={k === 'published' ? 'desc' : 'asc'} />;
   if (!dbConfigured()) return (<><PageTitle title="Blog" /><NotConfigured what="The database" /></>);
-  const posts = await loadPosts(true);
+  const all = await loadPosts(true);
+  const term = (params.q ?? '').trim().toLowerCase();
+  const found = all
+    .filter((p) => !params.status || p.status === params.status)
+    .filter((p) => !term || [p.title, p.slug, p.author ?? ''].some((v) => v.toLowerCase().includes(term)));
+  const posts = sort ? sortRows(found, (p) => (sort === 'post' ? p.title : sort === 'status' ? p.status : sort === 'published' ? p.publishedAt : p.author), dir) : found;
   // eslint-disable-next-line react-hooks/purity -- server component, evaluated once per request
   const now = Date.now();
 
@@ -25,7 +36,14 @@ export default async function BlogAdmin({ searchParams }: { searchParams: Promis
         Articles appear at noovit.com/blog, in the sitemap and in Google with article details. Write in plain text with simple formatting (markdown). Keep health claims to the
         same “supports…” wording as product pages.
       </p>
-      <Table head={['Post', 'Status', 'Published', 'Author', '']} empty={!posts.length}>
+      <ListSearch base="/admin/blog" params={params} placeholder="Title, slug or author" fields={['status']} count={`${posts.length} posts`}>
+        <select name="status" defaultValue={params.status ?? ''} className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2 text-sm" aria-label="Status">
+          <option value="">Published and drafts</option>
+          <option value="published">Published</option>
+          <option value="draft">Drafts</option>
+        </select>
+      </ListSearch>
+      <Table head={[head('post', 'Post'), head('status', 'Status'), head('published', 'Published'), head('author', 'Author'), '']} empty={!posts.length}>
         {posts.map((p) => {
           const scheduled = p.status === 'published' && p.publishedAt && Date.parse(p.publishedAt) > now;
           return (

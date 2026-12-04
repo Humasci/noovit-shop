@@ -10,9 +10,16 @@ import { Badge, Card, Flash, NotConfigured, PageTitle, Stat, Table, btnSm, btnSm
 
 const label = 'mb-1 block text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]';
 
-export default async function AffiliatesPage({ searchParams }: { searchParams: Promise<{ msg?: string }> }) {
+import { ListSearch, SortHead, sortRows, sortState } from '@/components/admin/list';
+
+const SORTS = ['partner', 'code', 'clicks', 'orders', 'sales', 'pending', 'owed', 'paid', 'status'] as const;
+
+export default async function AffiliatesPage({ searchParams }: { searchParams: Promise<{ msg?: string; q?: string; status?: string; sort?: string; dir?: string }> }) {
   await requireAdmin('marketing');
-  const { msg } = await searchParams;
+  const params = await searchParams;
+  const { msg } = params;
+  const { sort, dir } = sortState(params, SORTS);
+  const head = (k: (typeof SORTS)[number], label: string) => <SortHead base="/admin/affiliates" params={params} k={k} label={label} current={sort} dir={dir} first={k === 'partner' || k === 'code' || k === 'status' ? 'asc' : 'desc'} />;
   if (!dbConfigured()) return (<><PageTitle title="Affiliates & influencers" /><NotConfigured what="database" /></>);
 
   const [{ data }, stats, settings] = await Promise.all([
@@ -29,6 +36,16 @@ export default async function AffiliatesPage({ searchParams }: { searchParams: P
     { sales: 0, orders: 0, owed: 0, pending: 0 }
   );
   const hold = Number(settings.affiliate_hold_days || 30);
+  const term = (params.q ?? '').trim().toLowerCase();
+  const found = partners
+    .filter((a) => !params.status || a.status === params.status)
+    .filter((a) => !term || [a.name, a.code, a.platform ?? '', a.email ?? ''].some((v) => String(v).toLowerCase().includes(term)));
+  const listed = sort
+    ? sortRows(found, (a) => {
+        const st = stats.get(a.id);
+        return sort === 'partner' ? a.name : sort === 'code' ? a.code : sort === 'clicks' ? a.clicks : sort === 'orders' ? st.orders : sort === 'sales' ? st.sales : sort === 'pending' ? st.pending : sort === 'owed' ? st.approved : sort === 'paid' ? st.paid : a.status;
+      }, dir)
+    : found;
 
   return (
     <>
@@ -65,8 +82,14 @@ export default async function AffiliatesPage({ searchParams }: { searchParams: P
         </p>
       </Card>
 
-      <Table head={['Partner', 'Code', 'Deal', 'Clicks', 'Orders', 'Sales', 'Pending', 'Owed', 'Paid', 'Status', '']} empty={!partners.length}>
-        {partners.map((a) => {
+      <ListSearch base="/admin/affiliates" params={params} placeholder="Name, code or platform" fields={['status']} count={`${listed.length} partners`}>
+        <select name="status" defaultValue={params.status ?? ''} className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2 text-sm" aria-label="Status">
+          <option value="">Any status</option>
+          {[...new Set(partners.map((a) => a.status))].map((st) => <option key={st} value={st}>{st}</option>)}
+        </select>
+      </ListSearch>
+      <Table head={[head('partner', 'Partner'), head('code', 'Code'), 'Deal', head('clicks', 'Clicks'), head('orders', 'Orders'), head('sales', 'Sales'), head('pending', 'Pending'), head('owed', 'Owed'), head('paid', 'Paid'), head('status', 'Status'), '']} empty={!listed.length}>
+        {listed.map((a) => {
           const s = stats.get(a.id);
           return (
             <tr key={a.id}>

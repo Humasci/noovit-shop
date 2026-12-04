@@ -89,7 +89,14 @@ export function Table({ head, children, empty }: { head: React.ReactNode[]; chil
 
 export const td = 'whitespace-nowrap px-4 py-3';
 
-export function FilterLinks({ base, param, current, options }: { base: string; param: string; current?: string; options: string[] }) {
+// `params`: the page's current search params, so a pill keeps the search, sort and other filters (4 Dec).
+export function FilterLinks({ base, param, current, options, params }: { base: string; param: string; current?: string; options: string[]; params?: Record<string, string | undefined> }) {
+  const link = (o: string) => {
+    if (!params) return o === 'all' ? base : `${base}?${param}=${o}`;
+    const next = { ...params, msg: undefined, page: undefined, [param]: o === 'all' ? undefined : o };
+    const qs = new URLSearchParams(Object.entries(next).filter(([, v]) => v) as [string, string][]).toString();
+    return `${base}${qs ? `?${qs}` : ''}`;
+  };
   return (
     <div className="flex flex-wrap gap-2">
       {['all', ...options].map((o) => {
@@ -97,7 +104,7 @@ export function FilterLinks({ base, param, current, options }: { base: string; p
         return (
           <Link
             key={o}
-            href={o === 'all' ? base : `${base}?${param}=${o}`}
+            href={link(o)}
             className={`rounded-full px-3 py-1 text-xs font-semibold ${active ? 'bg-[var(--color-navy)] text-white' : 'bg-white text-[var(--color-navy)] border border-[var(--color-line)]'}`}
           >
             {o.replace(/_/g, ' ')}

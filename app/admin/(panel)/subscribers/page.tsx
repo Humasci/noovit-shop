@@ -4,14 +4,20 @@ import { db } from '@/lib/db/server';
 import { dbConfigured } from '@/lib/config';
 import { GOALS } from '@/lib/quiz';
 import { findKit } from '@/lib/tests';
-import { Badge, FilterLinks, NotConfigured, PageTitle, Stat, Table, btnSm, btnSmOutline, dateTime, inputCls, td } from '@/components/admin/ui';
+import { Badge, FilterLinks, NotConfigured, PageTitle, Stat, Table, btnSmOutline, dateTime, td } from '@/components/admin/ui';
+import { ListSearch, SortHead, sortState } from '@/components/admin/list';
+
+const SORTS = { email: 'email', source: 'source', goal: 'goal', status: 'status', joined: 'created_at', unsubscribed: 'unsubscribed_at' } as const;
 
 const STATUSES = ['subscribed', 'unsubscribed'];
 const SOURCES = ['newsletter', 'quiz', 'checkout', 'launch-waitlist', 'tests-waitlist', 'pets-waitlist'];
 
-export default async function SubscribersPage({ searchParams }: { searchParams: Promise<{ status?: string; source?: string; q?: string }> }) {
+export default async function SubscribersPage({ searchParams }: { searchParams: Promise<{ status?: string; source?: string; q?: string; sort?: string; dir?: string }> }) {
   await requireAdmin('marketing');
-  const { status, source, q } = await searchParams;
+  const params = await searchParams;
+  const { status, source, q } = params;
+  const { sort, dir } = sortState(params, Object.keys(SORTS) as (keyof typeof SORTS)[], { sort: 'joined', dir: 'desc' });
+  const head = (k: keyof typeof SORTS, label: string) => <SortHead base="/admin/subscribers" params={params} k={k} label={label} current={sort} dir={dir} first={k === 'joined' || k === 'unsubscribed' ? 'desc' : 'asc'} />;
   if (!dbConfigured()) return (<><PageTitle title="Subscribers" /><NotConfigured what="The database" /></>);
 
   const count = async (filter?: string) => {
@@ -30,7 +36,7 @@ export default async function SubscribersPage({ searchParams }: { searchParams: 
     db().from('subscribers').select('id', { count: 'exact', head: true }).eq('status', 'subscribed').gte('created_at', since).then((r) => r.count ?? 0),
   ]);
 
-  let query = db().from('subscribers').select('*').order('created_at', { ascending: false }).limit(200);
+  let query = db().from('subscribers').select('*').order(SORTS[sort ?? 'joined'], { ascending: dir === 'asc', nullsFirst: false }).order('created_at', { ascending: false }).limit(500);
   if (status && STATUSES.includes(status)) query = query.eq('status', status);
   if (source && SOURCES.includes(source)) query = query.eq('source', source);
   const term = q?.trim().replace(/[%_,()"\\*]/g, '');
@@ -40,10 +46,6 @@ export default async function SubscribersPage({ searchParams }: { searchParams: 
   return (
     <>
       <PageTitle title="Subscribers">
-        <form className="flex gap-2">
-          <input name="q" defaultValue={q} placeholder="Search email" className={inputCls} />
-          <button className={btnSm}>Search</button>
-        </form>
         <a href={`/admin/subscribers/export${source && SOURCES.includes(source) ? `?source=${source}` : ''}`} className={`${btnSmOutline} inline-flex items-center gap-1`}>
           <Download className="h-3.5 w-3.5" /> Export {source && SOURCES.includes(source) ? source : 'subscribed'} (CSV)
         </a>
@@ -60,10 +62,11 @@ export default async function SubscribersPage({ searchParams }: { searchParams: 
         handled automatically by the link in every marketing email.
       </p>
       <div className="mb-4">
-        <FilterLinks base="/admin/subscribers" param="status" current={status} options={STATUSES} />
-        <div className="mt-2"><FilterLinks base="/admin/subscribers" param="source" current={source} options={SOURCES} /></div>
+        <FilterLinks base="/admin/subscribers" param="status" current={status} options={STATUSES} params={params} />
+        <div className="mt-2"><FilterLinks base="/admin/subscribers" param="source" current={source} options={SOURCES} params={params} /></div>
       </div>
-      <Table head={['Email', 'Source', 'Goal / kit', 'Status', 'Joined', 'Unsubscribed']} empty={!data?.length}>
+      <ListSearch base="/admin/subscribers" params={params} placeholder="Search email" count={`${data?.length ?? 0}${(data?.length ?? 0) >= 500 ? '+' : ''} shown`} />
+      <Table head={[head('email', 'Email'), head('source', 'Source'), head('goal', 'Goal / kit'), head('status', 'Status'), head('joined', 'Joined'), head('unsubscribed', 'Unsubscribed')]} empty={!data?.length}>
         {data?.map((s) => (
           <tr key={s.id}>
             <td className={td}>{s.email}</td>

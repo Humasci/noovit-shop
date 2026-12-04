@@ -12,6 +12,7 @@ import { findKit } from '@/lib/tests';
 import { chooseHealthConfigured } from '@/lib/kits/choose-health';
 import { FulfilmentForm, FulfilmentRow } from '@/components/admin/FulfilmentForm';
 import { Badge, Card, FilterLinks, Flash, NotConfigured, PageTitle, btnSm, btnSmOutline, dateTime } from '@/components/admin/ui';
+import { ListSearch } from '@/components/admin/list';
 
 const OPEN = ['queued', 'submitted', 'accepted', 'failed'];
 
@@ -28,26 +29,34 @@ const addressText = (name: string | null, a: Record<string, string | null> | nul
     .filter(Boolean)
     .join('\n');
 
-export default async function FulfilmentPage({ searchParams }: { searchParams: Promise<{ status?: string; msg?: string }> }) {
+export default async function FulfilmentPage({ searchParams }: { searchParams: Promise<{ status?: string; msg?: string; q?: string; supplier?: string; order?: string }> }) {
   await requireAdmin('fulfilment');
-  const { status, msg } = await searchParams;
+  const params = await searchParams;
+  const { status, msg } = params;
   if (!dbConfigured()) return (<><PageTitle title="Fulfilment" /><NotConfigured what="The database" /></>);
 
   const statuses = status && OPEN.includes(status) ? [status] : OPEN;
-  const { data } = await db()
+  const { data: all } = await db()
     .from('fulfilments')
     .select('*, orders(order_number, email, shipping_name, shipping_address, created_at, order_items(product_slug, product_name, bottles, quantity, supplier_sku))')
     .in('status', statuses)
-    .order('created_at', { ascending: true })
+    .order('created_at', { ascending: params.order !== 'newest' })
     .limit(200);
+  // Search (4 Dec): order #, email, name or product; supplier filter (Supliful bottles vs Choose Health kits).
+  const term = (params.q ?? '').trim().replace(/^#/, '').toLowerCase();
+  type F = NonNullable<typeof all>[number];
+  const ord = (f: F) => f.orders as { order_number: number; email: string; shipping_name: string | null; order_items: { product_name: string }[] } | null;
+  const data = (all ?? [])
+    .filter((f) => !params.supplier || (params.supplier === KIT_SUPPLIER ? f.supplier === KIT_SUPPLIER : f.supplier !== KIT_SUPPLIER))
+    .filter((f) => !term || [String(ord(f)?.order_number ?? ''), ord(f)?.email ?? '', ord(f)?.shipping_name ?? '', ...(ord(f)?.order_items ?? []).map((i) => i.product_name)].some((v) => v.toLowerCase().includes(term)));
 
-  const queued = (data ?? []).filter((f) => f.status === 'queued');
+  const queued = (all ?? []).filter((f) => f.status === 'queued');
   const exported = queued.filter((f) => f.exported_at).length;
   const { data: settings } = await db().from('products').select('slug, supplier_sku');
   const currentSku = new Map((settings ?? []).map((r) => [r.slug as string, r.supplier_sku as string | null]));
   const catalog = await loadCatalog();
   // Test kits (3 Dec): the lab partner needs date of birth and sex, kept in kit_orders until the kit is placed.
-  const kitOrderIds = (data ?? []).filter((f) => f.supplier === KIT_SUPPLIER).map((f) => f.order_id);
+  const kitOrderIds = data.filter((f) => f.supplier === KIT_SUPPLIER).map((f) => f.order_id);
   const { data: kitRows } = kitOrderIds.length
     ? await db().from('kit_orders').select('id, order_id, partner_product, dob, sex, status, error').in('order_id', kitOrderIds)
     : { data: [] as { id: string; order_id: string; partner_product: string; dob: string | null; sex: string | null; status: string; error: string | null }[] };
@@ -72,10 +81,21 @@ export default async function FulfilmentPage({ searchParams }: { searchParams: P
         supplier ships — the customer is emailed automatically.
       </p>
       <div className="mb-4">
-        <FilterLinks base="/admin/fulfilment" param="status" current={status} options={OPEN} />
+        <FilterLinks base="/admin/fulfilment" param="status" current={status} options={OPEN} params={params} />
       </div>
+      <ListSearch base="/admin/fulfilment" params={params} placeholder="Order #, email, name or product" fields={['supplier', 'order']} count={`${data.length} shown`}>
+        <select name="supplier" defaultValue={params.supplier ?? ''} className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2 text-sm" aria-label="Supplier">
+          <option value="">All suppliers</option>
+          <option value="supplements">Supplements</option>
+          <option value={KIT_SUPPLIER}>Test kits</option>
+        </select>
+        <select name="order" defaultValue={params.order ?? ''} className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2 text-sm" aria-label="Sort">
+          <option value="">Oldest first</option>
+          <option value="newest">Newest first</option>
+        </select>
+      </ListSearch>
 
-      {!data?.length ? (
+      {!data.length ? (
         <Card><p className="text-center text-sm text-[var(--color-muted)]">Nothing waiting — all caught up.</p></Card>
       ) : (
         <div className="space-y-4">

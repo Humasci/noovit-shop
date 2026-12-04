@@ -14,12 +14,27 @@ function appliesTo(c: Stripe.Coupon | null) {
   return 'First payment';
 }
 
-export default async function DiscountsPage({ searchParams }: { searchParams: Promise<{ msg?: string }> }) {
+import { ListSearch, SortHead, sortRows, sortState } from '@/components/admin/list';
+
+const SORTS = ['code', 'discount', 'used', 'expires', 'status'] as const;
+
+export default async function DiscountsPage({ searchParams }: { searchParams: Promise<{ msg?: string; q?: string; state?: string; sort?: string; dir?: string }> }) {
   await requireAdmin('marketing');
-  const { msg } = await searchParams;
+  const params = await searchParams;
+  const { msg } = params;
+  const { sort, dir } = sortState(params, SORTS);
+  const head = (k: (typeof SORTS)[number], label: string) => <SortHead base="/admin/discounts" params={params} k={k} label={label} current={sort} dir={dir} first={k === 'used' ? 'desc' : 'asc'} />;
   if (!stripeConfigured()) return (<><PageTitle title="Discounts" /><NotConfigured what="Stripe" /></>);
 
-  const { data: codes } = await stripe().promotionCodes.list({ limit: 100, expand: ['data.promotion.coupon'] });
+  const { data: allCodes } = await stripe().promotionCodes.list({ limit: 100, expand: ['data.promotion.coupon'] });
+  const term = (params.q ?? '').trim().toLowerCase();
+  const off = (c: (typeof allCodes)[number]) => { const k = c.promotion.coupon as Stripe.Coupon | null; return k?.percent_off ?? (k?.amount_off ? k.amount_off / 100 : 0); };
+  const found = allCodes
+    .filter((c) => !params.state || (params.state === 'active' ? c.active : !c.active))
+    .filter((c) => !term || c.code.toLowerCase().includes(term));
+  const codes = sort
+    ? sortRows(found, (c) => (sort === 'code' ? c.code : sort === 'discount' ? off(c) : sort === 'used' ? c.times_redeemed : sort === 'expires' ? c.expires_at : c.active ? 0 : 1), dir)
+    : found;
 
   return (
     <>
@@ -81,7 +96,14 @@ export default async function DiscountsPage({ searchParams }: { searchParams: Pr
         </p>
       </Card>
 
-      <Table head={['Code', 'Discount', 'Applies to', 'Conditions', 'Used', 'Expires', 'Status', '']} empty={!codes.length}>
+      <ListSearch base="/admin/discounts" params={params} placeholder="Search code" fields={['state']} count={`${codes.length} codes`}>
+        <select name="state" defaultValue={params.state ?? ''} className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2 text-sm" aria-label="Status">
+          <option value="">Active and inactive</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </ListSearch>
+      <Table head={[head('code', 'Code'), head('discount', 'Discount'), 'Applies to', 'Conditions', head('used', 'Used'), head('expires', 'Expires'), head('status', 'Status'), '']} empty={!codes.length}>
         {codes.map((c) => {
           const coupon = c.promotion.coupon as Stripe.Coupon | null;
           const conditions = [

@@ -4,11 +4,19 @@ import { requireAdmin } from '@/lib/admin/auth';
 import { dbConfigured } from '@/lib/config';
 import { loadCollections } from '@/lib/catalog/server';
 import { Badge, NotConfigured, PageTitle, Table, btnSm, td } from '@/components/admin/ui';
+import { ListSearch, SortHead, sortRows, sortState } from '@/components/admin/list';
 
-export default async function CollectionsPage() {
+const SORTS = ['title', 'products', 'status'] as const;
+
+export default async function CollectionsPage({ searchParams }: { searchParams: Promise<{ q?: string; sort?: string; dir?: string }> }) {
   await requireAdmin('products');
+  const params = await searchParams;
+  const { sort, dir } = sortState(params, SORTS);
+  const head = (k: (typeof SORTS)[number], label: string) => <SortHead base="/admin/collections" params={params} k={k} label={label} current={sort} dir={dir} first={k === 'products' ? 'desc' : 'asc'} />;
   if (!dbConfigured()) return (<><PageTitle title="Collections" /><NotConfigured what="The database" /></>);
-  const collections = await loadCollections();
+  const term = (params.q ?? '').trim().toLowerCase();
+  const found = (await loadCollections()).filter((c) => !term || [c.title, c.slug].some((v) => v.toLowerCase().includes(term)));
+  const collections = sort ? sortRows(found, (c) => (sort === 'title' ? c.title : sort === 'products' ? c.productSlugs.length : c.status), dir) : found;
 
   return (
     <>
@@ -21,7 +29,8 @@ export default async function CollectionsPage() {
         Collections group products for landing pages and ads — e.g. “Sleep Support”, “Women&apos;s Health”, “Gift ideas”. Each active collection gets its own page at
         noovit.com/collections/… and appears on the Shop page.
       </p>
-      <Table head={['Collection', 'Products', 'Status', '']} empty={!collections.length}>
+      <ListSearch base="/admin/collections" params={params} placeholder="Search collections" />
+      <Table head={[head('title', 'Collection'), head('products', 'Products'), head('status', 'Status'), '']} empty={!collections.length}>
         {collections.map((c) => (
           <tr key={c.slug}>
             <td className={td}>
