@@ -10,6 +10,8 @@ const eslintConfig = defineConfig([
     // Vercel build output and one-off design scripts (not app code)
     ".vercel/**",
     "design/**",
+    // Pawsvit (pet brand) is its own app in ./pawsvit with its own config.
+    "pawsvit/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

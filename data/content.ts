@@ -1,6 +1,6 @@
 import { Expert, FAQ } from '@/types';
 
-export const TRUST_BAR = ['Every Dose Clearly Labeled', 'Free US Shipping', 'Evidence-Graded Guides', '90-Day Guarantee', 'Cancel Anytime'];
+export const TRUST_BAR = ['Every Dose Clearly Labeled', 'Free US Shipping', 'Evidence-Graded Guides', '90-Day First-Bottle Guarantee', 'Cancel Anytime'];
 
 export const IMAGES = {
   // Sports lifestyle (Unsplash License, free): sprinter by Jorge Alberto Vega Barrera; runner by Sherise Van Dyk.
@@ -51,7 +51,7 @@ export const SUBSCRIPTION_PERKS = [
 
 const u = (id: string, w = 1200, h?: number) => `https://images.unsplash.com/${id}?w=${w}${h ? `&h=${h}` : ''}&q=80&fit=crop`;
 
-// Owner-supplied photos (20 Nov), web-sized in public/images/women and public/images/pets, named as the owner named them.
+// Owner-supplied photos (20 Nov), web-sized in public/images/women and public/images/men, named as the owner named them.
 export const WOMEN_IMAGES = {
   hub: '/images/women/womens-health-friend-circle.jpg',
   banner: '/images/women/best-supplements-for-women.jpg',
@@ -76,23 +76,6 @@ export const MEN_IMAGES = {
   community: '/images/men/noovit-community.jpg', // laughing, lacing shoes
 };
 
-export const PET_IMAGES = {
-  hero: '/images/pets/pet-health-at-home-test-kits.jpg',
-  teaser: '/images/pets/pets-at-home-health-tests.jpg',
-  urine: '/images/pets/pets-urine-test-strips.jpg',
-  dna: '/images/pets/dog-health-test.jpg',
-  supplements: '/images/pets/best-pets-supplements.jpg',
-  care: '/images/pets/pet-care-shar-pei.jpg',
-  dog: u('photo-1543466835-00a7907e9de1', 900),
-  cat: u('photo-1514888286974-6c03e2ca1dba', 900),
-  community: [
-    u('photo-1548199973-03cce0bbc87b', 600, 900),
-    u('photo-1574158622682-e40e69881006', 600, 900),
-    u('photo-1583511655857-d19b40a7a54e', 600, 900),
-    u('photo-1592194996308-7b43878e84a6', 600, 900),
-    u('photo-1517849845537-4d257902454a', 600, 900),
-  ],
-};
 
 
 // Real, consenting advisors only (name, credentials, photo).
@@ -104,14 +87,4 @@ export const ADVISORS: Expert[] = [];
 // What the lead reviewer has actually reviewed, and when (YYYY-MM-DD). Only listed pages say "Reviewed by".
 // Keys: 'guide:<guide slug>' (also shown on the matching product pages) and 'blog:<post slug>'.
 export const REVIEW_LOG: Record<string, string> = {};
-export const VETS: Expert[] = [];
-
-export const PET_FAQS: FAQ[] = [
-  { q: 'How are Noovit Pets products dosed?', a: 'By body weight, with the amount for your pet printed on the label. Check with your vet before starting a supplement.' },
-  { q: 'How long should we try it?', a: 'Give a supplement several weeks of daily use. If you have any concern about your pet, talk to your vet.' },
-  { q: 'Can I give human supplements to my pet?', a: 'No — some human ingredients (like xylitol) are dangerous for pets, and doses differ. Use formulas made for pets.' },
-  { q: 'What if my pet won’t eat it?', a: 'Our 90-day guarantee covers picky eaters too. Contact us for a full refund.' },
-  { q: 'Can I add pet products to my existing subscription?', a: 'Yes — one cart, one checkout, one subscription for the whole family.' },
-];
-
 export const PAYMENT_METHODS = ['Visa', 'Mastercard', 'Amex', 'Apple Pay', 'Google Pay']; // what Stripe Checkout shows (no PayPal / Shop Pay)

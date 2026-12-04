@@ -15,7 +15,7 @@ import { stripeProductId } from '@/lib/stripe/catalog';
 import { CATALOG_TAG, loadCatalog } from '@/lib/catalog/server';
 import { buildProduct, toProductData } from '@/lib/catalog/build';
 import { DIETARY_TAGS, PRODUCT_FORMS, PRODUCT_TYPES, SEED_PRODUCTS } from '@/data/products';
-import { Audience, DietaryTag, Product, ProductData, ProductStatus, Species } from '@/types';
+import { Audience, DietaryTag, Product, ProductData, ProductStatus } from '@/types';
 
 export interface ProductInput {
   slug: string;
@@ -65,7 +65,6 @@ function validate(input: ProductInput): { data: ProductData; error?: string } {
     productType: PRODUCT_TYPES.some((t) => t.value === d.productType) ? d.productType : 'supplements',
     dietaryTags: list<DietaryTag>(d.dietaryTags, DIETARY_TAGS.map((t) => t.value)),
     audiences: list<Audience>(d.audiences, ['women', 'men']),
-    species: list<Species>(d.species, ['dog', 'cat']),
     ageRestricted: Boolean(d.ageRestricted),
     bestSeller: Boolean(d.bestSeller),
     rating: Math.min(5, Math.max(0, Number(d.rating) || 0)),
@@ -86,7 +85,6 @@ function validate(input: ProductInput): { data: ProductData; error?: string } {
   if (!(data.servings >= 1 && data.servings <= 1000)) return { data, error: 'Servings must be between 1 and 1000.' };
   // The cheapest tier is base price − $10, so anything under $15 would sell for under $5.
   if (!(data.basePrice >= 15 && data.basePrice <= 1000)) return { data, error: 'Base price must be between $15 and $1,000.' };
-  if (data.productType === 'pets' && !data.species?.length) return { data, error: 'Choose Dogs and/or Cats for a pet product.' };
   return { data };
 }
 

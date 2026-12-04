@@ -71,7 +71,7 @@ Core-5 prices cut on 30 Oct after the competitor teardown (`docs/research/COMPET
 | Gut & Immunity Reset (Probiotic + D3&K2 + Zinc) | $86 | $79 | **$74** |
 | Joint Support Trio (Glucosamine + Turmeric + Collagen) | $106 | $95 | **$89** |
 
-Pet products are unchanged (no market check yet).
+Pet products moved to the separate Pawsvit brand (4 Dec 2026); see `pawsvit/docs/`.
 
 ## Margin check (Supliful all-in ≈ $10–11 per bottle)
 - At **$29** (assuming $11 all-in): ~$17 profit (≈59%) one-time; ~$12 on subscription.

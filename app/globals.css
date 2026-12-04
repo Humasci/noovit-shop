@@ -21,10 +21,10 @@
   --color-orange: #ff5f00;
   --color-logo-plus: var(--color-orange);
 
-  /* Noovit Pets accent */
-  --color-pets: var(--color-orange);
-  --color-pets-dark: #b84400; /* text on light backgrounds; orange fills carry navy text (WCAG AA) */
-  --color-pets-soft: #fff4ea;
+  /* Warm accent (orange): highlights, selected states, price savings */
+  --color-warm: var(--color-orange);
+  --color-warm-dark: #b84400; /* text on light backgrounds; orange fills carry navy text (WCAG AA) */
+  --color-warm-soft: #fff4ea;
 
   /* Aliases used by older pages */
   --color-primary: var(--color-navy);

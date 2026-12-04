@@ -76,7 +76,7 @@ const plain = (text: string) => text.replace(/\s*\[\d+\]/g, '');
 const EVIDENCE_STYLE: Record<Evidence, string> = {
   Moderate: 'bg-[var(--color-accent)] text-white',
   Limited: 'bg-[var(--color-soft)] text-[var(--color-accent-dark)]',
-  Early: 'bg-[var(--color-pets-soft)] text-[var(--color-pets-dark)]',
+  Early: 'bg-[var(--color-warm-soft)] text-[var(--color-warm-dark)]',
   Insufficient: 'bg-gray-100 text-gray-700',
 };
 
@@ -245,7 +245,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       </Reveal>
     );
     const Stamp = ({ e }: { e: Evidence }) => (
-      <span className={`inline-block -rotate-2 rounded-md border-2 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] ${e === 'Moderate' ? 'border-[var(--color-accent)] text-[var(--color-accent)]' : e === 'Limited' ? 'border-[var(--color-navy)]/60 text-[var(--color-navy)]' : e === 'Early' ? 'border-[var(--color-pets-dark)]/70 text-[var(--color-pets-dark)]' : 'border-gray-400 text-gray-600'}`}>{e}</span>
+      <span className={`inline-block -rotate-2 rounded-md border-2 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] ${e === 'Moderate' ? 'border-[var(--color-accent)] text-[var(--color-accent)]' : e === 'Limited' ? 'border-[var(--color-navy)]/60 text-[var(--color-navy)]' : e === 'Early' ? 'border-[var(--color-warm-dark)]/70 text-[var(--color-warm-dark)]' : 'border-gray-400 text-gray-600'}`}>{e}</span>
     );
     return (
       <div className="bg-[var(--color-soft)]">

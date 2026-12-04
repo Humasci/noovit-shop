@@ -1,5 +1,7 @@
 # App ideas
 
+> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `pawsvit/docs/`.
+
 _Brainstorm, 29 Oct 2026. Nothing here is scheduled yet. Two tracks: **(1) Noovit-branded** tools that sell and retain,
 and **(2) unbranded apps** in the same vertical, published by Noovit LLC as separate products with no link to the shop._
 
@@ -7,7 +9,7 @@ The niche has one big problem worth building for: **people stop taking supplemen
 (results take 4–8 weeks). Apps that help people choose well, take things consistently and see change are useful on their
 own, whether or not they sell anything.
 
-> **Parked (30 Oct).** The owner isn't pursuing this now. If an app happens, it will most likely be **pet-focused**
+> **Parked (30 Oct).** The owner isn't pursuing this now. If an app happens, it will most likely be **pet-focused** (pets are now the separate Pawsvit brand, 4 Dec 2026)
 > (see #6 Pawdose below: meds, supplements and vet reminders; low regulatory risk, no human health data).
 
 ---

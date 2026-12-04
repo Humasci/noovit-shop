@@ -29,7 +29,7 @@ export async function StoreStatus() {
     notifyCounts().catch(() => null),
     openNoticePlan(),
   ]);
-  const active = catalog.filter((p) => p.status === 'active' && p.productType !== 'pets' && !p.bundleItems?.length);
+  const active = catalog.filter((p) => p.status === 'active' && !p.bundleItems?.length);
   const noSku = active.filter((p) => !p.supplierSku);
   const key = process.env.STRIPE_SECRET_KEY ?? '';
   // Test kits (3 Dec): the kit_orders table (migration 0011) must exist before kits go on sale.

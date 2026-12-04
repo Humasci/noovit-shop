@@ -26,8 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...GUIDES.filter((g) => PUBLIC_EARLY_GUIDES.includes(g.slug)).map((g) => ({ url: `${SITE_URL}/guides/${g.slug}`, lastModified: g.updated, changeFrequency: 'monthly' as const, priority: 0.7, images: [`${SITE_URL}/guide-image/${g.slug}`] })),
   ];
   const [products, collections, posts] = await Promise.all([getStoreProducts(), getStoreCollections(), getPublishedPosts()]);
-  // /blog is listed only once it has posts (noindex until then). /pets always: its at-home kits are content.
-  const pages = [...PAGES, '/pets', ...(posts.length ? ['/blog'] : [])];
+  // /blog is listed only once it has posts (noindex until then).
+  const pages = [...PAGES, ...(posts.length ? ['/blog'] : [])];
   return [
     ...pages.map((path) => ({ url: `${SITE_URL}${path}`, changeFrequency: 'weekly' as const, priority: path === '' ? 1 : 0.6 })),
     { url: `${SITE_URL}/guides`, changeFrequency: 'weekly' as const, priority: 0.6 },

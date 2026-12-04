@@ -1,5 +1,7 @@
 # Noovit — Label Design Brief
 
+> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `pawsvit/docs/`.
+
 *Version 1 · October 2026. Use this to brief a designer, or as our own checklist when we design the labels ourselves.*
 
 > **Not final until a supplier is chosen.** The label size and template (the "dieline"), the bottle, and every Supplement Facts panel come from the supplier. Build the brand system and master layout now. Produce final files only once you have the supplier's dieline and facts panels.

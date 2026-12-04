@@ -4,7 +4,7 @@
 const B = process.argv[2] || 'http://localhost:3100';
 const sm = await (await fetch(B + '/sitemap.xml')).text();
 const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(/^https?:\/\/[^/]+/, ''));
-const extra = ['/cart', '/account', '/products/creatine-for-women', '/pets', '/blog', '/mens-health', '/products/does-not-exist'];
+const extra = ['/cart', '/account', '/products/creatine-for-women', '/blog', '/mens-health', '/products/does-not-exist'];
 const rows = []; const titles = new Map(); const descs = new Map();
 const dec = s => s?.replace(/&amp;/g,'&').replace(/&#x27;|&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
 for (const u of [...new Set([...urls, ...extra])]) {

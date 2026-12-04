@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const posts = await getPublishedPosts();
   return {
     title: 'Journal: Supplement Research, Explained | Noovit',
-    description: 'Science-backed guides on supplements, sleep, gut health, nutrition and pet wellness from the Noovit team.',
+    description: 'Science-backed guides on supplements, sleep, gut health, nutrition and wellness from the Noovit team.',
     alternates: { canonical: '/blog' },
     // An empty journal is thin content: keep it out of search until the first article is published.
     ...(posts.length ? {} : { robots: { index: false } }),

@@ -29,7 +29,7 @@ export async function syncProducts(s: Stripe, products: Product[], { archiveMiss
 
   for (const product of products) {
     const id = stripeProductId(product.slug);
-    const taxCode = product.productType === 'pets' ? process.env.STRIPE_TAX_CODE_PETS : process.env.STRIPE_TAX_CODE_SUPPLEMENTS;
+    const taxCode = process.env.STRIPE_TAX_CODE_SUPPLEMENTS;
     const fields = {
       name: product.name,
       description: product.shortBenefit,

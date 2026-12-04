@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowRight, Droplet, Flower2, Activity, HeartPulse, Brain, User, PawPrint, FlaskConical, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Droplet, Flower2, Activity, HeartPulse, Brain, User, FlaskConical, ShieldCheck } from 'lucide-react';
 import { TEST_CATEGORY_LIST, TEST_KITS, kitSummary, type TestCategoryId } from '@/lib/tests';
 import { TestsWaitlist } from '@/components/tests/TestsWaitlist';
 import { KitCard } from '@/components/tests/KitCard';
@@ -20,16 +20,15 @@ export const metadata: Metadata = {
   alternates: { canonical: '/at-home-tests' },
 };
 
-const ICONS: Record<TestCategoryId, typeof Droplet> = { nutrients: Droplet, womens: Flower2, thyroid: Activity, heart: HeartPulse, organs: FlaskConical, stress: Brain, mens: User, sexual: ShieldCheck, pets: PawPrint };
+const ICONS: Record<TestCategoryId, typeof Droplet> = { nutrients: Droplet, womens: Flower2, thyroid: Activity, heart: HeartPulse, organs: FlaskConical, stress: Brain, mens: User, sexual: ShieldCheck };
 
-// Human kits only, grouped by category (owner, 21 Nov). Pet kits live on /pets; a link at the end points there.
-const HUMAN = TEST_KITS.filter((k) => !k.pets);
-const GROUPS = TEST_CATEGORY_LIST.filter((c) => c.id !== 'pets').map((c) => ({ ...c, kits: HUMAN.filter((k) => k.category === c.id) })).filter((g) => g.kits.length);
+// Kits grouped by category (owner, 21 Nov).
+const GROUPS = TEST_CATEGORY_LIST.map((c) => ({ ...c, kits: TEST_KITS.filter((k) => k.category === c.id) })).filter((g) => g.kits.length);
 
 export default function TestsPage() {
   return (
     <>
-      <JsonLd data={pageLd({ path: '/at-home-tests', name: 'At-home health tests', description: metadata.description ?? undefined, crumbs: [['At-home tests', '/at-home-tests']], items: HUMAN.map((k) => ({ name: k.name, path: `/at-home-tests/${k.slug}` })) })} />
+      <JsonLd data={pageLd({ path: '/at-home-tests', name: 'At-home health tests', description: metadata.description ?? undefined, crumbs: [['At-home tests', '/at-home-tests']], items: TEST_KITS.map((k) => ({ name: k.name, path: `/at-home-tests/${k.slug}` })) })} />
       <section className="relative overflow-hidden bg-[var(--studio)]">
         {/* mosaic tiles breaking out of the top-right corner (brand cross tiles) */}
         {!hasHero() && <MosaicField cols={20} rows={12} tile={16} gap={4} anchor="top-right" maxOpacity={0.75} className="pointer-events-none absolute right-0 top-0 hidden md:block" />}
@@ -41,7 +40,7 @@ export default function TestsPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-navy)]/70">Coming soon</p>
             <h1 className="mt-3 max-w-2xl text-balance text-4xl text-[var(--color-navy)] md:text-5xl">At-home health tests</h1>
             <p className="mt-4 max-w-xl text-lg text-[var(--color-ink)]/80">
-              Know your numbers, then choose what helps. Simple kits you collect at home. We’re choosing a certified US lab partner; details on lab processing and physician review come at launch.
+              Know your numbers, then choose what helps. Simple kits you collect at home, processed through our lab partner, Choose Health. Coming soon.
             </p>
             <TestsWaitlist />
           </div>
@@ -94,12 +93,6 @@ export default function TestsPage() {
               );
             })}
           </div>
-
-          {/* Pet kits are not shown here; one quiet link to Noovit Pets instead. */}
-          <Link href="/pets" className="mt-16 flex items-center justify-between gap-4 rounded-3xl bg-[var(--color-pets-soft)] px-6 py-5 text-[var(--color-pets-dark)] hover:brightness-[0.98]">
-            <span className="flex items-center gap-3 font-semibold"><PawPrint className="h-5 w-5" /> Testing for your dog or cat? Pet kits are on Noovit Pets.</span>
-            <ArrowRight className="h-5 w-5" />
-          </Link>
         </div>
       </section>
 

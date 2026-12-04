@@ -1,5 +1,7 @@
 # Supplier enquiries, version 3 (24 Nov 2026)
 
+> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `pawsvit/docs/`.
+
 Replaces v2 (20 Nov) for the test labs: the range is now 17 human kits (adds B12, hs-CRP, kidney, liver, AMH, PSA, STI
 and the Women's Wellness Panel), and Choose Health is added. Supplement and pet messages are unchanged from v2 apart from
 small tidy-ups. Tracker with every supplier and its status: Notion, "Noovit supplier tracker".

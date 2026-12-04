@@ -62,8 +62,8 @@ for src in SOURCES:
 CLUSTERS = [
     ('Out of scope', r'recipe|grow|kit uk|egypt|kuwait|japan|walmart|gnc|podcast|nearby|news$|for kids|children|18 year old boy|sleep apnea|adhd', '—', '', 'skip'),
     ('Competitor brands', r'pure encapsulations|solaray|nature\'?s bounty|nature made|thorne|doctor\'?s best|womaness|estroven', 'Comparison content only (never brand names in our titles/ads)', '', 'n/a'),
-    ('Pets: at-home tests', r'(dog|cat|pet).*(test|strip|ph|uti)|urine ph', '/at-home-tests/pet-urine-test-strips', '/pets; /blog/cat-urine-ph (new); /blog/dog-uti-test-at-home (new)', 'exists + new articles'),
-    ('Pets: joints', r'(dog|cat|pet).*(glucosamine|joint)|glucosamine for cats|cosequin|dasuquin', '/blog/cosequin-vs-dasuquin (new)', '/blog/glucosamine-for-cats (new); /pets', 'new'),
+    ('Out of scope', r'(dog|cat|pet).*(test|strip|ph|uti)|urine ph', '—', '', 'skip'),  # pets moved to the separate Pawsvit brand (4 Dec 2026)
+    ('Out of scope', r'(dog|cat|pet).*(glucosamine|joint)|glucosamine for cats|cosequin|dasuquin', '—', '', 'skip'),  # pets moved to the separate Pawsvit brand (4 Dec 2026)
     ('At-home tests: women\'s health', r'(menopause|perimenopause|fsh|hormone|women\'?s health).*(test|kit)', '/at-home-tests/perimenopause-test', '/at-home-tests/womens-health-test', 'exists'),
     ('At-home tests: heart & metabolic', r'a1c|hba1c|cholesterol test|apob', '/at-home-tests/cholesterol-test', '/at-home-tests/a1c-test', 'exists'),
     ('At-home tests: nutrients', r'(ferritin|iron|vitamin d|b12|magnesium|vitamin deficiency|omega).*(test|kit)|need magnesium', '/at-home-tests/iron-test', '/at-home-tests/vitamin-d-test; /at-home-tests/omega-3-test; /blog/can-you-test-magnesium-at-home', 'exists'),

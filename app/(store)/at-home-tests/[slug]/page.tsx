@@ -35,31 +35,29 @@ export default async function TestKitPage({ params }: { params: Promise<{ slug: 
   const single = supplementsForKit(k.slug).map((s) => catalog.find((p) => p.slug === s && p.status === 'active')).filter((p) => p !== undefined);
   const audience = k.category === 'womens' || k.slug === 'iron-test' ? 'female' : k.category === 'mens' ? 'male' : null;
   const pairs = single.length ? [...single, ...stacksForPairs(single.map((p) => p.slug), catalog, audience)] : single;
-  const steps = k.pets
-    ? ['Order your kit; it ships free.', 'Collect a sample at home in minutes.', 'Read the result, or get it from our testing partner, and share it with your vet.']
-    : [
-        'Order online. Your kit ships free, in plain packaging.',
-        'Register your kit online with the code in the box, so the lab can match your sample to you.',
-        `Collect your sample at home: ${k.collection.replace(/,? at home/i, '').toLowerCase()}. It takes a few minutes, with step-by-step instructions in the box.`,
-        'Post it back the same day in the prepaid return envelope.',
-        'A licensed clinician reviews your order, and a CLIA-certified, CAP-accredited US lab analyzes your sample.',
-        'Your results arrive online, usually 3–5 business days after the lab receives your sample, with each marker explained. Share them with your doctor.',
-      ];
+  const steps = [
+    'Order online. Your kit ships free, in plain packaging.',
+    'Register your kit online with the code in the box, so the lab can match your sample to you.',
+    `Collect your sample at home: ${k.collection.replace(/,? at home/i, '').toLowerCase()}. It takes a few minutes, with step-by-step instructions in the box.`,
+    'Post it back the same day in the prepaid return envelope.',
+    'A licensed clinician reviews your order, and a CLIA-certified, CAP-accredited US lab analyzes your sample.',
+    'Your results arrive online, usually 3–5 business days after the lab receives your sample, with each marker explained. Share them with your doctor.',
+  ];
   return (
     <>
-      <JsonLd data={pageLd({ path: `/at-home-tests/${k.slug}`, name: k.name, description: k.seoDescription, crumbs: [[k.pets ? 'Noovit Pets' : 'At-home tests', k.pets ? '/pets' : '/at-home-tests'], [k.name, `/at-home-tests/${k.slug}`]] })} />
+      <JsonLd data={pageLd({ path: `/at-home-tests/${k.slug}`, name: k.name, description: k.seoDescription, crumbs: [['At-home tests', '/at-home-tests'], [k.name, `/at-home-tests/${k.slug}`]] })} />
       {/* Hero (21 Nov redesign): intro + waitlist on the left, the "test panel" file card on the right (same file
           language as the evidence-file guides and stack folders). */}
-      <section className={k.pets ? 'bg-[var(--color-pets-soft)]' : 'bg-[var(--studio)]'}>
+      <section className="bg-[var(--studio)]">
         <div className="container grid gap-10 px-6 py-12 md:py-16 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-14">
           <div>
             <nav className="mb-5 text-xs text-[var(--color-muted)]">
-              <Link href="/">Home</Link> / <Link href={k.pets ? '/pets' : '/at-home-tests'}>{k.pets ? 'Noovit Pets' : 'At-home tests'}</Link> / <span className="text-[var(--color-ink)]">{k.name}</span>
+              <Link href="/">Home</Link> / <Link href="/at-home-tests">At-home tests</Link> / <span className="text-[var(--color-ink)]">{k.name}</span>
             </nav>
             <KitBadge forSale={forSale} />
             <h1 className="mt-4 max-w-2xl text-balance text-4xl text-[var(--color-navy)] md:text-5xl">{k.name}</h1>
             <p className="mt-4 max-w-xl text-lg text-[var(--color-ink)]/80">{k.intro}</p>
-            <KitLabNote forSale={forSale} pets={k.pets} />
+            <KitLabNote forSale={forSale} />
             <KitOrder kit={k.slug} name={k.name} price={forSale ? k.price : undefined} sex={k.sex} excluded={kitExcludedStates()} addon={forSale ? kitAddon(k.slug, catalog) : null} />
           </div>
           <div className="relative pt-8">
@@ -77,9 +75,9 @@ export default async function TestKitPage({ params }: { params: Promise<{ slug: 
               </ol>
               <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-2">
                 <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">Sample</dt><dd className="mt-1 font-semibold">{k.collection}</dd></div>
-                <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">Results</dt><dd className="mt-1 font-semibold">{k.pets ? 'Read at home, to share with your vet' : 'Online, usually 3–5 business days after the lab gets your sample'}</dd></div>
-                <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">Shipping</dt><dd className="mt-1 font-semibold">{k.pets ? 'Free' : 'Free, with a prepaid return'}</dd></div>
-                <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">Who it&apos;s for</dt><dd className="mt-1 font-semibold">{k.pets ? 'Dogs and cats' : 'Adults 18+'}</dd></div>
+                <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">Results</dt><dd className="mt-1 font-semibold">Online, usually 3–5 business days after the lab gets your sample</dd></div>
+                <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">Shipping</dt><dd className="mt-1 font-semibold">Free, with a prepaid return</dd></div>
+                <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">Who it&apos;s for</dt><dd className="mt-1 font-semibold">Adults 18+</dd></div>
               </dl>
             </div>
           </div>
@@ -123,10 +121,7 @@ export default async function TestKitPage({ params }: { params: Promise<{ slug: 
 
 
           <ul className="mt-10 space-y-2 text-sm text-[var(--color-ink)]/85">
-            {(k.pets
-              ? ['A screening tool, not a diagnosis.', 'Any result outside the range, or any symptoms, means a call to your vet.']
-              : ['A wellness screen, not a diagnosis. Results outside the normal range should always be discussed with a doctor.', 'For adults 18+. Availability may vary by state.', 'Your results stay with our lab partner; we never use them for advertising.']
-            ).map((t) => (
+            {['A wellness screen, not a diagnosis. Results outside the normal range should always be discussed with a doctor.', 'For adults 18+. Availability may vary by state.', 'Your results stay with our lab partner; we never use them for advertising.'].map((t) => (
               <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" /> {t}</li>
             ))}
           </ul>

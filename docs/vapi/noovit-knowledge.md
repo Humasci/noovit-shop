@@ -276,10 +276,6 @@ A bundle is a set of separate products sold together at a lower price.
 - Liver Check: ALT, AST, GGT, HbA1c and hs-CRP. Finger-prick sample at home. Coming soon. Page: noovit dot com/at-home-tests/liver-test
 - Egg Reserve Test (AMH): Anti-Müllerian hormone, a marker of ovarian reserve. Finger-prick sample at home. Coming soon. Page: noovit dot com/at-home-tests/amh-test
 
-Pet tests (coming soon, for dogs and cats; Noovit has no pet supplements for sale yet):
-- Pet Urine Wellness Strips: pH, protein, glucose, blood and more, for dogs and cats. Coming soon.
-- Pet DNA Health Test: Breed and inherited health risks, from a cheek swab. Coming soon.
-
 ## Free program: Perimenopause, Decoded
 - A free 6-week guide to what’s changing, what helps, and what to ask your doctor. Free sign-up with an email address at noovit dot com/programs/perimenopause. You get a printable starter kit and one short email a week for six weeks.
 - Weeks: 1. What perimenopause really is; 2. Your hormones, simply; 3. Sleep and night sweats; 4. Hot flashes: what actually works; 5. Strength, bones and energy; 6. Mood, brain fog and your doctor.

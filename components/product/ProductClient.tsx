@@ -144,7 +144,7 @@ export function PurchaseBox({ product, sections = [] }: { product: Product; sect
             <label
               key={o.bottles}
               className={`relative block cursor-pointer rounded-lg border p-4 transition-colors ${
-                selected ? 'border-[1.5px] border-[var(--color-orange)] bg-[var(--color-pets-soft)]' : 'border-[var(--color-line)] bg-white hover:border-[var(--color-navy)]'
+                selected ? 'border-[1.5px] border-[var(--color-orange)] bg-[var(--color-warm-soft)]' : 'border-[var(--color-line)] bg-white hover:border-[var(--color-navy)]'
               }`}
             >
               {best === o.bottles && (
@@ -166,7 +166,7 @@ export function PurchaseBox({ product, sections = [] }: { product: Product; sect
                 <span className="mt-1 flex flex-wrap items-baseline gap-x-2 pl-7 text-sm">
                   {saving > 0 && <s className="text-[var(--color-muted)]">{formatPrice(compare)}</s>}
                   <span className="font-semibold">{formatPrice(price)} total today</span>
-                  {saving > 0 && <span className="font-semibold text-[var(--color-pets-dark)]">save {formatPrice(compare - price)}</span>}
+                  {saving > 0 && <span className="font-semibold text-[var(--color-warm-dark)]">save {formatPrice(compare - price)}</span>}
                 </span>
               )}
               {selected && mode === 'subscribe' && (
@@ -174,7 +174,7 @@ export function PurchaseBox({ product, sections = [] }: { product: Product; sect
                   <span className="grid gap-1.5 text-sm">
                     {PERKS.map((p) => (
                       <span key={p} className="flex items-center gap-2">
-                        <Check className="h-4 w-4 text-[var(--color-pets-dark)]" /> {p}
+                        <Check className="h-4 w-4 text-[var(--color-warm-dark)]" /> {p}
                       </span>
                     ))}
                   </span>

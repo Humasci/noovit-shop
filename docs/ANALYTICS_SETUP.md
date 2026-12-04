@@ -5,7 +5,7 @@ _Set up 28 Oct 2026. The site loads **Google Tag Manager `GTM-5LKW5HGS`** on eve
 ## How the site behaves
 - **Opt-out model** (US store): GTM, and any Meta/TikTok pixels set in Admin → Settings, load immediately. The cookie banner offers **Accept** (dismisses it) or **Decline** (turns all tags off for that browser and reloads). "Cookie preferences" in the footer reopens it.
 - **Shop events** are pushed to GTM's `dataLayer` in GA4 ecommerce format: `view_item`, `add_to_cart`, `begin_checkout`, `purchase` (with `transaction_id`, `value`, `currency: USD`, `items`).
-- **Email sign-ups** push `generate_lead` with `lead_source`: `launch_waitlist` (coming-soon page), `newsletter_popup`, `newsletter_section`, `quiz` or `pets_waitlist`.
+- **Email sign-ups** push `generate_lead` with `lead_source`: `launch_waitlist` (coming-soon page), `newsletter_popup`, `newsletter_section`, `quiz` or `tests_waitlist`.
 - **Page views** on client-side navigation are caught by GA4's enhanced measurement ("page changes based on browser history events").
 - **Leave Admin → Settings → "Google Analytics 4 measurement ID" empty.** If it's filled as well as GA4 inside GTM, every visit counts twice.
 

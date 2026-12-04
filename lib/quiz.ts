@@ -126,7 +126,7 @@ function allowed(p: Product, a: QuizAnswers, live: Set<string>) {
 export function recommend(products: Product[], a: QuizAnswers, count = 3): Recommendation[] {
   const live = new Set(products.filter((p) => p.status === 'active').map((p) => p.slug));
   const scored = products
-    .filter((p) => p.productType !== 'pets' && p.status === 'active' && allowed(p, a, live))
+    .filter((p) => p.status === 'active' && allowed(p, a, live))
     .map((p) => {
       const w = WEIGHTS[p.slug] ?? {};
       const reasons: string[] = [];
@@ -144,7 +144,7 @@ export function recommend(products: Product[], a: QuizAnswers, count = 3): Recom
 // Products for a goal, strongest match first (used by the "Shop by goal" pages). Same weights as the quiz.
 export function productsForGoal(products: Product[], goal: string) {
   return products
-    .filter((p) => p.productType !== 'pets' && p.status !== 'hidden' && (WEIGHTS[p.slug]?.goals?.[goal] ?? 0) > 0)
+    .filter((p) => p.status !== 'hidden' && (WEIGHTS[p.slug]?.goals?.[goal] ?? 0) > 0)
     .sort((a, b) => (WEIGHTS[b.slug]?.goals?.[goal] ?? 0) - (WEIGHTS[a.slug]?.goals?.[goal] ?? 0) || Number(b.bestSeller) - Number(a.bestSeller));
 }
 
@@ -158,7 +158,7 @@ export const goalsForProduct = (slug: string) =>
 export function relatedByGoal(product: Product, products: Product[], count = 4) {
   const mine = WEIGHTS[product.slug]?.goals ?? {};
   return products
-    .filter((p) => p.slug !== product.slug && p.status === 'active' && p.productType !== 'pets' && !p.bundleItems?.length)
+    .filter((p) => p.slug !== product.slug && p.status === 'active' && !p.bundleItems?.length)
     .map((p) => {
       const theirs = WEIGHTS[p.slug]?.goals ?? {};
       const overlap = Object.keys(mine).reduce((sum, g) => sum + Math.min(mine[g], theirs[g] ?? 0), 0);

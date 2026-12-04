@@ -72,7 +72,7 @@ function productLine(p: Product) {
 
 export function advisorSystemPrompt(products: Product[]) {
   const catalog = products
-    .filter((p) => p.status === 'active' && p.productType !== 'pets')
+    .filter((p) => p.status === 'active')
     .sort((a, b) => a.slug.localeCompare(b.slug))
     .map(productLine)
     .join('\n');
@@ -81,7 +81,7 @@ export function advisorSystemPrompt(products: Product[]) {
     ? 'Store status: orders are open. Shoppers order on the product pages; free US shipping, usually shipped in 2–5 business days and delivered 2–4 business days later.'
     : 'Store status: orders are NOT open yet. Every product page shows "Coming soon" with a "Notify me" email box; prices are already shown. Nobody can order today, and there is no opening date to give. Tell shoppers to leave their email on the product page (Notify me) and we will email them the day orders open. Do not say "add to cart", "order today" or give shipping times as if they could buy now.';
   const open = kitsEnabled() && ordersOpen();
-  const kits = TEST_KITS.filter((k) => !k.pets)
+  const kits = TEST_KITS
     .map((k) => `- ${k.name} (/at-home-tests/${k.slug})${k.sensitive ? '' : `: ${k.short}`} [${open && kitForSale(k) ? `available, $${k.price}` : 'coming soon, waitlist'}]`)
     .join('\n');
   return `${RULES}\n\n${status}\n\nCatalog (the only products you may recommend)\n${catalog}\n\nAt-home tests (all tests: /at-home-tests)\n${kits}\n\nFree program\n- ${PROGRAM.name} (${PROGRAM.path}): a free 6-week email guide to perimenopause.\n\nEvidence guides\n${guides}`;

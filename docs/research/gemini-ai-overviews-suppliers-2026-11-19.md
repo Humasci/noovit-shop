@@ -1,5 +1,7 @@
 # Gemini AI Overviews conversation about suppliers (owner, pasted 19 Nov 2026)
 
+> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `pawsvit/docs/`.
+
 Verbatim copy of the conversation the owner pasted into the session. Unedited, so claims in it are Gemini's, not verified.
 
 ---

@@ -7,7 +7,7 @@ import { Review } from '@/types';
 import { Stars } from '@/components/ui/Stars';
 import { PlaceholderNote } from '@/components/ui/Placeholder';
 import { useStoreConfig } from '@/components/store/StoreConfig';
-import { PLACEHOLDER_PET_REVIEWS, PLACEHOLDER_REVIEWS } from '@/data/placeholders';
+import { PLACEHOLDER_REVIEWS } from '@/data/placeholders';
 
 interface ApiReview {
   id: string;
@@ -32,10 +32,8 @@ const inputClass = 'w-full rounded-xl border border-[var(--color-line)] bg-white
 export function ReviewsModule({
   productSlug,
   productOptions = [],
-  pet = false,
 }: {
   productSlug?: string;
-  pet?: boolean;
   productOptions?: { slug: string; name: string }[];
 }) {
   const [reviews, setReviews] = useState<Review[] | null>(null);
@@ -165,7 +163,7 @@ export function ReviewsModule({
                   Example reviews. Real customer reviews (approved in Admin → Reviews) replace these automatically, with the average and count on the left.
                 </PlaceholderNote>
               )}
-              {(showExamples ? (pet ? PLACEHOLDER_PET_REVIEWS : PLACEHOLDER_REVIEWS) : list).map((r) => (
+              {(showExamples ? PLACEHOLDER_REVIEWS : list).map((r) => (
                 <article key={r.id} className="py-6 first:pt-0">
                   <div className="flex items-center justify-between">
                     <Stars rating={r.rating} size={14} />

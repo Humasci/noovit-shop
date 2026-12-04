@@ -1,0 +1,46 @@
+[
+  {
+    "id": "pet-cosequin",
+    "cluster": "Pets: joints",
+    "q": "Cosequin vs Dasuquin: what's the difference?",
+    "match": "cosequin|dasuquin",
+    "a": "Both are joint supplements for dogs and cats from the same maker. Cosequin contains glucosamine and chondroitin; Dasuquin adds avocado/soybean unsaponifiables (ASU) and usually costs more. Evidence for these ingredients in pets is mixed, so ask your vet which suits your pet.",
+    "format": "Comparison table",
+    "page": "/blog/cosequin-vs-dasuquin (new)",
+    "heading": "Cosequin vs Dasuquin",
+    "source": "Manufacturer labels (Nutramax); veterinary reviews (to verify before publishing)"
+  },
+  {
+    "id": "pet-glucosamine",
+    "cluster": "Pets: joints",
+    "q": "Is glucosamine good for cats?",
+    "match": "glucosamine for cats|cat.*glucosamine",
+    "a": "Glucosamine is widely used for cat joints, often with chondroitin, but good-quality trials in cats are few and results are mixed. It is generally well tolerated. Ask your vet first, especially if your cat has diabetes or other conditions.",
+    "format": "Paragraph",
+    "page": "/blog/glucosamine-for-cats (new)",
+    "heading": "Glucosamine for cats",
+    "source": "Veterinary reviews (to verify before publishing)"
+  },
+  {
+    "id": "pet-ph",
+    "cluster": "Pets: at-home tests",
+    "q": "What is a normal urine pH for cats?",
+    "match": "cat urine ph|urine ph",
+    "a": "Normal urine pH for cats is usually slightly acidic, about 6.0–7.0. Persistently high or low pH can favor certain crystals or stones. Home test strips can flag changes, but your vet should confirm with a full urinalysis.",
+    "format": "Paragraph + range table",
+    "page": "/blog/cat-urine-ph (new) + /at-home-tests/pet-urine-test-strips",
+    "heading": "Normal urine pH for cats",
+    "source": "Veterinary urinalysis references (to verify before publishing)"
+  },
+  {
+    "id": "pet-uti",
+    "cluster": "Pets: at-home tests",
+    "q": "Can you test a dog or cat for a UTI at home?",
+    "match": "uti test|uti at home|urine test strips",
+    "a": "Home urine strips can flag signs linked to infection, such as blood, leukocytes or nitrite, but they cannot diagnose a UTI, and the leukocyte pad is unreliable in pets. If your pet strains, pees often or has blood in the urine, see your vet for a urinalysis and culture.",
+    "format": "Paragraph",
+    "page": "/blog/dog-uti-test-at-home (new) + /at-home-tests/pet-urine-test-strips",
+    "heading": "Can you test for a UTI at home?",
+    "source": "Veterinary urinalysis references (to verify before publishing)"
+  }
+]

@@ -1,6 +1,6 @@
 # Noovit Shop
 
-Next.js 16 storefront for Noovit supplements (human range + Noovit Pets), with Stripe for payments/subscriptions, Supabase (Postgres) for orders, fulfilment and reviews, and an admin dashboard at `/admin`.
+Next.js 16 storefront for Noovit supplements (pets moved to the separate Pawsvit brand in `pawsvit/`, 4 Dec 2026), with Stripe for payments/subscriptions, Supabase (Postgres) for orders, fulfilment and reviews, and an admin dashboard at `/admin`.
 
 Progress and open decisions: [`docs/PROGRESS.md`](docs/PROGRESS.md).
 

@@ -1,5 +1,7 @@
 # Search Atlas results: at-home test keywords (owner export, 19 Nov 2026)
 
+> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `pawsvit/docs/`.
+
 Raw CSVs in `docs/seo/search-atlas/`. sv = US monthly searches, kd = keyword difficulty (0–100; **0 can mean "not
 calculated"**, so treat KD 0 with care), ppcd = paid competition (advertisers bidding).
 

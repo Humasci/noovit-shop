@@ -1,5 +1,7 @@
 # Supplier catalogues: tests (people), pets, and new product types (research, 19 Nov 2026)
 
+> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `pawsvit/docs/`.
+
 Suppliers come from the owner's Gemini conversation plus our own searches. Web research only; no one was contacted.
 Most suppliers don't publish partner prices or minimums ("not found" = not on their site).
 

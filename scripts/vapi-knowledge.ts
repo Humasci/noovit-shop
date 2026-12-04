@@ -95,13 +95,11 @@ async function main() {
   const bySlug = new Map(products.map((p) => [p.slug, p]));
   const rank = (p: Product) => { const i = CORE_ORDER.indexOf(p.slug); return i < 0 ? CORE_ORDER.length : i; };
   const visible = products
-    .filter((p) => p.status !== 'hidden' && p.productType !== 'pets')
+    .filter((p) => p.status !== 'hidden')
     .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
   const singles = visible.filter((p) => !p.bundleItems?.length);
   const bundles = visible.filter((p) => p.bundleItems?.length);
-  const humanKits = TEST_KITS.filter((k) => !k.pets);
-  const petKits = TEST_KITS.filter((k) => k.pets);
-  const petsOnSale = products.some((p) => p.status !== 'hidden' && p.productType === 'pets');
+  const humanKits = TEST_KITS;
 
   const shipping = policySections("'delivery-returns'");
   const terms = policySections('terms', ['Use of this site', 'Eligibility', 'Orders and pricing', 'Subscriptions']);
@@ -159,7 +157,6 @@ ${kitsEnabled() ? `## At-home tests
 - The tests are for wellness screening, not diagnosis. Results should be discussed with a doctor. Never interpret a caller's results.
 - When summarizing a call or taking a message, do not name the test the caller asked about.
 ${humanKits.map((k) => (k.sensitive ? `- ${k.name}: coming soon.` : `- ${k.name}: ${sentence(k.short)}${/finger-prick/i.test(k.short) ? '' : ` ${sentence(k.collection)}`} ${kitsEnabled() && kitForSale(k) ? `Available, $${k.price}.` : 'Coming soon.'} Page: noovit dot com${testPath(k.slug)}`)).join('\n')}
-${petKits.length ? `\nPet tests (coming soon, for dogs and cats${petsOnSale ? '' : '; Noovit has no pet supplements for sale yet'}):\n${petKits.map((k) => `- ${k.name}: ${sentence(k.short)} Coming soon.`).join('\n')}` : ''}
 
 ## Free program: ${PROGRAM.name}
 - ${PROGRAM.tagline} Free sign-up with an email address at noovit dot com${PROGRAM.path}. You get a printable starter kit and one short email a week for six weeks.
@@ -169,7 +166,7 @@ ${PROGRAM_FAQS.map((f) => `- Q: ${f.q} A: ${sentence(f.a)}`).join('\n')}
 
   mkdirSync(join(ROOT, 'docs/vapi'), { recursive: true });
   writeFileSync(OUT, md);
-  console.log(`Wrote ${OUT}: ${singles.length} products, ${bundles.length} bundles, ${humanKits.length + petKits.length} tests (source: ${source}).`);
+  console.log(`Wrote ${OUT}: ${singles.length} products, ${bundles.length} bundles, ${humanKits.length} tests (source: ${source}).`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

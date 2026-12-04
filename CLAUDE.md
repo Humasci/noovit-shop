@@ -19,7 +19,7 @@ Read this first. It is the standing context for any session working on this repo
   their Notion folder are internal only (never publish). **Second supplier (owner, 1 Dec): On Demand Fulfillment (ODF)**
   for new products, better packaging and claims we may publish; Elite package $997 with 6 months tier 4 + no subscription
   if paid by 31 Dec (then $150/mo), +3.5% card fee, B+ unlaminated labels; decide ~20 Dec (`docs/research/odf/`).
-  Pets need another supplier (none found that dropships; see the pets plan in the TODO).
+  **Pets (4 Dec, owner): removed from Noovit completely; now a separate brand, Pawsvit (working name, will change), in `pawsvit/`** (own app, own docs and TODO; copy of this platform with a pet catalog). Nothing about pets belongs on Noovit: `/pets` and the old pet test pages redirect (`URL_REDIRECTS`); old `pets-waitlist` subscribers stay in the DB for hand-over, never deleted.
 - **At-home test lab (status 3 Dec):** **Choose Health approved us as a retailer** (dropship store; costs e.g. Female
   Hormone without testosterone $100, Adrenal/cortisol $80, Thyroid $95, Cardiovascular $90; no iron/ferritin test).
   Kit prices (owner, 3 Dec: at least $15 net per kit after the $10 shipping and Stripe fee): Perimenopause $130,
@@ -81,9 +81,9 @@ Read this first. It is the standing context for any session working on this repo
   preview `spare-palettes-G-H.png`). Check a new product's colour doesn't sit too close to Magnesium (navy) or Lion's Mane (teal).
 - **Website look (17 Nov):** particle/cell/helix art retired from the site (generators remain for social). Site imagery = studio
   bottle photos + line-ups (`scripts/site-images.ts` → `public/images/lineup-*.png`, backdrop cream `--studio` #EFE9DF, sage `--sage` #D9E0D2, lilac `--lilac` #E8E2F2 (23 Nov; pastels alternate by section on program pages); `BACKDROP`/`SAGE` in `lib/labels/studio.ts`, bottles
-  placed by mask so any backdrop works) and Unsplash-License sports photos (`IMAGES.*`, women and men). Best Sellers section/nav and Pets nav show only when real.
+  placed by mask so any backdrop works) and Unsplash-License sports photos (`IMAGES.*`, women and men). Best Sellers section/nav show only when real.
   Homepage order (24 Nov, owner): hero · shop by goal · subscribe & save · Women's Health · at-home tests · Men's Health ·
-  quiz ("Built around your goals") · Pets · community · the dose on the front · FAQ · newsletter. Hubs `/womens-health`, `/mens-health` (old `/women`, `/men` redirect) share `components/hub/HealthHub.tsx` (fading hero photo, sections, `MasonryGallery`); data `lib/women.ts`, `lib/men.ts`.
+  quiz ("Built around your goals") · community · the dose on the front · FAQ · newsletter. Hubs `/womens-health`, `/mens-health` (old `/women`, `/men` redirect) share `components/hub/HealthHub.tsx` (fading hero photo, sections, `MasonryGallery`); data `lib/women.ts`, `lib/men.ts`.
 - **Science palette (3 Nov, website art and accents only):** night `#141A4D`, indigo `#26307E`, cobalt `#3E5BD6`, violet
   `#7A5CE0`, lavender `#B9A9F2`, teal `#2DB6A8`, magenta `#C4458F`, haze `#D9DFF5` (CSS `--sci-*`). Microscopy-style cell
   art: `/art/cells-dark[-seed].svg`, `/art/cells-light[-seed].svg` (evidence band, advisor card, guides index + every guide
@@ -182,12 +182,12 @@ Read this first. It is the standing context for any session working on this repo
 - `seo/NOOVIT_SEO_MASTER.xlsx` — SEO master (keywords, clusters, Q&A answers, related terms); built by `scripts/seo-master.py` from `docs/seo/ahrefs/*` + `data/seo-questions.json`. `seo/KEYWORD_PLAN.md` — tiered plan.
 - `SHOPPING_ANALYSIS_*.md` (ashwagandha, berberine, lion's mane, methylene blue, NAD+, turmeric) — Google Shopping teardowns.
 - `SUPLIFUL_PRODUCT_SCREEN.md` — every checked Supliful product with verdicts (recap at top).
-- `SUPPLIER_RESEARCH.md` — dropship/private-label suppliers incl. pets. `pricing/noovit-pricing.xlsx`, `PRICING_NOTES.md`, `PRICE_LIST.md`.
+- `SUPPLIER_RESEARCH.md` — dropship/private-label suppliers (pet sections are history; pets moved to Pawsvit). `pricing/noovit-pricing.xlsx`, `PRICING_NOTES.md`, `PRICE_LIST.md`.
 - `RESEARCH_PROMPTS.md` — deep-research prompts for the owner. `research/GUIDE_RESEARCH_BRIEF.md` — guide brief.
 - `hiring/` — Upwork briefs for the hiring agent (01 RD/RDN reviewer, 02 regulatory review, 03 photographer).
 - `COMPANY_SETUP.md`, `ACCOUNTING_BRIEF.md` — Wyoming LLC plan, UK tax questions, deadlines (Barbill annual report ~1 Jan 2027).
 - `ANALYTICS_SETUP.md`, `SEO_PLAN.md`, `SOCIAL_PLAN.md`, `CONTENT_GUIDELINES.md`, `DESIGN_DIRECTION.md`,
-  `LABEL_DESIGN_BRIEF.md`, `LABEL_READINESS.md` (print checklist), `DAILY_PACK_CONCEPT.md`, `APP_IDEAS.md` (parked; pets if anything), `LAUNCH_AUDIT.md`, `USER_GUIDE.md`.
+  `LABEL_DESIGN_BRIEF.md`, `LABEL_READINESS.md` (print checklist), `DAILY_PACK_CONCEPT.md`, `APP_IDEAS.md` (parked), `LAUNCH_AUDIT.md`, `USER_GUIDE.md`. **Audit:** `research/GEMINI_SITE_AUDIT_2026-12-04.md` (outside AI's read of the site, checked claim by claim).
 
 **Design (design/)**
 - `briefs/ANATOMY_VISUALS.md` — see-through-anatomy image + video briefs per product (accuracy notes, safe captions, prompts).

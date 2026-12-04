@@ -3,7 +3,7 @@ import { LIFESTYLE } from '@/lib/lifestyle';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Check, Plus } from 'lucide-react';
-import { bestSellers, petProducts } from '@/data/products';
+import { bestSellers } from '@/data/products';
 import { getStoreProduct, getStoreProducts } from '@/lib/catalog/server';
 import { SITE_URL, productImageUrl, productUrl } from '@/lib/site';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -85,16 +85,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const all = await getStoreProducts();
   const placeholders = placeholdersOn(await getSettings());
 
-  const isPet = product.productType === 'pets';
   const isBundle = Boolean(product.bundleItems?.length);
   // Bundle components are related by definition; otherwise products serving the same goals (quiz weights).
   const components = (product.bundleItems ?? []).map((b) => all.find((p) => p.slug === b.slug)).filter((p) => p !== undefined);
-  const related = isPet
-    ? petProducts(all).filter((p) => p.id !== product.id && p.status === 'active').slice(0, 4)
-    : components.length
-      ? [...components]
-      : relatedByGoal(product, all);
-  if (!isPet && related.length < 4) related.push(...bestSellers(all).filter((p) => p.id !== product.id && p.status === 'active' && !related.includes(p)).slice(0, 4 - related.length));
+  const related = components.length ? [...components] : relatedByGoal(product, all);
+  if (related.length < 4) related.push(...bestSellers(all).filter((p) => p.id !== product.id && p.status === 'active' && !related.includes(p)).slice(0, 4 - related.length));
   const bundles = all.filter((p) => p.status === 'active' && p.bundleItems?.some((b) => b.slug === product.slug));
   const pairedKits = kitsForProduct(product.slug, product.bundleItems?.map((b) => b.slug)).map(findKit).filter((k) => k !== undefined).slice(0, 4);
   const goals = goalsForProduct(product.slug).map((g) => GOAL_PAGES.find((x) => x.goal === g)).filter((x) => x !== undefined).slice(0, 3);
@@ -149,7 +144,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     image: productGalleryUrls(product, SITE_URL),
     sku: product.slug,
     mpn: product.slug,
-    category: isPet ? 'Pet supplements' : 'Dietary supplements',
+    category: 'Dietary supplements',
     brand: { '@type': 'Brand', name: 'Noovit' },
     offers: {
       '@type': 'Offer',
@@ -194,14 +189,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-            isPet ? { '@type': 'ListItem', position: 2, name: 'Noovit Pets', item: `${SITE_URL}/pets` } : { '@type': 'ListItem', position: 2, name: 'Shop', item: `${SITE_URL}/shop` },
+            { '@type': 'ListItem', position: 2, name: 'Shop', item: `${SITE_URL}/shop` },
             { '@type': 'ListItem', position: 3, name: product.name, item: productUrl(product) },
           ],
         }}
       />
       <TrackViewItem product={product} />
       <nav className="container px-6 pt-6 text-xs text-[var(--color-muted)]">
-        <Link href="/">Home</Link> / {isPet ? <Link href="/pets">Noovit Pets</Link> : <Link href="/shop">Shop</Link>} / <span className="text-[var(--color-ink)]">{product.name}</span>
+        <Link href="/">Home</Link> / <Link href="/shop">Shop</Link> / <span className="text-[var(--color-ink)]">{product.name}</span>
       </nav>
 
       <section className="container grid gap-10 px-6 py-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
@@ -304,11 +299,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
         <div className="order-1 lg:order-2">
           <div className="flex gap-2">
-            {isPet && (
-              <span className="rounded-sm bg-[var(--color-pets)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--color-navy)]">
-                Noovit Pets · {product.species?.map((sp) => (sp === 'dog' ? 'Dogs' : 'Cats')).join(' & ')}
-              </span>
-            )}
             {product.bestSeller && <span className="rounded-sm bg-[var(--color-soft)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--color-navy)]">Best seller</span>}
           </div>
           <h1 className="mt-3 text-balance text-3xl leading-tight md:text-[2.75rem]">
@@ -413,9 +403,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <Row title="Who it's for, and who shouldn't take it">
               <p>{product.whoFor}</p>
               <p className="mt-2">
-                {isPet
-                  ? 'Check with your veterinarian before use if your pet is pregnant, nursing, on medication or has a health condition.'
-                  : `Talk to your doctor or pharmacist before use if you are pregnant or breastfeeding, take medication, or have a medical condition.${product.ageRestricted ? ' For adults 18+ only.' : ''} Keep out of reach of children.`}
+                {`Talk to your doctor or pharmacist before use if you are pregnant or breastfeeding, take medication, or have a medical condition.${product.ageRestricted ? ' For adults 18+ only.' : ''} Keep out of reach of children.`}
               </p>
             </Row>
             {placeholders && (
@@ -538,7 +526,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       {/* Related */}
       <section className="section">
         <div className="container px-6">
-          <SectionHeading title={isPet ? 'More for your pet' : components.length ? 'In this bundle' : 'Pairs well with'} sub={components.length ? 'Also sold separately' : undefined} />
+          <SectionHeading title={components.length ? 'In this bundle' : 'Pairs well with'} sub={components.length ? 'Also sold separately' : undefined} />
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4">
             {related.map((p) => (
               <ProductCard key={p.id} product={p} />
@@ -564,7 +552,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <ReviewsModule productSlug={product.slug} pet={isPet} />
+      <ReviewsModule productSlug={product.slug} />
       <p className="container px-6 pb-24 pt-6 text-center text-xs text-[var(--color-muted)]">
         *These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.
       </p>

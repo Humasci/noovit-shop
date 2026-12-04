@@ -105,9 +105,8 @@ export function KitBadge({ forSale }: { forSale: boolean }) {
   return <span className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-navy)]">{open ? 'Available now' : 'Coming soon'}</span>;
 }
 
-export function KitLabNote({ forSale, pets }: { forSale: boolean; pets?: boolean }) {
+export function KitLabNote({ forSale }: { forSale: boolean }) {
   const { kitsOpen } = useStoreConfig();
-  if (pets) return <p className="mt-6 max-w-xl text-[var(--color-ink)]/80">We&apos;re finalizing our testing partners. Join the list and we&apos;ll email you when it&apos;s ready.</p>;
   if (kitsOpen && forSale) return <p className="mt-6 max-w-xl text-[var(--color-ink)]/80">Collected at home, analyzed by a CLIA-certified, CAP-accredited US lab, with results online usually 3–5 business days after the lab receives your sample.</p>;
   return <p className="mt-6 max-w-xl text-[var(--color-ink)]/80">Analyzed by a CLIA-certified, CAP-accredited US lab partner. Join the list and we&apos;ll email you the day this kit opens.</p>;
 }

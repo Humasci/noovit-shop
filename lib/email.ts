@@ -183,20 +183,16 @@ export function sendNewsletterWelcome(to: string, code: string, f: MarketingFoot
 
 const SENSITIVE_KIT_NAMES = new Set(TEST_KITS.filter((k) => k.sensitive).map((k) => k.name));
 
-// Waitlist confirmations (20 Nov): at-home tests (optionally for one kit) and Noovit Pets.
-export function sendWaitlistConfirmation(to: string, kind: 'tests' | 'pets', kitName: string | undefined, f: MarketingFooter) {
-  const tests = kind === 'tests';
+// Waitlist confirmation (20 Nov): at-home tests, optionally for one kit.
+export function sendWaitlistConfirmation(to: string, kitName: string | undefined, f: MarketingFooter) {
   // Privacy (20 Nov): never name a sensitive kit (STI) in a subject line or body; inbox previews are visible to others.
   if (kitName && SENSITIVE_KIT_NAMES.has(kitName)) kitName = undefined;
-  const what = tests ? (kitName ? `the ${esc(kitName)}` : 'our at-home health tests') : 'Noovit Pets';
-  const subject = tests ? (kitName ? `You're on the list: ${kitName}` : "You're on the list for Noovit at-home tests") : "You're on the list for Noovit Pets";
-  const body = tests
-    ? `<p>Thanks for your interest in ${what}. We're finalizing our US lab partner, and we'll email you the day kits are available, with the price and how it works.</p>
+  const what = kitName ? `the ${esc(kitName)}` : 'our at-home health tests';
+  const subject = kitName ? `You're on the list: ${kitName}` : "You're on the list for Noovit at-home tests";
+  const body = `<p>Thanks for your interest in ${what}. Kits are processed through our lab partner, Choose Health, and we'll email you the day kits are available, with the price and how it works.</p>
       <p>Until then, our free guides explain what each marker can and can't tell you.</p>
       <p><a href="${SITE_URL}/at-home-tests" style="display:inline-block;background:#14213d;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:bold">See all at-home tests</a></p>
-      <p style="font-size:12px;color:#6b7280">At-home tests are wellness screens, not a diagnosis.</p>`
-    : `<p>Thanks for joining the waitlist. Our first Noovit Pets products are at-home health checks for dogs and cats: urine wellness strips and DNA health tests. We'll email you the day they launch.</p>
-      <p><a href="${SITE_URL}/pets" style="display:inline-block;background:#14213d;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:bold">See what's coming</a></p>`;
+      <p style="font-size:12px;color:#6b7280">At-home tests are wellness screens, not a diagnosis.</p>`;
   return send(to, subject, marketingLayout(`<h1 style="font-size:20px">You're on the list</h1>${body}`, f), unsubscribeHeaders(f));
 }
 

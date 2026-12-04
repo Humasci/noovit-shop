@@ -13,8 +13,8 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { pageLd } from '@/lib/structured-data';
 import { productPath } from '@/lib/urls';
 
-// Shared layout for the Women's Health and Men's Health hubs: a full-bleed hero photo fading into the page colour
-// (like Pets), sections with products and guides, a responsive photo masonry, the quiz and the trust row.
+// Shared layout for the Women's Health and Men's Health hubs: a full-bleed hero photo fading into the page colour,
+// sections with products and guides, a responsive photo masonry, the quiz and the trust row.
 export interface HubConfig {
   crumb: string;
   path: string;
