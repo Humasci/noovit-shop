@@ -35,7 +35,6 @@ export const LIFESTYLE: Record<string, { src: string; alt: string; eyebrow: stri
     text: 'Most of your body’s iron sits in hemoglobin, inside red blood cells, which carry oxygen around the body. Gentle iron bisglycinate supports normal energy levels and red blood cell formation.* Check your iron with your doctor before taking a supplement.',
     links: [
       { href: 'https://ods.od.nih.gov/factsheets/Iron-Consumer/', label: 'NIH Office of Dietary Supplements: iron fact sheet' },
-      { href: '/at-home-tests/iron-test', label: 'Our at-home Iron & Nutrient Check (coming soon)' },
     ],
   },
   'magnesium-complex': {

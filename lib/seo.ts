@@ -35,7 +35,7 @@ export const productSpec = (p: Product) => PRODUCT_SPECS[p.slug] ?? (p.bundleIte
 const PRODUCT_SEO: Record<string, { title: string; description: string }> = {
   'magnesium-complex': {
     title: 'Magnesium Glycinate 275 mg for Sleep | Noovit',
-    description: 'Magnesium Sleep+ gives 275 mg of elemental magnesium as gentle, well-absorbed glycinate per serving. 90 capsules. Free US shipping, 90-day guarantee.',
+    description: 'Magnesium Sleep+ gives 275 mg of elemental magnesium as gentle glycinate per serving. 90 capsules. Free US shipping, 90-day first-bottle guarantee.',
   },
   ashwagandha: {
     title: 'KSM-66 Ashwagandha 600 mg Capsules | Noovit',
@@ -43,7 +43,7 @@ const PRODUCT_SEO: Record<string, { title: string; description: string }> = {
   },
   'lions-mane': {
     title: "Lion's Mane Capsules, 1,000 mg Mushroom | Noovit",
-    description: "Lion's mane mushroom: 1,000 mg of fruiting body and mycelium per serving. Free US shipping, subscribe & save, 90-day guarantee.",
+    description: "Lion's mane mushroom: 1,000 mg of fruiting body and mycelium per serving. Free US shipping, subscribe & save, 90-day first-bottle guarantee.",
   },
   creatine: {
     title: 'Creatine Monohydrate Powder, 5 g Unflavored | Noovit',
@@ -55,7 +55,7 @@ const PRODUCT_SEO: Record<string, { title: string; description: string }> = {
   },
   coq10: {
     title: 'CoQ10 200 mg Capsules (Ubiquinone) | Noovit',
-    description: 'CoQ10 at 200 mg per serving, within the 100–300 mg range used in studies. Free US shipping, subscribe & save, 90-day guarantee.',
+    description: 'CoQ10 at 200 mg per serving, within the 100–300 mg range used in studies. Free US shipping, subscribe & save, 90-day first-bottle guarantee.',
   },
   'turmeric-complex': {
     title: 'Turmeric and Glucosamine with Chondroitin | Noovit',
@@ -84,7 +84,7 @@ const PRODUCT_SEO: Record<string, { title: string; description: string }> = {
   },
   'iron-complex': {
     title: 'Iron Bisglycinate: Gentle Iron Supplement | Noovit',
-    description: 'Gentle iron as bisglycinate with vitamin C. Test your ferritin first; take iron only if you need it. Free US shipping, 90-day guarantee.',
+    description: 'Gentle iron as bisglycinate with vitamin C. Test your ferritin first; take iron only if you need it. Free US shipping, 90-day first-bottle guarantee.',
   },
   'collagen-complex': {
     title: 'Collagen with Hyaluronic Acid & Vitamin C | Noovit',
@@ -92,7 +92,7 @@ const PRODUCT_SEO: Record<string, { title: string; description: string }> = {
   },
   'biotin-complex': {
     title: 'Biotin Supplement with Zinc & Selenium | Noovit',
-    description: 'High-strength biotin with zinc and selenium to support hair, skin and nails.* Every amount listed. Free US shipping, 90-day guarantee.',
+    description: 'High-strength biotin with zinc and selenium to support hair, skin and nails.* Every amount listed. Free US shipping, 90-day first-bottle guarantee.',
   },
 };
 

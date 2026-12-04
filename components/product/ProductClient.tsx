@@ -219,7 +219,7 @@ export function PurchaseBox({ product, sections = [] }: { product: Product; sect
 
       <ul className="mt-5 grid grid-cols-3 divide-x divide-[var(--color-line)] border-y border-[var(--color-line)] py-3 text-center text-xs text-[var(--color-ink)]">
         <li className="flex flex-col items-center gap-1 px-2"><Truck className="h-5 w-5" strokeWidth={1.25} aria-hidden /> Free US shipping</li>
-        <li className="flex flex-col items-center gap-1 px-2"><ShieldCheck className="h-5 w-5" strokeWidth={1.25} aria-hidden /> 90-day guarantee</li>
+        <li className="flex flex-col items-center gap-1 px-2"><ShieldCheck className="h-5 w-5" strokeWidth={1.25} aria-hidden /> 90-day first-bottle guarantee</li>
         <li className="flex flex-col items-center gap-1 px-2"><RefreshCw className="h-5 w-5" strokeWidth={1.25} aria-hidden /> Cancel anytime</li>
       </ul>
 

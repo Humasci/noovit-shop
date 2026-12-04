@@ -47,7 +47,7 @@ export default async function AboutPage() {
             <div className="space-y-4 text-[var(--color-muted)]">
               <p>We choose every product from the research: which forms are well studied, what doses trials used, and how our dose compares.</p>
               <p>We pick each formula from what the research supports, list every ingredient and amount on the label, and will publish lab test results as we receive them.</p>
-              <p>The result is a focused range of supplements with clear labels, honest claims and a 90-day guarantee behind them.</p>
+              <p>The result is a focused range of supplements with clear labels, honest claims and a 90-day first-bottle guarantee behind them.</p>
             </div>
           </div>
           <img src="/images/lineup-5.png?v=5" alt="The Noovit core range" className="aspect-[4/3] w-full rounded-3xl bg-[var(--studio)] object-cover" />

@@ -80,7 +80,7 @@ export const WOMEN_SECTIONS: WomenSection[] = [
       { eyebrow: 'Benefit', text: 'Supports normal energy levels*', tone: 'light' },
     ],
     products: ['iron-complex', 'lions-mane', 'coq10', 'multivitamin'],
-    guides: [{ href: '/at-home-tests/iron-test', label: 'At-home Iron & Nutrient Check (coming soon)' }, { href: '/guides/lions-mane', label: "Lion's mane: the evidence" }],
+    guides: [{ href: '/guides/lions-mane', label: "Lion's mane: the evidence" }],
   },
   {
     id: 'beauty',
