@@ -309,3 +309,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 3 Dec (140): vivid label colour preview (not applied); Supliful email asks about gloss/matte and CMYK.
 - [x] 3 Dec (141): Merchant Center suspension (coming-soon pages in the feed): all shopping feeds now list only buyable items (empty until orders open); 40 feed links checked as Googlebot (all 200); owner steps for the review on launch day
 - [x] 3 Dec (141): glossy photo option (specular highlight) built and previewed, off until gloss labels are confirmed; TODO: ask Supliful/ODF about lamination.
+- [x] 4 Dec (142): owner added 9 products in Supliful (custom SKU IDs NV-*); SKU SQL filled incl. Creatine for Men (+ sets it active); all-in-one SQL ticked; margins checked against Supliful's delivered costs.
