@@ -37,6 +37,7 @@ Noovit · hello@noovit.com · noovit.com
 - Who prints the box, and what do they need from us (dieline, file format, colours)? Cost of printing, and lead time?
 - Is the box the only branded piece, or also the instructions card and the results portal?
 - Until the white-label stock is ready, can we sell the kits in your standard box? Is that box neutral (no Choose Health marketing)?
+- **Our plan (owner, 4 Dec):** launch in the standard box, white-label later once sales justify it. Ask: can the first white-label run be smaller (e.g. 50) or split across kits, or can we use a branded sleeve/sticker on the standard box instead?
 - Is the outer shipping mailer plain (nothing that says what test is inside)?
 
 **2. API and launch timing**
