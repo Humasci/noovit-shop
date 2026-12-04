@@ -314,3 +314,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 4 Dec (144): owner ran the SKU SQL; Creatine for Men live in the shop ($34, coming soon until orders open), checked on noovit.com.
 - [x] 4 Dec (145): admin sidebar navy with white text (owner); products-page SKU warning counts only products on sale.
 - [x] 4 Dec (146): Strength Stack for Men switched to Creatine for Men + Magnesium Sleep+ and set active (seed + SQL for the live DB), shown in the Men's Health strength section.
+- [x] 4 Dec (147): Admin → Products: search (name/slug/SKU), filters (type, status, singles/bundles, SKU), click-to-sort column headers (name, type, status, price, as low as, SKU), all in the URL; checked in a browser.

@@ -62,14 +62,14 @@ export function Stat({ label, value, sub }: { label: string; value: string; sub?
   );
 }
 
-export function Table({ head, children, empty }: { head: string[]; children: React.ReactNode; empty?: boolean }) {
+export function Table({ head, children, empty }: { head: React.ReactNode[]; children: React.ReactNode; empty?: boolean }) {
   return (
     <div className="overflow-x-auto rounded-2xl border border-[var(--color-line)] bg-white">
       <table className="w-full text-left text-sm">
         <thead className="border-b border-[var(--color-line)] bg-[var(--color-soft)] text-xs uppercase tracking-wider text-[var(--color-muted)]">
           <tr>
-            {head.map((h) => (
-              <th key={h} className="whitespace-nowrap px-4 py-3 font-semibold">{h}</th>
+            {head.map((h, i) => (
+              <th key={i} className="whitespace-nowrap px-4 py-3 font-semibold">{h}</th>
             ))}
           </tr>
         </thead>
