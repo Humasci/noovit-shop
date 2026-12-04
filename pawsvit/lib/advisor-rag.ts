@@ -52,7 +52,7 @@ function buildCorpus(products: Product[], posts: Post[]): Passage[] {
     const url = productPath(p.slug);
     out.push({
       id: `p-${p.slug}`, title: `${p.name} (product, $${p.basePrice})`, url,
-      text: `${p.description} ${p.shortBenefit} Ingredients per serving: ${p.ingredients.map((i) => `${i.name} ${i.amount}`).join('; ')}. Directions: ${p.dosage} Other ingredients: ${p.otherIngredients}${p.ageRestricted ? ' Adults 18+ only.' : ''} ${(p.faqs ?? []).map((f) => `${f.q} ${f.a}`).join(' ')}`,
+      text: `${p.description} ${p.shortBenefit} Ingredients per serving: ${p.ingredients.map((i) => `${i.name} ${i.amount}`).join('; ')}. Directions: ${p.dosage} Other ingredients: ${p.otherIngredients} ${(p.faqs ?? []).map((f) => `${f.q} ${f.a}`).join(' ')}`,
     });
   }
   for (const f of GENERAL_FAQS) out.push({ id: `faq-${f.q}`, title: `Pawsvit FAQ: ${f.q}`, url: '/faq', text: f.a });

@@ -88,13 +88,13 @@ export function PurchaseBox({ product, sections = [] }: { product: Product; sect
   const notify = () => mainButton.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   const [buttonVisible, setButtonVisible] = useState(true);
 
-  // Pack sizes differ by mode; keep the same bottle count when switching if that size exists.
+  // Pack sizes differ by mode; keep the same jar count when switching if that size exists.
   const options = packOptions(product, mode);
   const pack = options.find((o) => o.bottles === bottles) ?? options[0];
   const active = product.status === 'active';
   const bundle = Boolean(product.bundleItems?.length);
   const best = options.length > 1 ? options[options.length - 1].bottles : null;
-  const unit = bundle ? 'bundle' : 'bottle';
+  const unit = bundle ? 'bundle' : 'jar';
 
   // The main button can be far down on phones; sticky bars stand in while it is off screen.
   useEffect(() => {
@@ -115,7 +115,7 @@ export function PurchaseBox({ product, sections = [] }: { product: Product; sect
   };
   const total = pack.pricePerBottle * pack.bottles;
   const label = active ? `Add to cart — ${formatPrice(total)}` : 'Out of stock';
-  const packTitle = (n: number) => (bundle ? `Bundle of ${product.bundleItems!.length} bottles` : `${n} ${n === 1 ? 'Bottle' : 'Bottles'}`);
+  const packTitle = (n: number) => (bundle ? `Bundle of ${product.bundleItems!.length} jars` : `${n} ${n === 1 ? 'Jar' : 'Jars'}`);
 
   return (
     <div>

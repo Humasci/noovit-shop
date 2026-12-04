@@ -114,7 +114,7 @@ export function ProductEditor({
                   if (!slugTouched) setSlug(slugify(e.target.value));
                 }}
                 className={full}
-                placeholder="e.g. Magnesium Sleep+"
+                placeholder="e.g. Dog Hip & Joint Chews"
               />
             </Field>
             <Field title="URL handle" hint={isNew ? `pawsvit.com/products/${slug || '…'}` : "Can't be changed after creation (orders and Stripe refer to it)."}>
@@ -155,7 +155,7 @@ export function ProductEditor({
         <Card>
           <h2 className="mb-4 text-lg">Pricing &amp; format</h2>
           <div className="grid gap-4 sm:grid-cols-4">
-            <Field title="Base price (USD)" hint="One-time, 1 bottle.">
+            <Field title="Base price (USD)" hint="One-time, 1 jar.">
               <input type="number" min={15} step="0.5" value={d.basePrice} onChange={(e) => set('basePrice', Number(e.target.value))} className={full} />
             </Field>
             <Field title="Form">
@@ -165,7 +165,7 @@ export function ProductEditor({
                 ))}
               </select>
             </Field>
-            <Field title="Servings per bottle">
+            <Field title="Servings per jar">
               <input type="number" min={1} value={d.servings} onChange={(e) => set('servings', Number(e.target.value))} className={full} />
             </Field>
             <Field title="Label colour" hint="Used on mockup images.">
@@ -233,7 +233,7 @@ export function ProductEditor({
               <input value={d.otherIngredients} onChange={(e) => set('otherIngredients', e.target.value)} className={full} />
             </Field>
             <Field title="Dosage / how to take">
-              <input value={d.dosage} onChange={(e) => set('dosage', e.target.value)} className={full} placeholder="Take 2 capsules daily with food." />
+              <input value={d.dosage} onChange={(e) => set('dosage', e.target.value)} className={full} placeholder="Give 2 chews daily with food." />
             </Field>
           </div>
         </Card>

@@ -8,7 +8,7 @@ import { CrossIcon } from '@/components/layout/Logo';
 // "Ask Pawsvit AI" chat panel: the AI wellness advisor (app/api/advisor), opened from the header buttons. History stays in
 // this tab only.
 type Msg = { role: 'user' | 'assistant'; content: string };
-const STARTERS = ['What helps me sleep better?', 'Which product is right for focus?', 'Can I take magnesium and ashwagandha together?', 'What does "1,000 mg" lion\'s mane mean?'];
+const STARTERS = ['Which supplement is right for my senior dog?', 'Is a probiotic safe for my cat?', 'How do I dose by weight?', 'When should I talk to my vet?'];
 
 // The server appends "\u0000" + JSON after the answer: web citations and Google's Search Suggestions chip.
 type Meta = { citations?: { url: string; title: string }[]; suggestions?: string };

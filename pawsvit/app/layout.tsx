@@ -7,10 +7,10 @@ import { getSettings } from '@/lib/settings';
 
 const base: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Pawsvit — Evidence-Led Supplements and At-Home Health Tests',
+  title: 'Pawsvit — Supplements for Dogs and Cats',
   description:
-    'Evidence-led wellness from Pawsvit: supplements with every dose clearly labeled, at-home health tests and more. Free US shipping.',
-  keywords: ['supplements', 'at-home health tests', 'magnesium glycinate', 'ksm-66 ashwagandha', 'creatine monohydrate', "lion's mane", 'coq10', 'turmeric curcumin'],
+    'Pawsvit makes supplements and chews for dogs and cats, dosed by weight: hip and joint, calming, probiotic, skin and coat, and hairball support. Free US shipping.',
+  keywords: ['dog supplements', 'cat supplements', 'dog joint chews', 'dog hip and joint supplement', 'dog probiotic', 'cat probiotic', 'dog calming chews', 'dog skin and coat chews', 'cat hairball chews'],
   openGraph: { siteName: 'Pawsvit', type: 'website', locale: 'en_US' },
   twitter: { card: 'summary_large_image' },
 };

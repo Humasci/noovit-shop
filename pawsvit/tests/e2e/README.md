@@ -1,15 +1,15 @@
 # End-to-end tests
 
 Browser and API tests that run against a **production build** of the store, with a local Postgres (PGlite),
-PostgREST in front of it (the Supabase API shape), a fake Stripe server and fake Klaviyo. Last run 30 Oct 2026:
-phase1 48/48, phase2 60/60, aff 55/55, batch3 81/81, kits 41/41 (3 Dec 2026; in cloud sessions run with `CHROMIUM_PATH=/opt/pw-browsers/chromium`).
+PostgREST in front of it (the Supabase API shape), a fake Stripe server and fake Klaviyo (in cloud sessions run with
+`CHROMIUM_PATH=/opt/pw-browsers/chromium`).
 
-| Suite | Covers |
-|---|---|
-| `phase1.mjs` | Catalog import, product editor, Stripe sync, feeds, SEO, discounts, newsletter, abandoned checkout, settings, consent |
-| `phase2.mjs` | Staff and roles, order tools, customers, collections, bundles, bulk edit, CSV import/export, content and blog, automations, pop-up (goal first), reports |
-| `aff.mjs` | Affiliate and influencer codes, commissions, payouts |
-| `batch3.mjs` | Newsletter goal, guide images, feed titles, gallery images, customer account (sign-in link, orders, subscriptions, portal, sign-out), privacy export and deletion |
+**Status (4 Dec 2026): the suites are not carried over.** `phase1`, `phase2`, `aff`, `batch3` and `kits` were written for
+the human Noovit catalog (human product slugs, prices, guides, feeds, test kits and the Choose Health API), so they were
+deleted from Pawsvit along with their CSV and image fixtures. What stays is the infrastructure: `db-server.mjs`,
+`start.sh` / `startdb.sh` / `stop.sh`, `fake-stripe.mjs` (still holds the old fake price ids and line items, rename them when
+you write new suites) and `fake-gemini.mjs`. Write new suites against the pet catalog in `data/products.ts` (products are
+`hidden` until a supplier is confirmed, so set a status through Admin or SQL first), then list them in a table here.
 
 ## One-time setup
 1. `cd tests/e2e && npm install`, and point `CHROMIUM_PATH` at a Chromium binary if Playwright can't find one.
@@ -37,8 +37,6 @@ Each suite needs a fresh database, so start and stop around every run:
 bash tests/e2e/startdb.sh                     # database only, for the build
 (set -a; . tests/e2e/test.env; set +a; npx next build)
 bash tests/e2e/stop.sh
-for s in phase1 phase2 aff batch3 kits; do bash tests/e2e/start.sh; node tests/e2e/$s.mjs; bash tests/e2e/stop.sh; done
+for s in <your suites>; do bash tests/e2e/start.sh; node tests/e2e/$s.mjs; bash tests/e2e/stop.sh; done
 ```
 Clear `.next/cache` before building if prices or catalog data look stale (the catalog is cached between builds).
-When products are added to `data/products.ts`, update the hard-coded counts in `phase1.mjs` (products, Stripe prices)
-and `phase2.mjs` (CSV export lines).

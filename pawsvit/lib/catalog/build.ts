@@ -74,7 +74,7 @@ export function toProductData(p: Product): ProductData {
   };
 }
 
-// Attaches each bundle's component products so mockups can draw the actual bottles.
+// Attaches each bundle's component products so mockups can draw the actual jars.
 export function withBundleComponents(products: Product[]): Product[] {
   const bySlug = new Map(products.map((p) => [p.slug, p]));
   return products.map((p) => {

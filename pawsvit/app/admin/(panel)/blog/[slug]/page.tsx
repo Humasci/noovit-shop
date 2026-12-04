@@ -9,7 +9,7 @@ import { Card, Flash, NotConfigured, PageTitle, btnSm, btnSmOutline, inputCls } 
 const label = 'mb-1 block text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]';
 
 const HELP = `## Heading
-Paragraph with **bold**, *italic* and a [link](/products/magnesium-complex).
+Paragraph with **bold**, *italic* and a [link](/products/dog-hip-joint-chews).
 
 - Bullet point
 - Another point
@@ -47,7 +47,7 @@ export default async function EditPost({ params, searchParams }: { params: Promi
             <label className="mt-4 block">
               <span className={label}>URL handle</span>
               {isNew ? (
-                <input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="e.g. magnesium-for-sleep" className={`${inputCls} w-full`} />
+                <input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="e.g. calming-chews-for-dogs" className={`${inputCls} w-full`} />
               ) : (
                 <>
                   <input type="hidden" name="slug" value={post!.slug} />

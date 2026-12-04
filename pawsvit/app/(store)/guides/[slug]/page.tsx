@@ -383,7 +383,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <h1 className="max-w-2xl text-balance text-3xl sm:text-4xl md:text-5xl">{title}</h1>
       </div>
     </div>
-    {/* Contents in a left sidebar that follows you (owner, 28 Nov: like the magnesium glycinate guide); a slim
+    {/* Contents in a left sidebar that follows you; a slim
         sticky bar on phones. */}
     <div className="container grid max-w-6xl grid-cols-1 gap-8 px-6 pb-12 pt-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
     <aside className="sticky top-[4.25rem] z-20 lg:static"><GuideToc items={toc} /></aside>

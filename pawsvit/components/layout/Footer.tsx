@@ -23,11 +23,7 @@ const COLUMNS = [
     links: [
       { name: 'Shop All', href: '/shop' },
       { name: 'Stacks', href: '/stacks' },
-      { name: "Women's Health", href: '/womens-health' },
-      { name: "Men's Health", href: '/mens-health' },
-      { name: 'At-Home Tests', href: '/at-home-tests' },
-      { name: 'Supplements', href: '/shop?type=supplements' },
-      { name: 'Pawsvit', href: '/pets' },
+      { name: 'Pet Quiz', href: '/quiz' },
     ],
   },
   {
@@ -38,7 +34,6 @@ const COLUMNS = [
     title: 'Info',
     links: [
       { name: 'Journal', href: '/blog' },
-      { name: 'Supplement Guides', href: '/guides' },
       { name: 'About Us', href: '/about' },
     ],
   },
@@ -90,7 +85,7 @@ export function Footer() {
           <Link href="/" aria-label="Pawsvit home" className="mb-4 inline-block text-[2rem] leading-none text-white">
             <Logo />
           </Link>
-          <p className="max-w-xs text-sm text-white/70">Evidence-led wellness: supplements, at-home health tests and more. Every dose clearly labeled.</p>
+          <p className="max-w-xs text-sm text-white/70">Supplements for dogs and cats, dosed by weight. Free US shipping and a 90-day first-jar guarantee.</p>
           <SocialLinks className="mt-5 text-white/80" />
         </div>
         {COLUMNS.map((col) => (
@@ -125,9 +120,9 @@ export function Footer() {
           </div>
         </div>
         <p className="container px-6 pb-6 text-[11px] leading-relaxed text-white/60">
-          These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose,
-          treat, cure, or prevent any disease. Consult your healthcare provider before use if you are pregnant, nursing, taking
-          medication, or have a medical condition.
+          These products are supplements for dogs and cats, not medicine, and are not intended to diagnose, treat, cure, or prevent
+          any disease. Talk to your veterinarian before starting a new supplement, especially if your pet is pregnant, nursing, taking
+          medication, or has a medical condition.
         </p>
       </div>
     </footer>

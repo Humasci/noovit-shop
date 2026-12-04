@@ -4,19 +4,12 @@ import type { Product } from '@/types';
 
 // What each product pairs best with, strongest first (falls back to best sellers when nothing matches).
 export const PAIRINGS: Record<string, string[]> = {
-  creatine: ['magnesium-complex', 'creatine-hydration'],
-  'creatine-for-women': ['magnesium-complex', 'creatine-hydration'],
-  'creatine-for-men': ['magnesium-for-men', 'creatine-hydration'],
-  'magnesium-complex': ['ashwagandha', 'creatine'],
-  'magnesium-for-men': ['creatine-for-men', 'ashwagandha'],
-  ashwagandha: ['magnesium-complex', 'lions-mane'],
-  'lions-mane': ['coq10', 'ashwagandha'],
-  coq10: ['lions-mane', 'magnesium-complex'],
-  'turmeric-complex': ['magnesium-complex', 'coq10'],
-  'collagen-complex': ['biotin-complex'],
-  'biotin-complex': ['collagen-complex'],
-  'iron-complex': ['magnesium-complex'],
-  'menopause-complex': ['magnesium-complex', 'creatine-for-women'],
+  'dog-hip-joint-chews': ['dog-skin-coat-chews', 'dog-calming-chews'],
+  'dog-skin-coat-chews': ['dog-hip-joint-chews', 'dog-probiotic-chews'],
+  'dog-calming-chews': ['dog-probiotic-chews', 'dog-hip-joint-chews'],
+  'dog-probiotic-chews': ['dog-calming-chews', 'dog-skin-coat-chews'],
+  'cat-probiotic-powder': ['cat-hairball-chews'],
+  'cat-hairball-chews': ['cat-probiotic-powder'],
 };
 
 export const isStack = (p: Product) => Boolean(p.bundleItems?.length);
@@ -32,12 +25,15 @@ export function cartPairings(cartSlugs: string[], all: Product[], fallback: Prod
   const inCart = new Set(cartSlugs);
   const live = (s: string) => all.find((p) => p.slug === s && p.status === 'active');
   const picks: Product[] = [];
+  // Never suggest a dog product to a cat owner or the other way round: fallbacks must share a species with the cart.
+  const species = new Set(cartSlugs.flatMap((s) => all.find((p) => p.slug === s)?.species ?? []));
+  const sameSpecies = (p: Product) => species.size === 0 || p.species.some((sp) => species.has(sp));
   for (const s of cartSlugs) for (const q of PAIRINGS[s] ?? []) { const p = live(q); if (p && !inCart.has(p.slug) && !picks.includes(p)) picks.push(p); }
-  for (const p of fallback) if (!inCart.has(p.slug) && !picks.includes(p)) picks.push(p);
+  for (const p of fallback) if (!inCart.has(p.slug) && !picks.includes(p) && sameSpecies(p)) picks.push(p);
   return picks;
 }
 
-// A live stack whose parts are all in the cart as single one-time bottles: offer to swap them for the stack.
+// A live stack whose parts are all in the cart as single one-time jars: offer to swap them for the stack.
 export function swappableStack(cart: { slug: string; mode: string; bottles: number }[], all: Product[]) {
   const singles = new Set(cart.filter((i) => i.mode === 'one-time' && i.bottles === 1).map((i) => i.slug));
   return all.find((p) => p.status === 'active' && p.bundleItems?.length && p.bundleItems.every((b) => singles.has(b.slug)));

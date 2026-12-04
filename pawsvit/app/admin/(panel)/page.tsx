@@ -120,7 +120,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
                   <li key={name} className="flex justify-between gap-3">
                     <span className="font-semibold">{name}</span>
                     <span className="text-right text-[var(--color-muted)]">
-                      {money(t.revenue)} · {t.units} bottles
+                      {money(t.revenue)} · {t.units} jars
                     </span>
                   </li>
                 ))}

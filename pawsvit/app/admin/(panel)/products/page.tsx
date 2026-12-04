@@ -61,7 +61,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
     rows.sort((a, b) => { const x = val(a), y = val(b); const c = x < y ? -1 : x > y ? 1 : 0; return dir === 'asc' ? c : -c; });
   }
   const filtered = Boolean(type || params.status || params.kind || params.sku || q);
-  // Only products on sale need a SKU: hidden drafts can't be ordered, stacks ship as their bottles (shipLines) and pets
+  // Only products on sale need a SKU: hidden drafts can't be ordered, stacks ship as their jars (shipLines) and pets
   // have no supplier yet. Same rule as Store status on the overview.
   const noSku = catalog.filter((p) => p.status === 'active' && !p.bundleItems?.length && !p.supplierSku);
   const missingSku = noSku.length;
@@ -162,7 +162,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
           </div>
         ) : null}
 
-        <Table head={['', '', sortHead('name', 'Product'), sortHead('type', 'Type'), sortHead('status', 'Status'), sortHead('price', '1 bottle'), sortHead('low', 'As low as'), sortHead('sku', 'Supplier SKU'), '']} empty={!rows.length}>
+        <Table head={['', '', sortHead('name', 'Product'), sortHead('type', 'Type'), sortHead('status', 'Status'), sortHead('price', '1 jar'), sortHead('low', 'As low as'), sortHead('sku', 'Supplier SKU'), '']} empty={!rows.length}>
           {rows.map((p) => (
             <tr key={p.slug}>
               <td className={`${td} w-8`}>

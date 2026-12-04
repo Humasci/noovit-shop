@@ -130,7 +130,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     '@type': 'Product',
     '@id': `${productUrl(product)}#product`,
     name: product.name,
-    // What it is in search words ("Magnesium Glycinate 275 mg"), shared with feed titles and image alt text.
+    // What it is in search words ("Hip & Joint Chews for Dogs"), shared with feed titles and image alt text.
     ...(productSpec(product) ? { alternateName: productSpec(product) } : {}),
     description: product.description,
     url: productUrl(product),

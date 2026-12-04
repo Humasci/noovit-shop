@@ -41,7 +41,7 @@ export function ProductImages({ slug, initial }: { slug: string; initial: string
       <div className="mb-3 flex items-center justify-between gap-3">
         <div>
           <h2 className="text-lg">Photos</h2>
-          <p className="text-xs text-[var(--color-muted)]">JPG, PNG or WebP up to 4 MB, ideally square. The first photo is the main image. Without photos the store shows a generated bottle mockup.</p>
+          <p className="text-xs text-[var(--color-muted)]">JPG, PNG or WebP up to 4 MB, ideally square. The first photo is the main image. Without photos the store shows a generated jar mockup.</p>
         </div>
         <label className={`${btnSm} inline-flex shrink-0 cursor-pointer items-center gap-1 ${pending ? 'pointer-events-none opacity-50' : ''}`}>
           <Upload className="h-3.5 w-3.5" /> {progress ?? 'Upload'}

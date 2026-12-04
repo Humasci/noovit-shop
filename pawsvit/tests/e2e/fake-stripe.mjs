@@ -32,12 +32,6 @@ const session = (id, mode, extra = {}) => ({
   ...extra,
 });
 let LAST_CHECKOUT = null;
-// Fake Choose Health retailer API (lib/kits/choose-health.ts → CHOOSE_HEALTH_API_URL=http://127.0.0.1:12120/ch).
-const CH = { customers: [], orders: [], products: [
-  { productId: 'chp-fh', name: 'Female Hormone Test (without Testosterone)', cost: '100.00' },
-  { productId: 'chp-ad', name: 'Adrenal Function Test', cost: '80.00' },
-  { productId: 'chp-th', name: 'Thyroid Test', cost: '95.00' },
-] };
 const SESSIONS = {
   cs_pay: session('cs_pay', 'payment'),
   cs_sub: session('cs_sub', 'subscription'),
@@ -81,23 +75,6 @@ http.createServer((req, res) => {
 
     // Test helper: what the app sent when it last created a checkout session.
     if (p === '/__last_checkout') return send(200, LAST_CHECKOUT ?? {});
-    if (p === '/__ch') return send(200, CH);
-    if (p.startsWith('/ch/')) {
-      if (req.headers['x-api-key'] !== 'ch_test_key_e2e_0001') return send(401, { message: 'failure', error: 'Invalid API key' });
-      const j = body ? JSON.parse(body) : {};
-      if (p === '/ch/store/products') return send(200, { data: CH.products });
-      if (p === '/ch/customers' && req.method === 'POST') {
-        if (!j.dob || !['male', 'female'].includes(j.gender)) return send(400, { message: 'failure', error: 'dob and gender required' });
-        CH.customers.push(j);
-        return send(200, { message: 'success', data: { userId: `chu-${CH.customers.length}` } });
-      }
-      if (p === '/ch/store/order' && req.method === 'POST') {
-        if (!CH.products.some((x) => x.productId === j.productId)) return send(400, { message: 'failure', error: 'unknown productId' });
-        CH.orders.push(j);
-        return send(200, { message: 'success', data: { orderId: `cho-${CH.orders.length}`, status: 'NEW' } });
-      }
-      return send(404, { message: 'failure', error: 'not found' });
-    }
 
     // Google OAuth token endpoint stand-in (GOOGLE_TOKEN_URL points here). The "code" is the email to sign in;
     // a code starting with "unverified:" returns an unverified address.
@@ -159,22 +136,6 @@ http.createServer((req, res) => {
       // Remember what the app asked for so cs_new completes with the same metadata and discounts.
       const f = parseForm(body);
       LAST_CHECKOUT = { customer: f.customer ?? null, customer_email: f.customer_email ?? null, customer_update: f.customer_update ?? null, customer_creation: f.customer_creation ?? null, success_url: f.success_url, metadata: f.metadata ?? {}, line_items: f.line_items ?? null, payment_intent_data: f.payment_intent_data ?? null };
-      // Test kits: a separate session (cs_kit) with one inline-priced line, so kit tests don't collide with cs_new.
-      if (f.metadata?.kind === 'kit') {
-        const id = f.metadata.addon ? 'cs_kit2' : 'cs_kit';
-        const lines = Object.values(f.line_items ?? {}).map((l, n) => {
-          const a = Number(l.price_data?.unit_amount ?? 0);
-          return { id: `li_${id}_${n}`, object: 'item', quantity: 1, description: l.price_data?.product_data?.name ?? 'kit', amount_total: a, price: { id: `price_inline_${n}`, object: 'price', unit_amount: a, currency: 'usd', metadata: {}, recurring: null, product: 'prod_inline' } };
-        });
-        const amount = lines.reduce((t, l) => t + l.amount_total, 0);
-        SESSIONS[id] = session(id, 'payment', {
-          customer: null, customer_details: { email: id === 'cs_kit' ? 'kit@example.com' : 'bundle@example.com', name: 'Kim Tester', phone: '+15125550100' },
-          metadata: f.metadata, payment_intent: `pi_${id}`, amount_subtotal: amount, amount_total: amount,
-          total_details: { amount_discount: 0, amount_tax: 0, amount_shipping: 0 },
-        });
-        LINES[id] = lines;
-        return send(200, { id, object: 'checkout.session', url: `https://checkout.stripe.com/c/pay/${id}` });
-      }
       const sub = f.mode === 'subscription';
       const discounts = f.discounts ? Object.values(f.discounts).map((d) => ({ coupon: d.coupon ?? null, promotion_code: d.promotion_code ?? null })) : [];
       const gross = sub ? 6500 : 7000;

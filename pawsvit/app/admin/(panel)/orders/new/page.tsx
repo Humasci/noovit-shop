@@ -79,7 +79,7 @@ export default async function NewOrderPage({ searchParams }: { searchParams: Pro
                   ))}
                 </select>
                 <select name={`bottles_${i}`} defaultValue="1" className={inputCls} aria-label="Pack">
-                  <option value="1">1 bottle</option>
+                  <option value="1">1 jar</option>
                   <option value="3">3 bottles</option>
                   <option value="6">6 bottles</option>
                 </select>

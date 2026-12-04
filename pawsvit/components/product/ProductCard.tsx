@@ -47,7 +47,7 @@ export function ProductCard({ product }: { product: Product }) {
             />
           ))}
         </span>
-        {/* Phones show one small tag so the bottle stays visible; larger screens show both. */}
+        {/* Phones show one small tag so the jar stays visible; larger screens show both. */}
         <span className="absolute left-2 top-2 flex flex-col items-start gap-1 sm:left-3 sm:top-3 sm:gap-1.5">
           {goal && (
             <span className={`${product.bestSeller ? 'hidden sm:inline-block' : ''} max-w-full truncate rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[var(--color-navy)] sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-wider`}>{goal}</span>
@@ -74,10 +74,10 @@ export function ProductCard({ product }: { product: Product }) {
               (19 Nov: a strikethrough + "% off" read as a sale; FTC 16 CFR 233). */}
           <span className="font-semibold text-[var(--color-navy)]">{formatPrice(product.basePrice)}</span>
           {from < product.basePrice && (
-            <span className="block text-xs text-[var(--color-muted)] sm:inline sm:pl-1.5 sm:text-sm">or {formatPrice(from)} {product.bundleItems?.length ? 'with Subscribe & Save' : 'a bottle in a 6-pack'}</span>
+            <span className="block text-xs text-[var(--color-muted)] sm:inline sm:pl-1.5 sm:text-sm">or {formatPrice(from)} {product.bundleItems?.length ? 'with Subscribe & Save' : 'a jar in a 6-pack'}</span>
           )}
           <span className="block text-xs text-[var(--color-muted)]">
-            {product.servings}-day supply<span className="hidden sm:inline">{product.bundleItems?.length ? '' : ' per bottle'}</span>
+            {product.servings}-day supply<span className="hidden sm:inline">{product.bundleItems?.length ? '' : ' per jar'}</span>
           </span>
         </p>
         {product.status === 'active' && !ordersOpen ? (

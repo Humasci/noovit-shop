@@ -14,7 +14,7 @@ export interface ProductRow {
   slug: string;
   name: string;
   revenue: number; // cents (list value of items sold)
-  units: number; // bottles
+  units: number; // jars
   orders: number;
 }
 

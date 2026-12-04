@@ -33,12 +33,8 @@ interface PostRow {
   updated_at: string;
 }
 
-// Default cover photos for Journal posts without one set in Admin (owner photos, 20 Nov).
-const JOURNAL_COVERS: Record<string, string> = {
-  'creatine-for-women': '/images/women/creatine-for-women.jpg',
-  'magnesium-glycinate-for-women': '/images/women/magnesium-glycinate-for-women-2.jpg',
-  'ashwagandha-for-women': '/images/women/ashwagandha-for-women.jpg',
-};
+// Default cover photos for Journal posts without one set in Admin: post slug -> /images/pets/<file>. None yet.
+const JOURNAL_COVERS: Record<string, string> = {};
 
 export const toPost = (r: PostRow): Post => ({
   slug: r.slug,

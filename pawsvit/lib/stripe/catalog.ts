@@ -26,7 +26,7 @@ export function planPrices(product: Product): PlannedPrice[] {
       productId: stripeProductId(product.slug),
       unitAmount: Math.round(pricePerBottle * bottles * 100),
       intervalDays: frequency,
-      nickname: `${bottles} ${bottles === 1 ? 'bottle' : 'bottles'} · ${mode === 'subscribe' ? `every ${frequency} days` : 'one-time'}`,
+      nickname: `${bottles} ${bottles === 1 ? 'jar' : 'jars'} · ${mode === 'subscribe' ? `every ${frequency} days` : 'one-time'}`,
       metadata: { slug: product.slug, mode, bottles: String(bottles), ...(frequency ? { frequency_days: String(frequency) } : {}) },
     });
 

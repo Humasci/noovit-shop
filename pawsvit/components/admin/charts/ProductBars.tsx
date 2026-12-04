@@ -30,7 +30,7 @@ export function ProductBars({ rows, total }: { rows: ProductBar[]; total: number
             onFocus={() => setHover(r.slug)}
             onBlur={() => setHover(null)}
             className="grid grid-cols-[minmax(8rem,12rem)_1fr] items-center gap-3 rounded-lg px-1 py-0.5 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-            aria-label={`${r.name}: ${formatPrice(r.revenue / 100)}, ${r.units} bottles, ${r.orders} orders`}
+            aria-label={`${r.name}: ${formatPrice(r.revenue / 100)}, ${r.units} jars, ${r.orders} orders`}
           >
             <span className="truncate text-sm text-[var(--color-ink)]" title={r.name}>{r.name}</span>
             <span className="flex items-center gap-2">
@@ -42,7 +42,7 @@ export function ProductBars({ rows, total }: { rows: ProductBar[]; total: number
                 {formatPrice(r.revenue / 100)}
                 {active && (
                   <span className="ml-2 font-normal text-[var(--color-muted)]">
-                    {r.units} bottles · {r.orders} orders · {total ? Math.round((r.revenue / total) * 100) : 0}%
+                    {r.units} jars · {r.orders} orders · {total ? Math.round((r.revenue / total) * 100) : 0}%
                   </span>
                 )}
               </span>
