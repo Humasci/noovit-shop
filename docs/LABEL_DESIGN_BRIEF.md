@@ -1,6 +1,6 @@
 # Noovit — Label Design Brief
 
-> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `docs/` in the Pawsvit repo (Humasci/noovet).
+> Pets moved to the separate Noovet brand (4 Dec 2026); pet sections here are kept as research history. See `docs/` in the Noovet repo (Humasci/noovet).
 
 *Version 1 · October 2026. Use this to brief a designer, or as our own checklist when we design the labels ourselves.*
 

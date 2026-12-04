@@ -1,6 +1,6 @@
 # Keyword plan by rank priority (20 Nov 2026)
 
-> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `docs/` in the Pawsvit repo (Humasci/noovet).
+> Pets moved to the separate Noovet brand (4 Dec 2026); pet sections here are kept as research history. See `docs/` in the Noovet repo (Humasci/noovet).
 
 Source: owner's Ahrefs Keywords Explorer (US) screenshots, 20 Nov, 72 keywords (`ahrefs-2026-11-20-raw.md`).
 KD = keyword difficulty (0–100), SV = monthly US searches, TP = traffic potential (traffic the #1 page gets across all its

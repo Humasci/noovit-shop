@@ -1,6 +1,6 @@
 # Noovit: US Supplement Supplier Research
 
-> Pets moved to the separate Pawsvit brand (4 Dec 2026); pet sections here are kept as research history. See `docs/` in the Pawsvit repo (Humasci/noovet).
+> Pets moved to the separate Noovet brand (4 Dec 2026); pet sections here are kept as research history. See `docs/` in the Noovet repo (Humasci/noovet).
 
 *Researched 26–27 Oct 2026 using web search and suppliers' own pages. Nobody was contacted, and no accounts were created or forms submitted.*
 
