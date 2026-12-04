@@ -103,7 +103,7 @@ export async function POST(req: NextRequest) {
           for (const c of gm?.groundingChunks ?? []) if (c.web?.uri) citations.set(c.web.uri, c.web.title ?? c.web.uri);
           if (gm?.searchEntryPoint?.renderedContent) suggestions = gm.searchEntryPoint.renderedContent;
         }
-        if (!any) controller.enqueue(encoder.encode("Sorry, I can't help with that one. For anything medical, please check with your doctor or pharmacist."));
+        if (!any) controller.enqueue(encoder.encode("Sorry, I can't help with that one. For anything medical, please check with your veterinarian."));
       } catch (err) {
         if (err instanceof ApiError && (err.status === 429 || err.status === 503)) {
           console.error(`Advisor ${err.status} on every option:`, err.message); // Google's reason, never the key

@@ -46,7 +46,7 @@ export default async function AboutPage() {
             <SectionHeading eyebrow="Our story" title="Built on evidence, not marketing" center={false} />
             <div className="space-y-4 text-[var(--color-muted)]">
               <p>We choose every product from the research: which forms are well studied, what doses trials used, and how our dose compares.</p>
-              <p>We pick each formula from what the research supports, list every ingredient and amount on the label, and will publish lab test results as we receive them.</p>
+              <p>We pick each formula from what the research supports, list every ingredient and amount on the label. We will only say a product is tested or certified once we hold the proof.</p>
               <p>The result is a focused range of supplements with clear labels, honest claims and a 90-day guarantee behind them.</p>
             </div>
           </div>

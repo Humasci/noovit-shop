@@ -26,7 +26,7 @@ export default async function CollectionsPage({ searchParams }: { searchParams: 
         </Link>
       </PageTitle>
       <p className="mb-4 text-sm text-[var(--color-muted)]">
-        Collections group products for landing pages and ads — e.g. “Sleep Support”, “Women&apos;s Health”, “Gift ideas”. Each active collection gets its own page at
+        Collections group products for landing pages and ads — e.g. “Senior Dogs”, “Cat Care”, “Gift ideas”. Each active collection gets its own page at
         pawsvit.com/collections/… and appears on the Shop page.
       </p>
       <ListSearch base="/admin/collections" params={params} placeholder="Search collections" />

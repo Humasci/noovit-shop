@@ -58,7 +58,7 @@ export function CollectionEditor({ initial, isNew, image, products }: { initial:
                   set('title', e.target.value);
                   if (!slugTouched) set('slug', slugify(e.target.value));
                 }}
-                placeholder="e.g. Sleep Support"
+                placeholder="e.g. Senior Dogs"
                 className={`${inputCls} w-full`}
               />
             </label>

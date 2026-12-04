@@ -29,15 +29,15 @@ async function send(to: string, subject: string, html: string, headers?: Record<
 }
 
 // Email layout (24 Nov): the real logo as an image (Funnel Display can't load in email clients), navy rule, branded footer.
-// Logo: public/brand/pawsvit-logo-email.png (scripts/brand-kit.ts), 2× size shown at 132 × 33.
-const LOGO = `<a href="${SITE_URL}" style="text-decoration:none"><img src="${SITE_URL}/brand/pawsvit-logo-email.png" width="132" height="33" alt="pawsvit" style="display:block;border:0;outline:none;height:33px;width:132px"/></a>`;
+// Logo: a text wordmark until a logo image (public/brand/pawsvit-logo-email.png) exists; email clients can't load web fonts.
+const LOGO = `<a href="${SITE_URL}" style="text-decoration:none;font-size:26px;font-weight:700;letter-spacing:-0.02em;color:#1b3a34">pawsvit</a>`;
 const layout = (body: string) => `
 <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1f2937;line-height:1.55">
   <div style="padding:8px 0 14px;border-bottom:2px solid #1b3a34;margin-bottom:20px">${LOGO}</div>
   ${body}
   <div style="margin-top:32px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:12px;color:#6b7280">
     Questions? Just reply to this email, or write to <a href="mailto:hello@pawsvit.com" style="color:#1b3a34">hello@pawsvit.com</a>.<br/>
-    Pawsvit · Evidence-led wellness: supplements and at-home health tests<br/>${LEGAL_NAME}
+    Pawsvit · Supplements for dogs and cats<br/>${LEGAL_NAME}
   </div>
 </div>`;
 

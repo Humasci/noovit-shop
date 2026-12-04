@@ -18,5 +18,8 @@
 - [ ] Review wording of `TRUST_BAR`, homepage, FAQs and policies once facts are known; keep claims within the rules in CLAUDE.md.
 - [ ] Guides/Journal: write species-correct, vet-reviewed content. `lib/guides.ts` is empty on purpose.
 - [ ] Pet quiz and advisor: have the vet review the referral rules (`lib/quiz.ts`, `lib/advisor.ts`).
-- [ ] `tests/e2e`: re-check scripts against the pet catalog before relying on them.
+- [ ] `tests/e2e`: the human test suites were deleted (they asserted human slugs and prices); write new ones against the pet catalog (README there explains; `fake-stripe.mjs` still has old fixture names).
+- [ ] Analytics: Noovit's GTM and Bing IDs were removed from the defaults. Set Pawsvit's own in Admin → Settings.
+- [ ] Rename the photo files in `public/images/pets` that still carry human-test names (`pet-health-at-home-test-kits.jpg`, `dog-health-test.jpg`, `pets-at-home-health-tests.jpg`, `pets-urine-test-strips.jpg`) and update `data/content.ts`.
+- [ ] Email logo: `lib/email.ts` uses a text wordmark until `public/brand/pawsvit-logo-email.png` exists.
 - [ ] Merchant feeds (`/feeds/*`): confirm Google/Meta policies for pet supplements before submitting.

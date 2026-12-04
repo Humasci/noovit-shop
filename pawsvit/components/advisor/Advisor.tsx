@@ -123,7 +123,7 @@ export function Advisor() {
             {msgs.length === 0 && (
               <div>
                 <p className="text-lg font-semibold text-[var(--color-navy)]">Hi, I&apos;m your Pawsvit advisor.</p>
-                <p className="mt-2 text-[var(--color-muted)]">Ask me about sleep, stress, focus or energy, our ingredients, or which formula might suit you.</p>
+                <p className="mt-2 text-[var(--color-muted)]">Ask me about your dog or cat, our ingredients, dosing by weight, or which formula might suit your pet.</p>
                 <div className="mt-4 flex flex-col items-start gap-2">
                   {STARTERS.map((s) => (
                     <button key={s} type="button" onClick={() => send(s)} className="rounded-full border border-[var(--color-line)] px-4 py-2 text-left text-sm font-medium text-[var(--color-navy)] hover:border-[var(--color-navy)]">
@@ -178,7 +178,7 @@ export function Advisor() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(input); } }}
-                placeholder="Ask about sleep, stress, focus…"
+                placeholder="Ask about your dog or cat…"
                 className="max-h-28 flex-1 resize-none bg-transparent py-1 text-[15px] outline-none"
               />
               <button type="submit" disabled={busy || !input.trim()} aria-label="Send" className="rounded-full bg-[var(--color-navy)] p-2 text-white disabled:opacity-40">

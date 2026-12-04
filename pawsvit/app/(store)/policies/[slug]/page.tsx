@@ -23,7 +23,7 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
     intro: `Last updated ${UPDATED}. This policy explains what personal information Pawsvit collects, why, who we share it with and the choices you have. It applies to pawsvit.com and our emails.`,
     sections: [
       { h: 'What we collect', p: [
-        'Information you give us: your name, email, shipping address and order details when you buy; your email when you join our list, a waitlist or contact us; reviews you submit; your answers to the quiz (such as your pet's type, age and size); and questions you type into the AI advisor.',
+        'Information you give us: your name, email, shipping address and order details when you buy; your email when you join our list, a waitlist or contact us; reviews you submit; your answers to the quiz (such as your pet’s type, age and size); and questions you type into the AI advisor.',
         'Payment details are entered on Stripe’s secure checkout page. We never see or store your full card number.',
         'Information collected automatically: pages visited, device and browser type, approximate location from your IP address, and cookies or similar technologies (see “Cookies, analytics and ads”).',
       ] },

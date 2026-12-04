@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react';
 import Link from 'next/link';
-import { Award, FlaskConical, GraduationCap, MapPin, ShieldCheck, ChevronDown, BadgeCheck, Mail, PackageCheck, BadgePercent, SlidersHorizontal, TrendingUp } from 'lucide-react';
+import { Award, FlaskConical, MapPin, ShieldCheck, ChevronDown, BadgeCheck, Mail, PackageCheck, BadgePercent, SlidersHorizontal, TrendingUp } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { FAQ, Review } from '@/types';
 import { IMAGES, SUBSCRIPTION_PERKS } from '@/data/content';
@@ -25,8 +25,7 @@ export function SectionHeading({ eyebrow, title, sub, center = true }: { eyebrow
 export const TRUST_ITEMS = [
   // Only claims we can prove today. Add "Third-party tested" / "GMP" / "Made in the USA" back once our manufacturing partner's
   // certificates and COAs are on file (docs/TODO.md), ideally linking to them.
-  { icon: GraduationCap, label: 'Evidence Graded' },
-  { icon: Award, label: 'Every Dose Clearly Labeled' },
+  { icon: Award, label: 'Dosed by Weight' },
   { icon: FlaskConical, label: 'Every Ingredient Listed' },
   { icon: MapPin, label: 'Free US Shipping' },
   { icon: ShieldCheck, label: '90-Day First-Jar Guarantee' },

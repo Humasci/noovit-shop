@@ -174,8 +174,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         name: g.ingredient,
         activeIngredient: g.ingredient,
         safetyConsideration: g.avoidIf.map(plain).join('; '),
-        ...(g.intake ? { recommendedIntake: { '@type': 'RecommendedDoseSchedule', name: plain(g.intake.recommended), targetPopulation: 'Adults' } } : {}),
-        ...(g.intake?.maximum ? { maximumIntake: { '@type': 'MaximumDoseSchedule', name: plain(g.intake.maximum), targetPopulation: 'Adults' } } : {}),
+        ...(g.intake ? { recommendedIntake: { '@type': 'RecommendedDoseSchedule', name: plain(g.intake.recommended), targetPopulation: 'Pets' } } : {}),
+        ...(g.intake?.maximum ? { maximumIntake: { '@type': 'MaximumDoseSchedule', name: plain(g.intake.maximum), targetPopulation: 'Pets' } } : {}),
       },
       citation: g.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
     },
@@ -303,7 +303,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 ))}
               </ul>
               <p className="mt-4 text-xs text-[var(--color-muted)]">
-                <b>Moderate</b> = several good human trials. <b>Limited</b> = few or small trials, or mixed results. <b>Early</b> = lab or biomarker studies only. <b>Insufficient</b> = trials found no clear effect.
+                <b>Moderate</b> = several good trials in the same species. <b>Limited</b> = few or small trials, or mixed results. <b>Early</b> = lab or biomarker studies only. <b>Insufficient</b> = trials found no clear effect.
               </p>
             </Card>
             <Card id="dosage" title={h.dosage}>
@@ -362,9 +362,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               </ol>
             </Card>
             <p className="px-2 text-xs text-[var(--color-muted)]">
-              This article is for general information and is not medical advice. Talk to your doctor or pharmacist before taking a supplement, especially if
-              you are pregnant, breastfeeding, take medication or have a medical condition. These statements have not been evaluated by the Food and Drug
-              Administration. Supplements are not intended to diagnose, treat, cure, or prevent any disease.
+              This article is for general information and is not veterinary advice. Talk to your veterinarian before giving your pet a supplement, especially if
+              your pet is pregnant, nursing, takes medication or has a medical condition. Supplements are not intended to diagnose, treat, cure, or prevent any disease.
             </p>
           </article>
         </div>
@@ -424,7 +423,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       {answer(A.benefits)}
       <div className="prose-pawsvit mt-4">
         <p className="text-sm text-[var(--color-muted)]">
-          Evidence ratings: <b>Moderate</b> = several good human trials; <b>Limited</b> = few or small trials, or mixed results; <b>Early</b> = lab or
+          Evidence ratings: <b>Moderate</b> = several good trials in the same species; <b>Limited</b> = few or small trials, or mixed results; <b>Early</b> = lab or
           biomarker studies only; <b>Insufficient</b> = trials found no clear effect.
         </p>
       </div>
@@ -541,9 +540,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       </section>
 
       <p className="mt-10 border-t border-[var(--color-line)] pt-6 text-xs text-[var(--color-muted)]">
-        This article is for general information and is not medical advice. Talk to your doctor or pharmacist before taking a supplement, especially if
-        you are pregnant, breastfeeding, take medication or have a medical condition. These statements have not been evaluated by the Food and Drug
-        Administration. Supplements are not intended to diagnose, treat, cure, or prevent any disease.
+        This article is for general information and is not veterinary advice. Talk to your veterinarian before giving your pet a supplement, especially if
+        your pet is pregnant, nursing, takes medication or has a medical condition. Supplements are not intended to diagnose, treat, cure, or prevent any disease.
       </p>
     </article>
     </div>

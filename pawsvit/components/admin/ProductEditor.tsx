@@ -128,7 +128,7 @@ export function ProductEditor({
                 className={`${full} disabled:bg-[var(--color-soft)]`}
               />
             </Field>
-            <Field title="Headline" hint="Shown after the name on the product page, e.g. “Restful Sleep & Calm”.">
+            <Field title="Headline" hint="Shown after the name on the product page, e.g. “Comfortable Movement”.">
               <input value={d.tagline ?? ''} onChange={(e) => set('tagline', e.target.value)} className={full} maxLength={60} />
             </Field>
             <Field title="Short benefit" hint="One line, shown on product cards.">
@@ -241,7 +241,7 @@ export function ProductEditor({
         <Card>
           <h2 className="mb-1 text-lg">Bundle contents</h2>
           <p className="mb-4 text-xs text-[var(--color-muted)]">
-            Leave empty for a normal product. For a bundle (e.g. a “Sleep Stack”), list the products inside it: shoppers buy one item at the bundle price, and the
+            Leave empty for a normal product. For a bundle (e.g. a “Calm & Gut Stack”), list the products inside it: shoppers buy one item at the bundle price, and the
             fulfilment CSV lists each component with its own supplier SKU.
           </p>
           <div className="space-y-2">
