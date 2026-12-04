@@ -8,7 +8,7 @@ export const MEN_SECTIONS: WomenSection[] = [
     id: 'strength',
     title: 'Strength & training',
     intro: 'Creatine monohydrate is the most studied sports supplement there is: 5 g a day supports strength and power with training. Magnesium supports normal muscle function.',
-    products: ['creatine-for-men', 'creatine-hydration', 'magnesium-for-men'],
+    products: ['creatine-for-men', 'men-strength-stack', 'creatine-hydration', 'magnesium-for-men'],
     guides: [{ href: '/guides/creatine', label: 'Creatine: what the evidence says' }],
     image: MEN_IMAGES.creatine,
     imageAlt: 'A man drinking from a shaker, holding a tub of Noovit Creatine for Men',
