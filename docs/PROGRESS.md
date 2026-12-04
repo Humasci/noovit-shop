@@ -317,3 +317,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 4 Dec (147): Admin → Products: search (name/slug/SKU), filters (type, status, singles/bundles, SKU), click-to-sort column headers (name, type, status, price, as low as, SKU), all in the URL; checked in a browser.
 - [x] 4 Dec (148): search + click-to-sort on every admin list (orders, customers, subscriptions, subscribers, reviews, discounts, affiliates, abandoned, fulfilment, collections, blog) via shared components/admin/list.tsx; filter pills keep search/sort; browser smoke test of all 13 pages.
 - [x] 4 Dec (149): Choose Health reply: kits ship to NJ now (only NY/RI excluded: kit form, policies, FAQ, advisor, Vapi knowledge, test); box drafts resized to their 7" × 4.2" × 1.5" white-label box; reply email + call sheet.
+- [x] 4 Dec (150): My Labs Direct partner enquiry + Spot call script (white label without upfront cost).
