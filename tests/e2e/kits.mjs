@@ -30,6 +30,7 @@ check('heart kit lists Choose Health markers (ApoB, Lp(a), no HbA1c)', heart.inc
   check('kit for sale shows the order form with its price', (await pg.locator('button:has-text("Order kit · $130")').count()) === 1);
   check('women-only kit fixes the sex field', (await pg.locator('select[name=sex]').count()) === 0 && (await pg.textContent('form'))?.includes('Women'));
   check('excluded states are disabled', await pg.locator('select[name=state] option[value=NY]').isDisabled());
+  check('New Jersey allowed (Choose Health, 4 Dec: only NY and RI excluded)', !(await pg.locator('select[name=state] option[value=NJ]').isDisabled()) && await pg.locator('select[name=state] option[value=RI]').isDisabled());
   // The add-on reads the live catalog; on a cold server the first render can come without it, so reload once if missing.
   if (!(await pg.waitForSelector('[data-testid=kit-addon]', { timeout: 15000 }).catch(() => null))) {
     await pg.reload();

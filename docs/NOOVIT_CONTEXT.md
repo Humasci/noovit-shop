@@ -27,7 +27,7 @@ so it writes and designs like Noovit. Internal details (accounts, keys, supplier
 Stacks: Sleep & Calm $52, Strength $56, Focus $57, Calm & Focus $55. Subscribe or 3-pack: $5 off; 6-pack: $10 off.
 **At-home tests** (lab partner Choose Health: finger-prick sample at home, CLIA-certified, CAP-accredited US labs,
 clinician review, results online usually 3–5 business days after the lab gets the sample; we never see results; adults
-18+, not NY/NJ/RI). Planned prices, on sale once the partner is confirmed: Perimenopause Check $130 (FSH, LH, estradiol,
+18+, not NY or RI). Planned prices, on sale once the partner is confirmed: Perimenopause Check $130 (FSH, LH, estradiol,
 progesterone, TSH) · Stress Check $109 (cortisol, DHEA-S) · Thyroid Check $125 (TSH, free T3, free T4, TPO antibodies).
 Next: Heart & Metabolic $119, Men's Health $135, Women's Wellness $179, Kidney $99, Liver $99, Egg Reserve (AMH) $150.
 Until then every kit page has a waiting list. Test + supplement bundle: the paired supplement at $5 off (Perimenopause →

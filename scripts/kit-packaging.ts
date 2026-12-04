@@ -5,7 +5,7 @@
 //   design/packaging/kits/<slug>.front.png   flat front panel (5" × 7" at 300 dpi), for the lab/printer brief
 //   design/packaging/kits/<slug>.box.png     simple 3D mock-up (front + side) on the studio backdrop
 //   design/packaging/kits/lineup.png         four boxes together
-//   design/packaging/kits/<slug>.lid.png     horizontal box: flat lid 7" × 4" at 300 dpi (no marker list)
+//   design/packaging/kits/<slug>.lid.png     horizontal box: flat lid 7" × 4.2" (Choose Health box) at 300 dpi (no marker list)
 //   design/packaging/kits/<slug>.lid-back.png back: markers, how it works (draft wording)
 //   design/packaging/kits/<slug>.flat-box.png horizontal box mock-up; lineup-flat.png four of them
 //   public/images/kits/<slug>.jpg            the horizontal mock-up as JPG for kits on sale (shopping feeds: lib/feeds/kits.ts)
@@ -120,32 +120,32 @@ function boxMock(kit: (typeof TEST_KITS)[number], scale = 0.42) {
 const defs = `<defs><filter id="blur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="10"/></filter></defs>`;
 
 // Horizontal box (owner, 3 Dec: "horizontal, less details, discreet from the outside", as in the homepage hero photo).
-// A flat lid 7" × 4": category, kit name and the sample type only; no marker names outside. The colour band carries
+// A flat lid 7" × 4.2" (Choose Health white-label box, 7" × 4.2" × 1.5"): category, kit name and the sample type only; no marker names outside. The colour band carries
 // the wordmark and "At-home test kit". The markers go on the back or inside (lab partner's leaflet).
-const HW = 2100, HH = 1050, HM = 130, EDGE = 300; // 300 = 1" box depth at 300 dpi
+const HW = 2100, HH = 1260, HM = 130, EDGE = 450; // Choose Health white-label box (4 Dec): 7" × 4.2" × 1.5" at 300 dpi
 function lid(kit: (typeof TEST_KITS)[number]) {
   const cat = TEST_CATEGORIES.find((c) => c.id === kit.category)!;
   const color = cat.color;
-  const nameLines = wrap(kit.name, 136, HW - 2 * HM - 360, 0.56);
-  const nameY = 390;
+  const nameLines = wrap(kit.name, 150, HW - 2 * HM - 360, 0.56);
+  const nameY = 450;
   const shortLines: string[] = []; // discreet outside (owner, 3 Dec): no marker names on the lid
-  const shortY = nameY + (nameLines.length - 1) * 146 + 40;
+  const shortY = nameY + (nameLines.length - 1) * 160 + 50;
   const n = kit.markers.length;
   const sample = kit.collection.replace(/,? at home/i, '');
   const metaY = shortY + shortLines.length * 66 + 70;
-  const bandY = HH - 260;
+  const bandY = HH - 300;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${HW}" height="${HH}" viewBox="0 0 ${HW} ${HH}">
     <rect width="${HW}" height="${HH}" fill="#ffffff"/>
     ${corner(HW - 90, 90, 70, color)}
     <rect x="${HM}" y="${HM + 70}" width="30" height="30" rx="6" fill="${color}"/>
     <text x="${HM + 52}" y="${HM + 96}" font-family="Inter" font-weight="600" font-size="36" letter-spacing="3.6" fill="${MUTED}">${esc(cat.name.toUpperCase())}</text>
-    ${textLines(nameLines, HM, nameY, 146, `font-family="Manrope" font-weight="600" font-size="136" letter-spacing="-3.5" fill="${NAVY}"`)}
+    ${textLines(nameLines, HM, nameY, 160, `font-family="Manrope" font-weight="600" font-size="150" letter-spacing="-3.8" fill="${NAVY}"`)}
     ${textLines(shortLines, HM, shortY, 66, `font-family="Inter" font-size="50" fill="${INK}" fill-opacity="0.82"`)}
     <line x1="${HM}" y1="${metaY + 40}" x2="${HW - HM}" y2="${metaY + 40}" stroke="${LINE}" stroke-width="3"/>
     <text x="${HM}" y="${metaY}" font-family="Inter" font-size="38" fill="${MUTED}">${n} ${n === 1 ? 'marker' : 'markers'} · ${esc(sample)} at home</text>
-    <rect x="0" y="${bandY}" width="${HW}" height="260" fill="${color}"/>
-    ${wordmark(HM + (3.46 * 96) / 2, bandY + 168, 96, 'print', '#ffffff')}
-    <text x="${HW - HM}" y="${bandY + 150}" text-anchor="end" font-family="Inter" font-weight="600" font-size="44" fill="#ffffff">At-home test kit</text>
+    <rect x="0" y="${bandY}" width="${HW}" height="300" fill="${color}"/>
+    ${wordmark(HM + (3.46 * 104) / 2, bandY + 190, 104, 'print', '#ffffff')}
+    <text x="${HW - HM}" y="${bandY + 172}" text-anchor="end" font-family="Inter" font-weight="600" font-size="46" fill="#ffffff">At-home test kit</text>
   </svg>`;
 }
 // The box's long front edge: plain colour with a small wordmark only, nothing about the test.

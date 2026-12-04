@@ -4,9 +4,10 @@
 
 export const kitsEnabled = () => process.env.KITS_OPEN === 'true';
 
-// States the lab partner can't serve (mail-order lab tests): override with KIT_EXCLUDED_STATES="NY,NJ,RI".
+// States the lab partner can't serve: Choose Health (4 Dec) ships finger-prick kits to 48 states, not NY or RI.
+// Override with KIT_EXCLUDED_STATES="NY,RI".
 export const kitExcludedStates = () =>
-  (process.env.KIT_EXCLUDED_STATES ?? 'NY,NJ,RI')
+  (process.env.KIT_EXCLUDED_STATES ?? 'NY,RI')
     .split(',')
     .map((s) => s.trim().toUpperCase())
     .filter((s) => /^[A-Z]{2}$/.test(s));
