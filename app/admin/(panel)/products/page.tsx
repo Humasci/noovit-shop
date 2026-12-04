@@ -20,7 +20,10 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   const { count } = await db().from('products').select('slug', { count: 'exact', head: true });
   const [catalog, collections] = await Promise.all([loadCatalog(), loadCollections()]);
   const rows = type ? catalog.filter((p) => p.productType === type) : catalog;
-  const missingSku = catalog.filter((p) => !p.supplierSku).length;
+  // Only products on sale need a SKU: hidden drafts can't be ordered, stacks ship as their bottles (shipLines) and pets
+  // have no supplier yet. Same rule as Store status on the overview.
+  const noSku = catalog.filter((p) => p.status === 'active' && p.productType !== 'pets' && !p.bundleItems?.length && !p.supplierSku);
+  const missingSku = noSku.length;
 
   return (
     <>
@@ -44,7 +47,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         </p>
       )}
       {count && missingSku > 0 ? (
-        <p className="mb-4 text-sm text-red-600">{missingSku} products have no supplier SKU yet — orders for them will export without a supplier code.</p>
+        <p className="mb-4 text-sm text-red-600">{missingSku} {missingSku === 1 ? 'product on sale has' : 'products on sale have'} no supplier SKU yet ({noSku.slice(0, 4).map((p) => p.name).join(', ')}{missingSku > 4 ? '…' : ''}): orders for them will export without a supplier code.</p>
       ) : null}
 
       <div className="mb-4">
