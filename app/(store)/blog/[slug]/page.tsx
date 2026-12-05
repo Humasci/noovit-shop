@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description,
     alternates: { canonical: `/blog/${post.slug}` },
     // Every post gets a share image: its cover if it has one, else a generated title card (/journal-image/<slug>).
-    openGraph: { type: 'article', title, description, url: `/blog/${post.slug}`, publishedTime: post.publishedAt ?? undefined, modifiedTime: post.updatedAt, images: [{ url: shareImage(post), width: 1200, height: 630 }] },
-    twitter: { card: 'summary_large_image', title, description, images: [shareImage(post)] },
+    openGraph: { type: 'article', title, description, url: `/blog/${post.slug}`, publishedTime: post.publishedAt ?? undefined, modifiedTime: post.updatedAt, images: [{ url: shareImage(post), ...(post.coverImage ? (post.coverSize ?? {}) : { width: 1200, height: 630 }), alt: post.coverImage ? post.coverAlt : post.title }] },
+    twitter: { card: 'summary_large_image', title, description, images: [{ url: shareImage(post), alt: post.coverImage ? post.coverAlt : post.title }] },
   };
 }
 
@@ -56,7 +56,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           author: { '@type': 'Organization', name: post.author },
           publisher: { '@type': 'Organization', name: 'Noovit', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon.svg` } },
           mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-          image: [shareImage(post)],
+          // Full ImageObject (5 Dec, SEO): the cover's address, size and description.
+          image: [{ '@type': 'ImageObject', url: shareImage(post), ...(post.coverImage ? (post.coverSize ?? {}) : { width: 1200, height: 630 }), caption: post.coverImage ? post.coverAlt : post.title }],
           ...(() => { const r = reviewFor(`blog:${post.slug}`); return r ? { reviewedBy: { '@type': 'Person', name: r.expert.name, url: `${SITE_URL}/experts/${r.expert.slug}` }, lastReviewed: r.date } : {}; })(),
         }}
       />

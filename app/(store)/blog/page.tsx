@@ -37,7 +37,7 @@ export default async function BlogIndex() {
               {posts.map((p) => (
                 <Link key={p.slug} href={`/blog/${p.slug}`} className="group">
                   <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[var(--color-soft)]">
-                    {p.coverImage && <img src={p.coverImage} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />}
+                    {p.coverImage && <img src={p.coverImage} alt={p.coverAlt} width={p.coverSize?.width ?? 1600} height={p.coverSize?.height ?? 1000} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" />}
                   </div>
                   <p className="mt-4 text-xs text-[var(--color-muted)]">{postDate(p.publishedAt)}</p>
                   <h2 className="mt-1 text-xl group-hover:text-[var(--color-accent)]">{p.title}</h2>

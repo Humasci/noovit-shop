@@ -328,3 +328,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 4 Dec (153): merged the Gemini audit changes (first-bottle wording, titles, 5 launch kits); tests moved off hidden kits; all suites pass (48, 60, 55, 81, 50).
 - [x] 5 Dec (154): guide sidebar: current section as a navy pill (white text), thicker navy progress bar (owner: navy accents rather than a solid navy sidebar on public pages).
 - [x] 5 Dec (155): 9 Journal feature images (owner, Gemini still lifes; no text or numbers) in public/images/journal/, wired via JOURNAL_COVERS in lib/blog.ts (no SQL; an Admin-uploaded cover still takes priority).
+- [x] 5 Dec (156): Journal image SEO: descriptive alt text per cover (title as fallback), width/height (no layout shift), cover loaded first on the article, share tags and BlogPosting structured data carry the image size and description.

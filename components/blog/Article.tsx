@@ -14,7 +14,10 @@ export function Article({ post }: { post: Post }) {
         {post.author} · {postDate(post.publishedAt)}
         <ReviewedBy reviewKey={`blog:${post.slug}`} className="block sm:inline sm:before:content-['_·_']" />
       </p>
-      {post.coverImage && <img src={post.coverImage} alt="" className="mt-8 aspect-[16/9] w-full rounded-3xl object-cover" />}
+      {post.coverImage && (
+        // The cover is the page's largest image: loaded first, with its size reserved and a real description.
+        <img src={post.coverImage} alt={post.coverAlt} width={post.coverSize?.width ?? 1600} height={post.coverSize?.height ?? 900} fetchPriority="high" decoding="async" className="mt-8 aspect-[16/9] w-full rounded-3xl object-cover" />
+      )}
       {(() => {
         const toc = markdownToc(post.body);
         return toc.length >= 3 ? (
