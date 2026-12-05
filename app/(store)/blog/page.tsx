@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getPublishedPosts } from '@/lib/blog';
 import { postDate } from '@/components/blog/Article';
+import { SiteImage } from '@/components/ui/SiteImage';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { pageLd } from '@/lib/structured-data';
 
@@ -37,7 +38,7 @@ export default async function BlogIndex() {
               {posts.map((p) => (
                 <Link key={p.slug} href={`/blog/${p.slug}`} className="group">
                   <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[var(--color-soft)]">
-                    {p.coverImage && <img src={p.coverImage} alt={p.coverAlt} width={p.coverSize?.width ?? 1600} height={p.coverSize?.height ?? 1000} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" />}
+                    {p.coverImage && <SiteImage src={p.coverImage} alt={p.coverAlt} width={p.coverSize?.width ?? 1600} height={p.coverSize?.height ?? 1000} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
                   </div>
                   <p className="mt-4 text-xs text-[var(--color-muted)]">{postDate(p.publishedAt)}</p>
                   <h2 className="mt-1 text-xl group-hover:text-[var(--color-accent)]">{p.title}</h2>

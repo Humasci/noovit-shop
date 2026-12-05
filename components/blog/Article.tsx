@@ -1,6 +1,7 @@
 import { markdownToc, renderMarkdown } from '@/lib/markdown';
 import { Post } from '@/lib/blog';
 import { ReviewedBy } from '@/components/experts/ReviewedBy';
+import { SiteImage } from '@/components/ui/SiteImage';
 
 export const postDate = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'Unpublished';
@@ -16,7 +17,7 @@ export function Article({ post }: { post: Post }) {
       </p>
       {post.coverImage && (
         // The cover is the page's largest image: loaded first, with its size reserved and a real description.
-        <img src={post.coverImage} alt={post.coverAlt} width={post.coverSize?.width ?? 1600} height={post.coverSize?.height ?? 900} fetchPriority="high" decoding="async" className="mt-8 aspect-[16/9] w-full rounded-3xl object-cover" />
+        <SiteImage src={post.coverImage} alt={post.coverAlt} width={post.coverSize?.width ?? 1600} height={post.coverSize?.height ?? 900} sizes="(min-width: 768px) 720px, 100vw" priority className="mt-8 aspect-[16/9] h-auto w-full rounded-3xl object-cover" />
       )}
       {(() => {
         const toc = markdownToc(post.body);

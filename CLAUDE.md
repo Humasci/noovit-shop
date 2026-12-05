@@ -168,6 +168,8 @@ Read this first. It is the standing context for any session working on this repo
   below the fold, `fetchPriority="high"` for a page's main image; `decoding="async"`; add it to the sitemap's image list
   for its page, and to share tags / structured data where it is the page's main image (blog covers: `lib/blog.ts`;
   product anatomy images: `lib/lifestyle.ts`).
+  Render site images with `components/ui/SiteImage.tsx` (next/image: AVIF/WebP at each screen's size, ~80–90% smaller
+  than the JPG; give a real `sizes`); plain `<img>` only for remote files outside next/image's allowed hosts.
 - **Advisors (17 Nov):** real dietitian(s) in `ADVISORS` (`data/content.ts`, first with a slug = lead reviewer); `REVIEW_LOG`
   lists only pages they actually reviewed (+ date). Show their real title (EU titles are never shown as "RDN"). Their quotes are about evidence-led nutrition, never
   endorsements of our products (an endorsement would need a paid-relationship disclosure under FTC rules).
