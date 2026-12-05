@@ -35,9 +35,10 @@ export function GuideToc({ items }: { items: [string, string][] }) {
       href={`#${id}`}
       onClick={() => setOpen(false)}
       aria-current={active === id ? 'location' : undefined}
-      className={`group flex items-baseline gap-3 rounded-lg px-3 py-1.5 text-sm transition-colors ${active === id ? 'bg-white font-semibold text-[var(--color-navy)] shadow-sm' : 'text-[var(--color-muted)] hover:text-[var(--color-navy)]'}`}
+      className={`group flex items-baseline gap-3 rounded-lg px-3 py-1.5 text-sm transition-colors ${active === id ? 'bg-[var(--color-navy)] font-semibold text-white shadow-sm' : 'text-[var(--color-muted)] hover:bg-[var(--color-soft)] hover:text-[var(--color-navy)]'}`}
     >
-      <span className="w-5 shrink-0 text-[11px] tabular-nums text-[var(--color-muted)]">{String(i + 1).padStart(2, '0')}</span>
+      {/* Current section: navy pill with white text (owner, 5 Dec: navy accents, matching the account menu) */}
+      <span className={`w-5 shrink-0 text-[11px] tabular-nums ${active === id ? 'text-white/70' : 'text-[var(--color-muted)]'}`}>{String(i + 1).padStart(2, '0')}</span>
       <span>{label}</span>
     </a>
   );
@@ -47,8 +48,8 @@ export function GuideToc({ items }: { items: [string, string][] }) {
       {/* desktop */}
       <nav aria-label="On this page" className="sticky top-28 hidden max-h-[calc(100vh-8rem)] overflow-y-auto lg:block">
         <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">On this page</p>
-        <div className="mx-3 mt-2 h-0.5 overflow-hidden rounded bg-[var(--color-line)]">
-          <div className="h-full bg-[var(--color-navy)] transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
+        <div className="mx-3 mt-2 h-1 overflow-hidden rounded-full bg-[var(--color-line)]">
+          <div className="h-full rounded-full bg-[var(--color-navy)] transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
         </div>
         <ol className="mt-3 space-y-0.5">{items.map(([id, label], i) => <li key={id}>{link(id, label, i)}</li>)}</ol>
       </nav>
@@ -58,7 +59,7 @@ export function GuideToc({ items }: { items: [string, string][] }) {
           <span className="truncate"><span className="text-[var(--color-muted)]">On this page: </span><b className="text-[var(--color-navy)]">{current}</b></span>
           <ChevronDown aria-hidden className={`h-4 w-4 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
         </button>
-        <div className="h-0.5 bg-[var(--color-navy)] transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
+        <div className="h-1 bg-[var(--color-navy)] transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
         {open && <ol className="max-h-[60vh] overflow-y-auto bg-[var(--color-soft)] px-3 py-3">{items.map(([id, label], i) => <li key={id}>{link(id, label, i)}</li>)}</ol>}
       </div>
     </>
