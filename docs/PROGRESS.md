@@ -327,3 +327,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 4 Dec (153): Gemini audit decisions applied: first-bottle guarantee wording, new `/shop` and `/at-home-tests` titles, 5 kits live at launch (9 more hidden + redirected), homepage tests row uses Perimenopause, Thyroid, Heart & Metabolic, Stress. Pet brand renamed Noovet.
 - [x] 4 Dec (153): merged the Gemini audit changes (first-bottle wording, titles, 5 launch kits); tests moved off hidden kits; all suites pass (48, 60, 55, 81, 50).
 - [x] 5 Dec (154): guide sidebar: current section as a navy pill (white text), thicker navy progress bar (owner: navy accents rather than a solid navy sidebar on public pages).
+- [x] 5 Dec (155): 9 Journal feature images (owner, Gemini still lifes; no text or numbers) in public/images/journal/, wired via JOURNAL_COVERS in lib/blog.ts (no SQL; an Admin-uploaded cover still takes priority).

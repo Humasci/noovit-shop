@@ -36,8 +36,11 @@ interface PostRow {
 // Default cover photos for Journal posts without one set in Admin (owner photos, 20 Nov).
 const JOURNAL_COVERS: Record<string, string> = {
   'creatine-for-women': '/images/women/creatine-for-women.jpg',
-  'magnesium-glycinate-for-women': '/images/women/magnesium-glycinate-for-women-2.jpg',
   'ashwagandha-for-women': '/images/women/ashwagandha-for-women.jpg',
+  // Feature images (owner, 5 Dec; still lifes, no text or doses on them): public/images/journal/<slug>.jpg
+  ...Object.fromEntries(
+    ['magnesium-glycinate-for-women', 'magnesium-and-ashwagandha-together', 'can-you-test-magnesium-at-home', 'does-creatine-cause-hair-loss', 'ubiquinol-vs-ubiquinone', 'magnesium-glycinate-vs-threonate', 'when-to-take-magnesium-for-sleep', 'creatine-loading-phase', 'magnesium-glycinate-vs-citrate-vs-oxide'].map((s) => [s, `/images/journal/${s}.jpg`])
+  ),
 };
 
 export const toPost = (r: PostRow): Post => ({
