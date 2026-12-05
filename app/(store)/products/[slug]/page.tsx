@@ -443,9 +443,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <section className="section">
           <div className="container grid items-center gap-10 px-6 md:grid-cols-2 md:gap-16">
             <figure className="relative mx-auto w-full max-w-md">
-              <img src={LIFESTYLE[product.slug].src} alt={LIFESTYLE[product.slug].alt} width={LIFESTYLE[product.slug].w ?? 1200} height={LIFESTYLE[product.slug].h ?? 1608} loading="lazy" className="w-full rounded-3xl object-cover" />
+              <img src={LIFESTYLE[product.slug].src} alt={LIFESTYLE[product.slug].alt} width={LIFESTYLE[product.slug].w ?? 1200} height={LIFESTYLE[product.slug].h ?? 1608} loading="lazy" decoding="async" className="w-full rounded-3xl object-cover" />
               {LIFESTYLE[product.slug].detail && (
-                <img src={LIFESTYLE[product.slug].detail!.src} alt={LIFESTYLE[product.slug].detail!.alt} width={LIFESTYLE[product.slug].detail!.w} height={LIFESTYLE[product.slug].detail!.h} loading="lazy" className="absolute -bottom-6 -right-4 w-[42%] rounded-2xl border-4 border-white object-cover shadow-[0_16px_32px_-16px_rgba(20,33,61,0.45)] sm:-right-10" />
+                <img src={LIFESTYLE[product.slug].detail!.src} alt={LIFESTYLE[product.slug].detail!.alt} width={LIFESTYLE[product.slug].detail!.w} height={LIFESTYLE[product.slug].detail!.h} loading="lazy" decoding="async" className="absolute -bottom-6 -right-4 w-[42%] rounded-2xl border-4 border-white object-cover shadow-[0_16px_32px_-16px_rgba(20,33,61,0.45)] sm:-right-10" />
               )}
               <figcaption className={`mt-2 text-xs text-[var(--color-muted)] ${LIFESTYLE[product.slug].detail ? 'text-left' : 'text-center'}`}>Illustration, not to scale</figcaption>
             </figure>

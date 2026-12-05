@@ -161,6 +161,13 @@ Read this first. It is the standing context for any session working on this repo
 - Never commit secrets (Stripe keys, service-role keys, `vercel-secrets`); never ask the owner to paste keys in chat.
 - Keep `docs/TODO.md` current after every batch (tick, add owner steps); add a line to `docs/PROGRESS.md`.
 - The owner prefers a clear recommendation over a menu of options, and plain explanations.
+- **Every image the owner sends gets SEO treatment (owner, 5 Dec), without being asked:** check what it shows (zip file
+  names can be wrong) and that any text or doses on it are correct; save as an optimised JPG (≈40–120 KB) with a
+  descriptive file name (topic words, hyphens); descriptive alt text that names the topic and describes the scene (no
+  claims, no keyword stuffing; "not to scale" for schematic biology); width/height on the `<img>`; `loading="lazy"`
+  below the fold, `fetchPriority="high"` for a page's main image; `decoding="async"`; add it to the sitemap's image list
+  for its page, and to share tags / structured data where it is the page's main image (blog covers: `lib/blog.ts`;
+  product anatomy images: `lib/lifestyle.ts`).
 - **Advisors (17 Nov):** real dietitian(s) in `ADVISORS` (`data/content.ts`, first with a slug = lead reviewer); `REVIEW_LOG`
   lists only pages they actually reviewed (+ date). Show their real title (EU titles are never shown as "RDN"). Their quotes are about evidence-led nutrition, never
   endorsements of our products (an endorsement would need a paid-relationship disclosure under FTC rules).

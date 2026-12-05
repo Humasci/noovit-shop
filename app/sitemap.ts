@@ -10,6 +10,9 @@ import { PUBLIC_EARLY_GUIDES, PUBLIC_EARLY_PROGRAMS } from '@/lib/public-early';
 import { MEN_LIVE } from '@/lib/men';
 import { TEST_KITS } from '@/lib/tests';
 import { productPath } from '@/lib/urls';
+import { LIFESTYLE } from '@/lib/lifestyle';
+
+const lifestyleImages = (slug: string) => { const l = LIFESTYLE[slug]; return l ? [l.src, ...(l.detail ? [l.detail.src] : [])].map((src) => `${SITE_URL}${src}`) : []; };
 
 // Always current (prices, products, launch switch): built per request, the catalog itself is cached.
 export const dynamic = 'force-dynamic';
@@ -35,7 +38,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...GUIDES.map((g) => ({ url: `${SITE_URL}/guides/${g.slug}`, lastModified: g.updated, changeFrequency: 'monthly' as const, priority: 0.7, images: [`${SITE_URL}/guide-image/${g.slug}`] })),
     ...GOAL_PAGES.map((g) => ({ url: `${SITE_URL}/goals/${g.slug}`, changeFrequency: 'weekly' as const, priority: 0.7 })),
     // Image entries help Google Images / Shopping find the bottle photos.
-    ...products.map((p) => ({ url: `${SITE_URL}${productPath(p.slug)}`, changeFrequency: 'weekly' as const, priority: 0.8, images: [productImageUrl(p)] })),
+    // Product photo first, then the page's anatomy illustrations (lib/lifestyle.ts), so Google Images finds them too.
+    ...products.map((p) => ({ url: `${SITE_URL}${productPath(p.slug)}`, changeFrequency: 'weekly' as const, priority: 0.8, images: [productImageUrl(p), ...lifestyleImages(p.slug)] })),
     ...collections.map((c) => ({ url: `${SITE_URL}/collections/${c.slug}`, changeFrequency: 'weekly' as const, priority: 0.7 })),
     ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: p.updatedAt, changeFrequency: 'monthly' as const, priority: 0.5, images: [p.coverImage ? (p.coverImage.startsWith('/') ? `${SITE_URL}${p.coverImage}` : p.coverImage) : `${SITE_URL}/journal-image/${p.slug}`] })),
   ];
