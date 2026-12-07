@@ -333,3 +333,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 5 Dec (158): anatomy image SEO (topic-led alt text for all 14, async decoding, product pages list them in the sitemap); standing rule in CLAUDE.md: every image the owner sends gets SEO treatment.
 - [x] 5 Dec (159): web-optimised images: blog covers (article + Journal list) and product anatomy images go through next/image via components/ui/SiteImage.tsx (AVIF/WebP, responsive sizes; e.g. 174 KB JPG → 21 KB AVIF); remote Admin uploads fall back to <img>.
 - [x] 5 Dec (160): ORDERS_OPEN=true set in Vercel and redeployed (owner: end-to-end test); live check: Add to cart, Google feed 15 items in stock, kit checkout still closed.
+- [x] 5 Dec (161): white Supplement Facts are now the default for every print label (design/labels re-rendered); 10+ row panels slightly denser so Turmeric also fits 6" × 2.25"; Supliful pack refreshed (Turmeric in both sizes).

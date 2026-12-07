@@ -18,9 +18,9 @@ import { fullLabelSvg, tubLabelSvg, TUB_LABEL, LABEL, labelOverflow, DEFAULT_BOT
 const RETIRED = ['niacinamide', 'odorless-garlic']; // hidden with no supplier; no label needed
 const only = process.argv.slice(2);
 const fontFiles = readdirSync('assets/fonts').filter((f) => f.endsWith('.ttf')).map((f) => `assets/fonts/${f}`);
-// LABEL_FACTS=reversed renders the Supplement Facts in white on the label colour (owner, 3 Dec; pending Supliful's OK),
+// Supplement Facts are white on the label colour by default (5 Dec); LABEL_FACTS=card gives the older white card.
 // LABEL_OUT=<dir> writes somewhere other than design/labels.
-const FACTS = process.env.LABEL_FACTS === 'reversed' ? ('reversed' as const) : undefined;
+const FACTS = process.env.LABEL_FACTS === 'card' ? ('card' as const) : undefined;
 const OUT = process.env.LABEL_OUT || 'design/labels';
 mkdirSync(OUT, { recursive: true });
 

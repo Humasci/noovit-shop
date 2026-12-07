@@ -847,20 +847,23 @@ export function factsPanel(p: Product, mode: FontMode, w = 190, ink = '#000') {
   out.push(`<rect x="0" y="${y}" width="${w}" height="5" fill="${ink}"/>`);
   // Long blends (7+ rows) use tighter spacing so the panel, allergen line included, fits the label at 5 pt.
   const tight = p.ingredients.length > 6;
+  // 10+ rows (Turmeric's 11): a little less air between rows so the panel fits the 6" × 2.25" bottle too (5 Dec).
+  // Type stays 8 units (≈5.8 pt, above Supliful's 5 pt minimum); only the gaps shrink.
+  const dense = p.ingredients.length > 9;
   y += tight ? 11.5 : 13;
   out.push(`<text x="0" y="${y}" font-size="8" font-weight="700" fill="${ink}" ${f}>Amount Per Serving</text><text x="${w}" y="${y}" text-anchor="end" font-size="8" font-weight="700" fill="${ink}" ${f}>% Daily Value</text>`);
   y += 3;
   out.push(`<rect x="0" y="${y}" width="${w}" height="1.5" fill="${ink}"/>`);
   let undeclared = false;
-  const lead = tight ? 8.8 : 10;
+  const lead = dense ? 8.4 : tight ? 8.8 : 10;
   for (const ing of p.ingredients.slice(0, 14)) {
     const row = factsRow(ing.name, ing.amount);
     if (row.dv === '†') undeclared = true;
     const name = wrap(ing.label ?? ing.name, w - 70, 8);
-    y += tight ? 8.9 : 11;
+    y += dense ? 8.4 : tight ? 8.9 : 11;
     out.push(textBlock(name, 0, y, 8, lead, `fill="${ink}" ${f}`));
     out.push(`<text x="${w - 34}" y="${y}" text-anchor="end" font-size="8" fill="${ink}" ${f}>${esc(row.amount)}</text><text x="${w}" y="${y}" text-anchor="end" font-size="8" font-weight="700" fill="${ink}" ${f}>${esc(row.dv)}</text>`);
-    y += (name.length - 1) * lead + (tight ? 2.1 : 3);
+    y += (name.length - 1) * lead + (dense ? 1.8 : tight ? 2.1 : 3);
     out.push(`<rect x="0" y="${y}" width="${w}" height="0.6" fill="${ink}"/>`);
   }
   y += 2;
@@ -957,9 +960,8 @@ export function labelOverflow(p: Product) {
 // directions and Supplement Facts on white cards so the small type stays dark on white. `style: 'v2'` gives the
 // clinical-white particle front, `style: 'a3'` the earlier colour-block front (both on white).
 export type LabelStyle = 'elegant' | 'v2' | 'a3';
-// Supplement Facts on the elegant label: 'card' = dark type on a white card (default, the safest reading of 21 CFR
-// 101.36(e)); 'reversed' = white type on the label colour inside a white hairline box (owner, 3 Dec: "blending in",
-// like many US and UK brands). Draft for comparison until the owner picks; see docs/TODO.md.
+// Supplement Facts on the elegant label: 'reversed' (default since 5 Dec, owner; the labels uploaded to Supliful) = white
+// type on the label colour inside a white hairline box; 'card' = dark type on a white card (the older version).
 export type FactsStyle = 'card' | 'reversed';
 // Supliful's bottle editors differ by product (3 Dec): the CoQ10 template is 6" × 2.25" trim, the Magnesium Glycinate
 // editor asks for 6" × 2.5". `trimH` sets the printed height (label units, 100 = 1"); the 2.25" design keeps its
@@ -982,7 +984,7 @@ export function fullLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boole
   // The FDA type-size rules (101.2(c), 101.36(i)) still need checking against Supliful's guide: see docs/TODO.md.
   // Elegant: the whole information panel sits on the product colour with white type (owner, 29 Nov); the Supplement
   // Facts stay dark on white (21 CFR 101.36(e): one colour type on a white or neutral contrasting background).
-  const reversed = elegant && opts.facts === 'reversed';
+  const reversed = elegant && opts.facts !== 'card'; // white Supplement Facts by default since 5 Dec (what Supliful prints)
   const { facts, factsScale, info } = layoutPanels(p, mode, elegant ? '#fff' : NAVY, reversed ? '#fff' : '#000', reversed, reversed ? pad * 2 : 0);
   const fx = bleed + infoW; // front panel's left edge
   const sx = fx + frontW; // facts panel's left edge
@@ -1155,7 +1157,7 @@ export function tubLabelSvg(p: Product, opts: { mode?: FontMode; guides?: boolea
   const ink = elegant ? '#fff' : NAVY;
   const info = infoPanel(p, mode, 250, ink);
   const is = Math.min(1.36, 205 / info.height);
-  const reversed = elegant && opts.facts === 'reversed';
+  const reversed = elegant && opts.facts !== 'card'; // white Supplement Facts by default since 5 Dec (what Supliful prints)
   const facts = factsPanel(p, mode, 210, reversed ? '#fff' : '#000');
   const fs = Math.min(1.3, 250 / facts.height);
   const factsMid = (fx + fw + 12 + bleed + trimW - 12) / 2;
