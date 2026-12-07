@@ -27,6 +27,9 @@ export interface FeedItem {
   goal: string;
   forHer: boolean;
   kit?: boolean; // at-home test kit (lib/feeds/kits.ts): no returns once shipped
+  mpn?: string; // our SKU (NV-…), with brand it identifies the product when there is no GTIN
+  details?: [string, string][]; // product_detail: attribute name → value (facts only)
+  priceBand?: string; // custom_label_2 for campaign grouping
 }
 
 // Only what can be bought right now goes into any shopping feed (3 Dec 2026). Google Merchant Center suspended the
@@ -56,7 +59,7 @@ export const toFeedItem = (p: Product): FeedItem => ({
   // Facts only, no benefit line (29 Nov): Google Merchant Center's automated "misleading health claims" check flagged
   // structure/function wording such as "healthy inflammatory response", "heart health" and "nerve health". Those claims
   // are legal on the label and site (with the FDA disclaimer), but shopping ads show no disclaimer, so feeds skip them.
-  description: (p.description || p.tagline || p.name).slice(0, 5000),
+  description: feedDescription(p),
   link: productUrl(p),
   image: productImageUrl(p),
   // Fact images, label close-up and Supplement Facts as extra images (Shopping shows them in the product panel).
@@ -68,11 +71,56 @@ export const toFeedItem = (p: Product): FeedItem => ({
   productType: feedProductType(p),
   // No product highlights for now (29 Nov): they were the benefit lines, which Google's health-claims check flags (see
   // description above). Factual highlights (dose, servings, form) can go here later.
-  highlights: [] as string[],
+  highlights: feedHighlights(p),
   isBundle: Boolean(p.bundleItems?.length),
   goal: feedGoal(p),
   forHer: FOR_HER_WEB.has(p.slug),
+  mpn: p.supplierSku || undefined,
+  details: feedDetails(p),
+  priceBand: p.basePrice < 30 ? 'under-30' : p.basePrice < 40 ? '30-39' : '40-plus',
 });
+
+// Facts-only feed text (7 Dec; no promotional lines such as free shipping, which Google disallows in feed text): what it is, what is in each serving, how many, how to take it, dietary and allergens.
+// Search engines match these words to shoppers' searches ("magnesium glycinate 275 mg capsules vegan"); no benefit or
+// health claims (Google's health-claims check, 29 Nov). Dietary tags are whitelisted: no "pregnancy-safe" etc.
+const FEED_TAGS: Record<string, string> = { vegan: 'Vegan', 'gluten-free': 'Gluten-free', 'sugar-free': 'Sugar-free', 'dairy-free': 'Dairy-free', 'non-gmo': 'Non-GMO' };
+const tags = (p: Product) => p.dietaryTags.map((t) => FEED_TAGS[t]).filter(Boolean);
+const allergens = (p: Product) => p.otherIngredients.match(/Contains:?\s*([^.]+(?:\([^)]*\))?)/i)?.[1]?.trim();
+const servingLine = (p: Product) => p.ingredients.slice(0, 6).map((i) => `${i.name} ${i.amount}`.replace(/(\d)(mg|mcg|g)\b/g, '$1 $2')).join(', ');
+function feedDescription(p: Product) {
+  const { perServing, servingsPerContainer } = labelCounts(p);
+  const unit = p.form === 'powder' ? 'scoop' : p.form === 'softgels' ? 'softgel' : 'capsule';
+  const parts = p.bundleItems?.length
+    ? [`${p.name}: ${p.description}`, `Includes: ${p.ingredients.map((i) => i.name).join(' and ')}.`]
+    : [
+        `${p.name} by Noovit: ${p.description}`,
+        `Each serving (${perServing} ${unit}${perServing === 1 ? '' : 's'}) contains ${servingLine(p)}.`,
+        `${netQuantity(p).replace(/^Net Wt /, '')}, ${servingsPerContainer} servings.`,
+      ];
+  parts.push(`Directions: ${p.dosage}`);
+  if (!p.bundleItems?.length && p.otherIngredients) parts.push(`Other ingredients: ${p.otherIngredients}`);
+  if (tags(p).length) parts.push(`${tags(p).join(', ')}.`);
+  if (p.ageRestricted) parts.push('For adults 18+.');
+  return parts.join(' ').replace(/\s+/g, ' ').slice(0, 5000);
+}
+function feedHighlights(p: Product) {
+  const { servingsPerContainer } = labelCounts(p);
+  const out = p.bundleItems?.length ? p.ingredients.map((i) => `Includes ${i.name}`) : [`${servingLine(p).split(', ').slice(0, 2).join(' and ')} per serving`, `${netQuantity(p).replace(/^Net Wt /, '')}, ${servingsPerContainer} servings`];
+  if (tags(p).length) out.push(tags(p).join(' · '));
+  if (allergens(p)) out.push(`Contains ${allergens(p)}`);
+  return out.map((h) => h.slice(0, 150)).slice(0, 6);
+}
+function feedDetails(p: Product): [string, string][] {
+  const { perServing, servingsPerContainer } = labelCounts(p);
+  const d: [string, string][] = [['Form', p.form === 'powder' ? 'Powder' : p.form === 'softgels' ? 'Softgels' : 'Capsules']];
+  if (!p.bundleItems?.length) {
+    d.push(['Serving size', `${perServing} ${p.form === 'powder' ? 'scoop' : p.form}`], ['Servings per container', String(servingsPerContainer)], ['Contents', netQuantity(p).replace(/^Net Wt /, '')]);
+    p.ingredients.slice(0, 4).forEach((i) => d.push([i.name.replace(/\s*\(.*\)$/, '').slice(0, 60), i.amount.replace(/(\d)(mg|mcg|g)\b/, '$1 $2')]));
+  }
+  if (tags(p).length) d.push(['Dietary', tags(p).join(', ')]);
+  if (allergens(p)) d.push(['Allergens', `Contains ${allergens(p)}`]);
+  return d;
+}
 
 // The shop's own category path (Google "product_type"), e.g. "Supplements > Sleep & Stress", for campaign grouping.
 function feedGoal(p: Product) {
@@ -99,7 +147,7 @@ ${i.extraImages.map((u) => `      <g:additional_image_link>${xml(u)}</g:addition
       <g:price>${i.price}</g:price>
       <g:brand>Noovit</g:brand>
       <g:condition>new</g:condition>
-      <g:identifier_exists>no</g:identifier_exists>
+${i.mpn ? `      <g:mpn>${xml(i.mpn)}</g:mpn>` : '      <g:identifier_exists>no</g:identifier_exists>'}
       <g:google_product_category>${xml(i.category)}</g:google_product_category>
       <g:product_type>${xml(i.productType)}</g:product_type>
 ${i.isBundle ? '      <g:is_bundle>yes</g:is_bundle>\n' : ''}${i.highlights.map((h) => `      <g:product_highlight>${xml(h)}</g:product_highlight>\n`).join('')}      <g:shipping>
@@ -113,7 +161,7 @@ ${i.isBundle ? '      <g:is_bundle>yes</g:is_bundle>\n' : ''}${i.highlights.map(
       </g:shipping>
       <g:custom_label_0>${xml(i.goal || 'other')}</g:custom_label_0>
       <g:custom_label_1>${i.forHer ? 'for-her' : 'all'}</g:custom_label_1>
-    </item>`
+${i.priceBand ? `      <g:custom_label_2>${i.priceBand}</g:custom_label_2>\n` : ''}${(i.details ?? []).map(([n, v]) => `      <g:product_detail><g:section_name>Product facts</g:section_name><g:attribute_name>${xml(n)}</g:attribute_name><g:attribute_value>${xml(v)}</g:attribute_value></g:product_detail>\n`).join('')}    </item>`
     )
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
