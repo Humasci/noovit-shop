@@ -3,7 +3,7 @@
 //   <slug>.svg         artwork (fonts as names: open in Affinity/Illustrator with Funnel Display and Inter
 //                      installed, outline the text and export a CMYK PDF/X)
 //   <slug>.guides.svg  the same with trim (red), safe zone (blue) and panel folds
-//   <slug>.png         preview with guides
+//   <slug>.guides.png  preview with guides (never upload: the guide lines would print)
 //   <slug>.label.pdf   THE UPLOAD FILE for Supliful: 6.25" × 2.5" (6.0" × 2.25" trim + 0.125" bleed), text outlined
 //                      (Supliful's README: outline text, embed images, high-quality print PDF). Powders: <slug>.tub.pdf.
 // Usage: npm run labels                 every human product on sale plus hidden drafts of the Focus line
@@ -61,7 +61,7 @@ for (const p of SEED_PRODUCTS) {
   writeFileSync(`${OUT}/${p.slug}.svg`, fullLabelSvg(p, { mode: 'print', trimH, facts: FACTS }));
   writeFileSync(`${OUT}/${p.slug}.guides.svg`, guides);
   const png = new Resvg(guides, { fitTo: { mode: 'width', value: 2000 }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Inter' } }).render().asPng();
-  writeFileSync(`${OUT}/${p.slug}.png`, png);
+  writeFileSync(`${OUT}/${p.slug}.guides.png`, png);
   if (p.form !== 'powder') {
     await pdf(fullLabelSvg(p, { mode: 'print', trimH, facts: FACTS }), (LABEL.trimW + LABEL.bleed * 2) / 100, (trimH + LABEL.bleed * 2) / 100, `${OUT}/${p.slug}.label.pdf`);
     const small = BOTTLE_TRIM_HEIGHTS['6x2.25'];
