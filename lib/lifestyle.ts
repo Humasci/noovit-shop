@@ -94,7 +94,7 @@ export const LIFESTYLE: Record<string, { src: string; alt: string; eyebrow: stri
     detail: { src: '/images/lifestyle/coq10-mitochondria-closeup.jpg', alt: 'CoQ10 and cellular energy: close-up illustration of a muscle fiber cut open to show the mitochondria inside (not to scale)', w: 800, h: 993 },
     eyebrow: 'Cellular energy',
     title: 'Where CoQ10 works',
-    text: 'Your body makes CoQ10 and uses it inside mitochondria, the parts of your cells that turn food into energy. Levels are highest in hard-working organs like the heart, and they tend to fall with age. CoQ10 200 mg supports cellular energy.*',
+    text: 'Your body makes CoQ10 and uses it inside mitochondria, the parts of your cells that turn food into energy. Levels are highest in the organs that use the most energy, and they tend to fall with age. CoQ10 200 mg supports cellular energy.*',
     links: [
       { href: '/guides/coq10', label: 'Read our CoQ10 guide' },
       { href: 'https://www.nccih.nih.gov/health/coenzyme-q10', label: 'NIH NCCIH: coenzyme Q10' },

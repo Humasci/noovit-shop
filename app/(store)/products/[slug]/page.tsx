@@ -243,7 +243,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           ) : guide ? (
             <Panel id="research" title={`The research on ${guide.ingredient.toLowerCase()}`}>
               <div className="px-5 py-4 text-sm">
-                <p>{guide.summary.replace(/\s*\[\d+\]/g, '')}</p>
+                <p>{(guide.productTeaser ?? guide.summary).replace(/\s*\[\d+\]/g, '')}</p>
                 <p className="mt-2 text-xs text-[var(--color-muted)]"><ReviewedBy reviewKey={`guide:${guide.slug}`} /></p>
                 <Link href={`/guides/${guide.slug}`} className="mt-3 inline-block font-semibold text-[var(--color-accent)] hover:underline">
                   Read the full guide: studies, doses and evidence grades →

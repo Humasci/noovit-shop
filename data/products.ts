@@ -504,11 +504,13 @@ const seeds: Seed[] = [
     // Matches Supliful's CoQ10 Ubiquinone (facts panel 1 Nov 2026): delivered $11.85 (product $4.45), suggested $28.90.
     // Directions kept as "with a meal that contains some fat" (fat-soluble); Supliful's "20–30 min before a meal" is boilerplate.
     status: 'active',
-    tagline: 'Heart & Cellular Energy Support',
-    shortBenefit: 'Supports heart health and cellular energy.',
+    // 7 Dec: site copy leads with cellular energy (Google Merchant Center's automated health-claims check flagged the
+    // CoQ10 and Focus Stack pages; heart wording is the usual trigger). The printed label keeps its FDA-compliant line.
+    tagline: 'Cellular Energy Support',
+    shortBenefit: 'Supports cellular energy production.',
     description: 'Coenzyme Q10 (ubiquinone) at 200 mg, the form and dose used in most human studies.',
-    whoFor: 'Adults over 40 who want to support heart health and everyday energy.',
-    benefits: ['Supports heart health', 'Supports cellular energy production', 'Antioxidant support', 'One capsule a day'],
+    whoFor: 'Adults over 40 who want to support everyday energy. Your body makes less CoQ10 with age.',
+    benefits: ['Supports cellular energy production', 'Antioxidant support', 'One capsule a day', 'Ubiquinone, the form used in most studies'],
     ingredients: [{ name: 'Coenzyme Q10 (as Ubiquinone)', amount: '200mg' }],
     otherIngredients: 'Vegetable capsule (hypromellose), rice flour.',
     dosage: 'Take 1 capsule daily with a meal that contains some fat.',

@@ -18,6 +18,9 @@ export interface Guide {
   metaDescription: string;
   published: string; // YYYY-MM-DD
   updated: string;
+  // Shown on the product page instead of `summary` when set (7 Dec): product pages are Shopping landing pages, and
+  // Google's automated health-claims check flags disease outcomes from research summaries (e.g. CoQ10's heart-failure trial).
+  productTeaser?: string;
   summary: string; // 2–3 sentence direct answer shown first
   quickFacts: { label: string; value: string }[];
   whatItIs: string[];
@@ -1090,6 +1093,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'coq10',
+    productTeaser:
+      'CoQ10 (coenzyme Q10) is a vitamin-like compound your body makes and uses to produce energy in cells, and levels in most organs fall after about age 20. Our guide grades the human research on CoQ10, study by study, including what it doesn’t show, the doses used (100–300 mg a day) and who should check with a doctor first.',
     ingredient: 'CoQ10',
     metaTitle: 'CoQ10: Benefits, Dosage, Side Effects & Interactions',
     metaDescription:
