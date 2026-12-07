@@ -41,7 +41,34 @@ export const buyable = (items: FeedItem[]) => items.filter((i) => i.inStock);
 // Shopping titles: brand + product + the spec people search for + count, e.g.
 // "Noovit Magnesium Sleep+ – Magnesium Glycinate 275 mg – 90 Capsules". No promo words (Google disapproves them).
 // Specs live in lib/seo.ts (PRODUCT_SPECS), shared with image alt text and structured data.
+// Hand-written titles (7 Dec, feed audit): brand + what it is + dose + count, no repeated words, the key terms within the
+// first ~70 characters Google shows. Product names like "Sleep+" are left out (they read as benefit claims). New
+// products fall back to the generated title below.
+const FEED_TITLES: Record<string, string> = {
+  'magnesium-complex': 'Noovit Magnesium Glycinate 275 mg – 90 Capsules',
+  ashwagandha: 'Noovit KSM-66 Ashwagandha 600 mg with D3, B6 & B12 – 60 Capsules',
+  'lions-mane': "Noovit Lion's Mane Mushroom 1,000 mg – 60 Capsules",
+  coq10: 'Noovit CoQ10 Ubiquinone 200 mg – 30 Capsules',
+  'turmeric-complex': 'Noovit Turmeric Curcumin with Glucosamine & Chondroitin – 60 Capsules',
+  creatine: 'Noovit Creatine Monohydrate Powder 5 g – 281 g, 50 Servings',
+  'creatine-for-women': 'Noovit Creatine Monohydrate for Women 5 g – 281 g, 50 Servings',
+  'creatine-for-men': 'Noovit Creatine Monohydrate for Men 5 g – 281 g, 50 Servings',
+  'creatine-hydration': 'Noovit Creatine 5 g with Electrolytes, Lemon – 300 g, 30 Servings',
+  'sleep-calm-stack': 'Noovit Sleep & Calm Bundle – Magnesium Glycinate + KSM-66 Ashwagandha',
+  'strength-stack': 'Noovit Strength Bundle – Creatine Monohydrate + Magnesium Glycinate',
+  'her-strength-stack': 'Noovit Strength Bundle for Women – Creatine + Magnesium Glycinate',
+  'men-strength-stack': 'Noovit Strength Bundle for Men – Creatine + Magnesium Glycinate',
+  'focus-stack': "Noovit Focus Bundle – Lion's Mane Mushroom + CoQ10 200 mg",
+  'calm-focus-stack': "Noovit Calm & Focus Bundle – KSM-66 Ashwagandha + Lion's Mane",
+};
+// Third level of product_type: the main ingredient, so campaigns can bid by ingredient.
+const FEED_INGREDIENT: Record<string, string> = {
+  'magnesium-complex': 'Magnesium', ashwagandha: 'Ashwagandha', 'lions-mane': "Lion's Mane", coq10: 'CoQ10', 'turmeric-complex': 'Turmeric',
+  creatine: 'Creatine', 'creatine-for-women': 'Creatine', 'creatine-for-men': 'Creatine', 'creatine-hydration': 'Creatine',
+};
+
 export function feedTitle(p: Product) {
+  if (FEED_TITLES[p.slug]) return FEED_TITLES[p.slug];
   if (p.bundleItems?.length) {
     const spec = productSpec(p);
     return `Noovit ${p.name} – ${spec ? `${spec} ` : ''}${p.bundleItems.length}-Product Supplement Bundle`.slice(0, 150);
@@ -124,12 +151,15 @@ function feedDetails(p: Product): [string, string][] {
 
 // The shop's own category path (Google "product_type"), e.g. "Supplements > Sleep & Stress", for campaign grouping.
 function feedGoal(p: Product) {
-  const g = goalsForProduct(p.slug).map((x) => GOAL_PAGES.find((page) => page.goal === x)).find(Boolean);
+  // Stacks have no goal of their own: use their first bottle's (Sleep & Calm → Sleep & Stress).
+  const slugs = [p.slug, ...(p.bundleItems ?? []).map((b) => b.slug)];
+  const g = slugs.flatMap((s) => goalsForProduct(s)).map((x) => GOAL_PAGES.find((page) => page.goal === x)).find(Boolean);
   return g?.name ?? '';
 }
 function feedProductType(p: Product) {
+  // Supplements > goal > ingredient, or Supplements > goal > Bundles (7 Dec: 3 levels, to bid by ingredient).
   const goal = feedGoal(p);
-  return [p.bundleItems?.length ? 'Bundles' : 'Supplements', goal].filter(Boolean).join(' > ');
+  return ['Supplements', goal || 'Other', p.bundleItems?.length ? 'Bundles' : FEED_INGREDIENT[p.slug] ?? p.name].join(' > ');
 }
 
 const xml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

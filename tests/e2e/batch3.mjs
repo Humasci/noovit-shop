@@ -29,7 +29,7 @@ void gi;
 
 // Feeds titles
 const feed = await (await fetch(`${base}/feeds/google.xml`)).text();
-check('feed title has spec', feed.includes('Noovit Magnesium Sleep+ – Magnesium Glycinate 275 mg – 90 Capsules'), feed.slice(0, 300));
+check('feed title has spec (7 Dec: brand + ingredient + dose + count, no product nickname)', feed.includes('<g:title>Noovit Magnesium Glycinate 275 mg – 90 Capsules</g:title>') && feed.includes('Supplements &gt; Sleep &amp; Stress &gt; Magnesium'), feed.slice(0, 300));
 
 // Microsoft Ads (Bing) UET tag: on normal pages, never on health pages, gone after Decline
 {
