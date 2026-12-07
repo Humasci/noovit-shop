@@ -9,6 +9,7 @@ export interface StoreConfig {
   placeholders: boolean; // show labelled placeholder trust content (pre-launch guide)
   ordersOpen: boolean; // false = "coming soon" mode: no add-to-cart, "Notify me" instead
   kitsEnabled?: boolean; // KITS_OPEN: at-home test kits on sale (still subject to ordersOpen / preview)
+  liveGoals?: string[]; // goal pages with a product on sale (lib/goals.ts liveGoalSlugs); others are hidden from menus
 }
 
 const Ctx = createContext<StoreConfig>({ autoDiscount: null, popup: null, placeholders: false, ordersOpen: true });

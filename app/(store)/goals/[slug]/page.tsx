@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getStoreProducts } from '@/lib/catalog/server';
 import { productsForGoal } from '@/lib/quiz';
-import { GOAL_PAGES, findGoal } from '@/lib/goals';
+import { GOAL_PAGES, findGoal, liveGoalSlugs } from '@/lib/goals';
 import { ProductCard } from '@/components/product/ProductCard';
 import { TrustSection } from '@/components/sections/Sections';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -23,7 +23,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function GoalPage({ params }: { params: Promise<{ slug: string }> }) {
   const goal = findGoal((await params).slug);
   if (!goal) notFound();
-  const items = productsForGoal(await getStoreProducts(), goal.goal);
+  const products = await getStoreProducts();
+  const items = productsForGoal(products, goal.goal);
+  // Nothing on sale for this goal (7 Dec): no empty page for shoppers or search engines.
+  if (!items.length) notFound();
+  const live = liveGoalSlugs(products);
 
   return (
     <>
@@ -36,7 +40,7 @@ export default async function GoalPage({ params }: { params: Promise<{ slug: str
           <h1 className="max-w-2xl text-balance text-3xl sm:text-4xl md:text-5xl">{goal.title}</h1>
           <p className="mt-4 max-w-xl text-lg text-[var(--color-ink)]/80">{goal.intro}</p>
           <nav aria-label="Other goals" className="mt-8 flex flex-wrap gap-2">
-            {GOAL_PAGES.map((g) => (
+            {GOAL_PAGES.filter((g) => live.includes(g.slug)).map((g) => (
               <Link
                 key={g.slug}
                 href={`/goals/${g.slug}`}

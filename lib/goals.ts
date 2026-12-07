@@ -1,3 +1,5 @@
+import type { Product } from '@/types';
+import { productsForGoal } from '@/lib/quiz';
 // "Shop by goal" pages: /goals/<slug>. Each maps to a quiz goal, so products are matched with the quiz's own weights.
 export interface GoalPage {
   slug: string;
@@ -67,3 +69,9 @@ export const GOAL_PAGES: GoalPage[] = [
 ];
 
 export const findGoal = (slug: string) => GOAL_PAGES.find((g) => g.slug === slug);
+
+// Goals with at least one product on sale (7 Dec, owner: "exclude what we don't have"). Goal pages with nothing to buy
+// (e.g. Gut health while the probiotic is hidden) are left out of the menu, footer, goal tabs and sitemap, and answer
+// 404; they come back by themselves when a matching product is set active.
+export const liveGoalSlugs = (products: Product[]) =>
+  GOAL_PAGES.filter((g) => productsForGoal(products.filter((p) => p.status === 'active'), g.goal).length > 0).map((g) => g.slug);

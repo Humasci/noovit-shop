@@ -1,4 +1,6 @@
 import { notFound } from 'next/navigation';
+import { kitsEnabled } from '@/lib/kits/config';
+import { ordersOpen } from '@/lib/launch';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowRight, Check } from 'lucide-react';
@@ -24,7 +26,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const k = findKit((await params).slug);
   if (!k) return { title: 'Page not found | Noovit', robots: { index: false } };
-  return { title: k.seoTitle, description: k.seoDescription, alternates: { canonical: `/at-home-tests/${k.slug}` } };
+  // Out of search results until kits can be bought (7 Dec, owner): the page and its waiting list stay reachable.
+  return { title: k.seoTitle, description: k.seoDescription, alternates: { canonical: `/at-home-tests/${k.slug}` }, ...(kitsEnabled() && ordersOpen() && kitForSale(k) ? {} : { robots: { index: false, follow: true } }) };
 }
 
 export default async function TestKitPage({ params }: { params: Promise<{ slug: string }> }) {

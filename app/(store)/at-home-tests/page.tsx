@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { kitsEnabled } from '@/lib/kits/config';
+import { ordersOpen } from '@/lib/launch';
 import type { Metadata } from 'next';
 import { ArrowRight, Droplet, Flower2, Activity, HeartPulse, Brain, User, FlaskConical, ShieldCheck } from 'lucide-react';
 import { TEST_CATEGORY_LIST, TEST_KITS, kitSummary, type TestCategoryId } from '@/lib/tests';
@@ -14,11 +16,13 @@ import path from 'path';
 const HERO = '/images/tests/hero-kits-2026-11.jpg';
 const hasHero = () => existsSync(path.join(process.cwd(), 'public', HERO));
 
-export const metadata: Metadata = {
+const META: Metadata = {
   title: 'At-Home Lab Tests: Thyroid, Perimenopause, Heart | Noovit',
   description: 'At-home test kits are coming: perimenopause hormones, thyroid, heart and metabolic health, stress and cortisol, and men’s health. Join the waitlist.',
   alternates: { canonical: '/at-home-tests' },
 };
+// Kept out of search results until kits can be bought (7 Dec, owner); the waiting list still works.
+export const generateMetadata = (): Metadata => ({ ...META, ...(kitsEnabled() && ordersOpen() ? {} : { robots: { index: false, follow: true } }) });
 
 const ICONS: Record<TestCategoryId, typeof Droplet> = { nutrients: Droplet, womens: Flower2, thyroid: Activity, heart: HeartPulse, organs: FlaskConical, stress: Brain, mens: User, sexual: ShieldCheck };
 
@@ -28,7 +32,7 @@ const GROUPS = TEST_CATEGORY_LIST.map((c) => ({ ...c, kits: TEST_KITS.filter((k)
 export default function TestsPage() {
   return (
     <>
-      <JsonLd data={pageLd({ path: '/at-home-tests', name: 'At-home health tests', description: metadata.description ?? undefined, crumbs: [['At-home tests', '/at-home-tests']], items: TEST_KITS.map((k) => ({ name: k.name, path: `/at-home-tests/${k.slug}` })) })} />
+      <JsonLd data={pageLd({ path: '/at-home-tests', name: 'At-home health tests', description: META.description ?? undefined, crumbs: [['At-home tests', '/at-home-tests']], items: TEST_KITS.map((k) => ({ name: k.name, path: `/at-home-tests/${k.slug}` })) })} />
       <section className="relative overflow-hidden bg-[var(--studio)]">
         {/* mosaic tiles breaking out of the top-right corner (brand cross tiles) */}
         {!hasHero() && <MosaicField cols={20} rows={12} tile={16} gap={4} anchor="top-right" maxOpacity={0.75} className="pointer-events-none absolute right-0 top-0 hidden md:block" />}

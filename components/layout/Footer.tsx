@@ -31,7 +31,7 @@ const COLUMNS = [
   },
   {
     title: 'Shop by Goal',
-    links: GOAL_PAGES.slice(0, 6).map((g) => ({ name: g.name, href: `/goals/${g.slug}` })),
+    links: GOAL_PAGES.map((g) => ({ name: g.name, href: `/goals/${g.slug}` })), // trimmed to live goals, max 6, in Footer()
   },
   {
     title: 'Info',
@@ -81,7 +81,8 @@ export function SocialLinks({ className = '' }: { className?: string }) {
   );
 }
 
-export function Footer() {
+export function Footer({ liveGoals }: { liveGoals?: string[] } = {}) {
+  const columns = COLUMNS.map((c) => (c.title === 'Shop by Goal' && liveGoals ? { ...c, links: c.links.filter((l) => liveGoals.some((g) => l.href === `/goals/${g}`)).slice(0, 6) } : c));
   return (
     <footer className="bg-[var(--color-navy)] text-white">
       <div className="container grid gap-10 px-6 py-14 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
@@ -92,7 +93,7 @@ export function Footer() {
           <p className="max-w-xs text-sm text-white/70">Evidence-led wellness: supplements, at-home health tests and more. Every dose clearly labeled.</p>
           <SocialLinks className="mt-5 text-white/80" />
         </div>
-        {COLUMNS.map((col) => (
+        {columns.map((col) => (
           <div key={col.title}>
             <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">{col.title}</h2>
             <ul className="space-y-1 text-sm text-white/70">

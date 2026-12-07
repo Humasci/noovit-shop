@@ -9,6 +9,7 @@ import { useHydrated } from '@/lib/useHydrated';
 import { Logo, CrossIcon } from '@/components/layout/Logo';
 import { brandify } from '@/components/brand/Brand';
 import { GOAL_PAGES } from '@/lib/goals';
+import { useStoreConfig } from '@/components/store/StoreConfig';
 import { MEN_LIVE } from '@/lib/men';
 
 // Top navigation: Shop (with categories), Best Sellers and the quiz. About, Reviews, FAQ and Contact live in the footer.
@@ -44,6 +45,9 @@ const NAV: NavItem[] = [
 
 // `bestSellers`: shown only once real best sellers are flagged (17 Nov).
 export function Header({ trustBar, announcement, advisor = false, bestSellers = false }: { trustBar: string[]; announcement?: { text: string; href: string }; advisor?: boolean; bestSellers?: boolean }) {
+  // Only goals with a product on sale (7 Dec): empty goal pages stay out of the menu.
+  const { liveGoals } = useStoreConfig();
+  const goalLinks = liveGoals ? GOAL_LINKS.filter((l) => liveGoals.some((g) => l.href === `/goals/${g}`)) : GOAL_LINKS;
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   // Signed-in hint cookie set with the account session (lib/account/session.ts ACCOUNT_HINT); holds no data.
@@ -108,7 +112,7 @@ export function Header({ trustBar, announcement, advisor = false, bestSellers = 
                     <div className="flex gap-2 rounded-2xl border border-[var(--color-line)] bg-white p-2 text-[15px] font-medium normal-case tracking-normal shadow-lg">
                       {[
                         { title: n.goals ? 'Categories' : '', links: n.children },
-                        ...(n.goals ? [{ title: 'Shop by goal', links: GOAL_LINKS }] : []),
+                        ...(n.goals ? [{ title: 'Shop by goal', links: goalLinks }] : []),
                       ].map((col) => (
                         <div key={col.title || 'links'} className={col.links.length > 6 ? 'min-w-[25rem]' : 'min-w-44'}>
                           {col.title && <p className="px-3 pb-1 pt-2 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-muted)]">{col.title}</p>}
@@ -209,7 +213,7 @@ export function Header({ trustBar, announcement, advisor = false, bestSellers = 
                   <>
                     <p className="mt-4 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-muted)]">Shop by goal</p>
                     <div className="mt-2 flex flex-wrap gap-2">
-                      {GOAL_LINKS.map((c) => (
+                      {goalLinks.map((c) => (
                         <Link key={c.href} href={c.href} onClick={() => setMenuOpen(false)} className="rounded bg-[var(--color-soft)] px-3 py-1 text-sm font-medium">
                           {c.name}
                         </Link>
