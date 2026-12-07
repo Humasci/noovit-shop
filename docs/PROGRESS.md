@@ -340,3 +340,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 7 Dec (165): Merchant 'misleading health claims' (CoQ10, Focus Stack): product page shows a neutral research teaser instead of the guide summary (guide keeps the full research); CoQ10 site copy leads with cellular energy (seed + SQL for live DB); anatomy caption without heart wording.
 - [x] 7 Dec (166): CoQ10 SQL run by owner; CoQ10 and Focus Stack pages checked live: no heart claims left (only the safety note and the anatomy image's description).
 - [x] 7 Dec (167): shopping feed enriched (facts-only descriptions, highlights, product details, MPN, price band) + /feeds/products.xml alias for Microsoft.
+- [x] 7 Dec (168): failed deploy fixed (products.xml re-exported route config, which Next.js forbids); live: products.xml 200, 15 items, 9 with MPN, product details. Lesson: run a full next build before pushing new routes.
