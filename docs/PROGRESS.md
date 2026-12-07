@@ -335,3 +335,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 5 Dec (160): ORDERS_OPEN=true set in Vercel and redeployed (owner: end-to-end test); live check: Add to cart, Google feed 15 items in stock, kit checkout still closed.
 - [x] 5 Dec (161): white Supplement Facts are now the default for every print label (design/labels re-rendered); 10+ row panels slightly denser so Turmeric also fits 6" × 2.25"; Supliful pack refreshed (Turmeric in both sizes).
 - [x] 7 Dec (162): owner's Supliful Turmeric mockup showed guide lines (preview PNG uploaded); preview PNGs renamed (*.guides.png in design/labels, *-PREVIEW-do-not-upload.png in the pack) + warning in the pack's PRODUCTS.md.
+- [x] 7 Dec (163): owner replaced the Turmeric label in Supliful; mockup clean.
