@@ -342,3 +342,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 7 Dec (167): shopping feed enriched (facts-only descriptions, highlights, product details, MPN, price band) + /feeds/products.xml alias for Microsoft.
 - [x] 7 Dec (168): failed deploy fixed (products.xml re-exported route config, which Next.js forbids); live: products.xml 200, 15 items, 9 with MPN, product details. Lesson: run a full next build before pushing new routes.
 - [x] 7 Dec (169): feed audit applied: hand-written titles (brand + ingredient + dose + count, ≤70 chars, no nicknames like Sleep+), product_type 3 levels (Supplements > goal > ingredient / Bundles; stacks take their first bottle's goal). Build + batch3 81/81 + kits 50/50.
+- [x] 8 Dec (170): Choose Health call notes saved (API without minimum, manual ordering now, results toggle off, critical-results contact).
