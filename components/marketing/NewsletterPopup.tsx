@@ -18,7 +18,8 @@ const SEEN_KEY = 'noovit-popup-seen';
 export const SUBSCRIBED_KEY = 'noovit-subscribed';
 const QUIET_DAYS = 14;
 const DELAY_MS = 20_000;
-const SKIP = ['/cart', '/checkout', '/account', '/unsubscribe'];
+// Not on product pages (8 Dec): they are the Google Shopping landing pages, and a pop-up over them reads as "hard to navigate".
+const SKIP = ['/cart', '/checkout', '/account', '/unsubscribe', '/products/'];
 
 // Shown at most once every 14 days: after 20 seconds, or when the mouse leaves the window (desktop exit intent).
 export function NewsletterPopup() {
