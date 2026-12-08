@@ -17,7 +17,7 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
       { h: '90-day first-bottle guarantee', p: "If the first bottle you try of any product isn't right for you, tell us within 90 days of delivery and we'll refund the price of that bottle, opened or not. No need to send it back. One refund per product per customer. Damaged, missing or wrong items are replaced free (see below)." },
       { h: 'Damaged or missing items', p: 'Let us know within 14 days of delivery and we will send a replacement at no cost.' },
       { id: 'test-kits', h: 'At-home test kits', p: [
-        'Test kits ship from our lab partner, Choose Health, in plain packaging with a prepaid envelope to return your sample. Kits can’t ship to New York or Rhode Island, and are for adults 18+ only.',
+        'Test kits ship from our lab partner, Choose Health, with a prepaid envelope to return your sample. Kits can’t ship to New York or Rhode Island, and are for adults 18+ only.',
         'You can cancel for a full refund until your kit ships. Once a kit has shipped it can’t be returned, because it is a single-use medical collection kit. If your kit arrives damaged, or the lab can’t analyze your sample, contact us and we will arrange a replacement.',
         'The 90-day first-bottle guarantee applies to supplements, not to test kits.',
       ] },

@@ -69,6 +69,7 @@ export default async function FulfilmentPage({ searchParams }: { searchParams: P
         <a href="/admin/fulfilment/export" className={`${btnSmOutline} inline-flex items-center gap-1`}>
           <Download className="h-3.5 w-3.5" /> Export queued (CSV)
         </a>
+        <Link href="/admin/fulfilment/choose-health" className={btnSmOutline}>Choose Health connection</Link>
         {exported > 0 && (
           <form action={markQueuedSubmitted}>
             <button className={btnSm}>Mark {exported} exported as submitted</button>

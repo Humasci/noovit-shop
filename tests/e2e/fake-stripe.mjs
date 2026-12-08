@@ -88,9 +88,11 @@ http.createServer((req, res) => {
       if (p === '/ch/store/products') return send(200, { data: CH.products });
       if (p === '/ch/customers' && req.method === 'POST') {
         if (!j.dob || !['male', 'female'].includes(j.gender)) return send(400, { message: 'failure', error: 'dob and gender required' });
+        if (CH.customers.some((c) => c.email === j.email)) return send(400, { message: 'failure', error: 'Customer with this email already exists' });
         CH.customers.push(j);
         return send(200, { message: 'success', data: { userId: `chu-${CH.customers.length}` } });
       }
+      if (p === '/ch/customers/list') return send(200, { data: CH.customers.map((c, i) => ({ userId: `chu-${i + 1}`, email: c.email })) });
       if (p === '/ch/store/order' && req.method === 'POST') {
         if (!CH.products.some((x) => x.productId === j.productId)) return send(400, { message: 'failure', error: 'unknown productId' });
         CH.orders.push(j);

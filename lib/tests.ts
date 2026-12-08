@@ -367,3 +367,6 @@ export const isSensitivePath = (pathname: string | null | undefined) => !!pathna
 // A kit can be sold once it has our price and a matching Choose Health kit (and kits are switched on: lib/kits/config.ts).
 export const kitForSale = (k: TestKit | undefined): k is TestKit & { price: number; chooseHealth: string } =>
   !!k && !k.hidden && typeof k.price === 'number' && k.price > 0 && !!k.chooseHealth;
+
+// Every kit mapped to a Choose Health product (hidden ones too), for the admin connection check (8 Dec).
+export const PARTNER_KITS = KITS.filter((k): k is TestKit & { price: number; chooseHealth: string } => typeof k.price === 'number' && k.price > 0 && !!k.chooseHealth);

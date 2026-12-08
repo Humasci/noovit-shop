@@ -158,19 +158,31 @@ check('bundle order: kit to Choose Health, bottle queued for the supplement supp
   await p.click('button:has-text("Sign in")');
   await p.waitForLoadState('networkidle');
   // A kit order waiting to be placed by hand (API off for this one: no DOB → shows in Fulfilment, queued)
-  const [o2] = await rest('orders', { method: 'POST', body: JSON.stringify({ kind: 'one_time', email: 'manual-kit@test.com', subtotal_cents: 10900, total_cents: 10900, shipping_name: 'Manual Kit', shipping_address: { line1: '2 Test St', city: 'Austin', state: 'TX', postal_code: '73301', phone: '+15125550101' } }) });
+  const [o2] = await rest('orders', { method: 'POST', body: JSON.stringify({ kind: 'one_time', email: 'kit@example.com', subtotal_cents: 10900, total_cents: 10900, shipping_name: 'Manual Kit', shipping_address: { line1: '2 Test St', city: 'Austin', state: 'TX', postal_code: '73301', phone: '+15125550101' } }) });
   await rest('order_items', { method: 'POST', body: JSON.stringify({ order_id: o2.id, product_slug: 'cortisol-test', product_name: 'Stress & Cortisol Check', purchase_mode: 'one-time', bottles: 1, unit_amount_cents: 10900, quantity: 1 }) });
   await rest('fulfilments', { method: 'POST', body: JSON.stringify({ order_id: o2.id, supplier: 'choose-health', status: 'queued' }) });
-  await rest('kit_orders', { method: 'POST', body: JSON.stringify({ order_id: o2.id, kit_slug: 'cortisol-test', partner_product: 'Adrenal Function Test', dob: '1985-03-03', sex: 'male', state: 'TX', status: 'paid', email: 'manual-kit@test.com' }) });
+  await rest('kit_orders', { method: 'POST', body: JSON.stringify({ order_id: o2.id, kit_slug: 'cortisol-test', partner_product: 'Adrenal Function Test', dob: '1985-03-03', sex: 'male', state: 'TX', status: 'paid', email: 'kit@example.com' }) });
   await p.goto(`${base}/admin/fulfilment`);
   const page = await p.content();
   check('admin fulfilment shows the kit with Choose Health details', page.includes('Adrenal Function Test') && page.includes('Copy for Choose Health') && page.includes('Send to Choose Health'));
   const csv = await (await p.request.get(`${base}/admin/fulfilment/export`)).text();
-  check('kit orders never in the Supliful CSV export', !csv.includes('manual-kit@test.com') && !csv.includes('Cortisol'), csv.slice(0, 200));
+  check('kit orders never in the Supliful CSV export', !csv.includes('kit@example.com') && !csv.includes('Cortisol'), csv.slice(0, 200));
   await p.click('form:has(input[name=kit_order]) button:has-text("Send to Choose Health")');
   await p.waitForURL(/msg=/);
-  const [k2] = await rest(`kit_orders?order_id=eq.${o2.id}&select=status,partner_order_id,dob`);
+  const [k2] = await rest(`kit_orders?order_id=eq.${o2.id}&select=status,partner_order_id,partner_customer_id,dob`);
   check('admin retry places the kit and deletes the DOB', k2?.status === 'submitted' && k2.partner_order_id && k2.dob === null, k2);
+  check('returning buyer: existing Choose Health customer reused (no duplicate)', k2?.partner_customer_id === 'chu-1', k2);
+  // Choose Health connection page (8 Dec): status, webhook address, kit → product mapping, sandbox test order
+  await p.goto(`${base}/admin/fulfilment/choose-health`);
+  const chPage = await p.content();
+  check('connection page: connected to the sandbox, webhook address shown', /Connected: sandbox/.test(chPage) && chPage.includes('/api/choose-health/webhook'));
+  check('connection page: mapped kits found, unknown ones flagged', (await p.locator('[data-testid=ch-row-thyroid-test]').innerText()).includes('Yes: Thyroid Test') && (await p.locator('[data-testid=ch-row-cholesterol-test]').innerText()).includes('Not found'));
+  const before = (await (await fetch("http://127.0.0.1:12120/__ch")).json()).orders.length;
+  await p.selectOption('select[name=kit]', 'thyroid-test');
+  await p.click('button:has-text("Place sandbox test order")');
+  await p.waitForURL(/msg=/);
+  const after = await (await fetch("http://127.0.0.1:12120/__ch")).json();
+  check('sandbox test order reaches Choose Health with test details', after.orders.length === before + 1 && after.orders.at(-1).productId === 'chp-th' && after.orders.at(-1).shipToLastName === 'Noovit' && decodeURIComponent(p.url()).includes('Sandbox order placed'), p.url());
   await b.close();
 }
 

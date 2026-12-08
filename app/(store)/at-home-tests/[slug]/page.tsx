@@ -39,7 +39,7 @@ export default async function TestKitPage({ params }: { params: Promise<{ slug: 
   const audience = k.category === 'womens' || k.slug === 'iron-test' ? 'female' : k.category === 'mens' ? 'male' : null;
   const pairs = single.length ? [...single, ...stacksForPairs(single.map((p) => p.slug), catalog, audience)] : single;
   const steps = [
-    'Order online. Your kit ships free, in plain packaging.',
+    'Order online. Your kit ships free from our lab partner.',
     'Register your kit online with the code in the box, so the lab can match your sample to you.',
     `Collect your sample at home: ${k.collection.replace(/,? at home/i, '').toLowerCase()}. It takes a few minutes, with step-by-step instructions in the box.`,
     'Post it back the same day in the prepaid return envelope.',

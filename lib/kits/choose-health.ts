@@ -13,6 +13,9 @@ const PLACEHOLDER = /placeholder|change.?me|todo|tbd|xxx|example|your[-_ ]?key|^
 export const realKey = (k: string) => k.length >= 16 && !PLACEHOLDER.test(k);
 const realUrl = (u: string) => /^https:\/\/([a-z0-9-]+\.)*choosehealth\.io(\/|$)/i.test(u) || (!!process.env.STRIPE_MOCK_PORT && /^http:\/\/127\.0\.0\.1:\d+\//.test(u));
 export const chooseHealthConfigured = () => realUrl(base()) && realKey(key());
+// The integration sandbox (dev-api-int…) places no real orders; production keys and URL come from Choose Health later.
+export const chooseHealthSandbox = () => /^https:\/\/dev-/i.test(base()) || (!!process.env.STRIPE_MOCK_PORT && /\/ch$/.test(base()) && process.env.CHOOSE_HEALTH_SANDBOX === 'true');
+export const chooseHealthHost = () => { try { return new URL(base()).host; } catch { return ''; } };
 
 export class ChooseHealthError extends Error {}
 
@@ -44,9 +47,17 @@ export async function listProducts(): Promise<ChProduct[]> {
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+// Finds the dropship product for our kit's Choose Health name: exact name first, then a single product whose name
+// contains ours (e.g. "Thyroid Test" vs "Thyroid Test Kit"). Ambiguous or missing names fail loudly rather than guess.
+export function matchProduct(list: ChProduct[], name: string): ChProduct | null {
+  const exact = list.find((p) => norm(p.name) === norm(name));
+  if (exact) return exact;
+  const loose = list.filter((p) => norm(p.name).includes(norm(name)));
+  return loose.length === 1 ? loose[0] : null;
+}
 export async function productIdFor(name: string) {
-  const match = (await listProducts()).find((p) => norm(p.name) === norm(name));
-  if (!match) throw new ChooseHealthError(`Choose Health has no dropship product named "${name}"`);
+  const match = matchProduct(await listProducts(), name);
+  if (!match) throw new ChooseHealthError(`Choose Health has no single dropship product named "${name}" (check Admin → Fulfilment → Choose Health)`);
   return match.productId;
 }
 
@@ -54,11 +65,25 @@ export interface ChCustomer {
   email: string; firstName: string; lastName: string; dob: string; gender: 'female' | 'male';
   streetAddress: string; city: string; state: string; zip: string; phoneNumber: string;
 }
+async function findCustomer(email: string) {
+  const r = await call<Record<string, unknown>>(`/customers/list?email=${encodeURIComponent(email)}`);
+  const rows = (Array.isArray(r.data) ? r.data : Array.isArray((r.data as Record<string, unknown> | undefined)?.customers) ? (r.data as { customers: unknown[] }).customers : []) as Record<string, unknown>[];
+  const hit = rows.find((x) => String(x.email ?? '').toLowerCase() === email.toLowerCase());
+  return hit ? String(hit.userId ?? hit.id ?? '') || null : null;
+}
+// A returning buyer may already be a Choose Health customer: if creating fails because the email exists, reuse them.
 export async function createCustomer(c: ChCustomer) {
-  const r = payload(await call<Record<string, unknown>>('/customers', { method: 'POST', body: c }));
-  const id = r.userId ?? r.id;
-  if (!id) throw new ChooseHealthError('Choose Health created the customer but returned no userId');
-  return String(id);
+  try {
+    const r = payload(await call<Record<string, unknown>>('/customers', { method: 'POST', body: c }));
+    const id = r.userId ?? r.id;
+    if (!id) throw new ChooseHealthError('Choose Health created the customer but returned no userId');
+    return String(id);
+  } catch (err) {
+    if (!(err instanceof ChooseHealthError) || !/exist|already|duplicate|taken/i.test(err.message)) throw err;
+    const existing = await findCustomer(c.email).catch(() => null);
+    if (!existing) throw err;
+    return existing;
+  }
 }
 
 export interface ChOrder {
