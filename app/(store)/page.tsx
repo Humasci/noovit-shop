@@ -37,7 +37,7 @@ const GOAL_TILES: { label: string; line: string; slug: string; href: string }[] 
   { label: 'Sleep', line: 'Wind down and recover', slug: 'magnesium-complex', href: '/goals/sleep-stress' },
   { label: 'Calm', line: 'Everyday stress balance', slug: 'ashwagandha', href: '/goals/sleep-stress' },
   { label: 'Strength', line: 'Power and performance', slug: 'creatine', href: '/goals/muscle-performance' },
-  { label: 'Energy', line: 'Cellular energy and heart', slug: 'coq10', href: '/goals/energy' },
+  { label: 'Energy', line: 'Everyday cellular energy', slug: 'coq10', href: '/goals/energy' },
   { label: 'Mobility', line: 'Joint comfort', slug: 'turmeric-complex', href: '/goals/joints-mobility' },
 ];
 

@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { Fragment } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { GUIDES, findGuide, Evidence } from '@/lib/guides';
-import { findGoal } from '@/lib/goals';
+import { findGoal, liveGoalSlugs } from '@/lib/goals';
 import { getStoreProducts } from '@/lib/catalog/server';
 import { getSettings, placeholdersOn } from '@/lib/settings';
 import { SITE_URL } from '@/lib/site';
@@ -108,7 +108,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const [products, settings, shop] = await Promise.all([getStoreProducts(), getSettings(), storeVisible()]);
   // Pre-launch, public visitors of an early guide don't see products (the shop isn't open); staff and preview links do.
   const related = !shop ? [] : g.relatedProducts.map((s) => products.find((p) => p.slug === s && p.status === 'active')).filter((p) => p !== undefined);
-  const goals = !shop ? [] : g.relatedGoals.map(findGoal).filter((x) => x !== undefined);
+  // Only goals with an active product: empty goal pages 404 (8 Dec, Merchant Center flagged a broken link).
+  const live = new Set(liveGoalSlugs(products));
+  const goals = !shop ? [] : g.relatedGoals.filter((s) => live.has(s)).map(findGoal).filter((x) => x !== undefined);
   // Related guides (owner, 28 Nov): guides sharing goals or products with this one, most overlap first. Pre-launch,
   // public visitors only get the guides that are public already.
   const relatedGuides = GUIDES.filter((x) => x.slug !== g.slug && (shop || PUBLIC_EARLY_GUIDES.includes(x.slug)))
