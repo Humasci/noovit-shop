@@ -73,7 +73,7 @@ Read this first. It is the standing context for any session working on this repo
   7-unit bright colour edge, wordmark 24 leading, name max 17.5, one hero number (`ELEGANT_HERO` for blends; Turmeric
   900 mg), vertical rhythm from cap heights (gap 12). Since 29 Nov (owner): the information panel sits on the product
   colour with white type (no card); the Supplement Facts are white type on the label colour inside a white hairline box (default since
-  5 Dec, owner; `facts: 'card'` gives the older white card; 10+ row panels use denser rows so Turmeric fits 6" × 2.25"); the distributor lines (3 lines) sit right of the bottom-left corner where Supliful
+  5 Dec, owner; `facts: 'card'` gives the older white card; 10+ row panels use denser rows so Turmeric fits 6" × 2.25"); the FDA disclaimer is always black bold type in a white box with a black outline (Supliful compliance, 8 Dec); the distributor lines (3 lines) sit right of the bottom-left corner where Supliful
   prints its lot/QR code. Label PDFs carry TrimBox/BleedBox/ArtBox (Supliful's upload check). Tubs follow the same rules.
   `fullLabelSvg`/`tubLabelSvg` take `style: 'elegant' | 'v2' | 'a3'` (default elegant). Colours changed: CoQ10 plum
   `#7B3F86`, Turmeric saffron `#C98F14`. Mockups `design/label-v3-2026-11/`. **Spare palettes for future products**

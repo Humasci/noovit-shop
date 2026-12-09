@@ -919,8 +919,10 @@ function infoPanel(p: Product, mode: FontMode, w = 190, ink = NAVY) {
   para('Store', 'in a cool, dry place. Do not use if the seal under the cap is broken or missing.');
   if (ORIGIN_CLAIM) para('', `${ORIGIN_CLAIM}.`);
   const disc = wrap(DISCLAIMER, w - 8, 7, 0.52);
-  out.push(`<rect x="0" y="${n(y - 4)}" width="${w}" height="${n(disc.length * 8.8 + 7)}" fill="none" stroke="${ink}" stroke-width="0.6"/>`);
-  out.push(textBlock(disc, 4, y + 4, 7, 8.8, `font-weight="700" fill="${ink}" ${f}`));
+  // Always black type on a white box (Supliful, 8 Dec, order SPL1283385: their compliance team asks for it on every
+  // label; not in the FDA rule, but industry practice and easy to spot), whatever the panel colour.
+  out.push(`<rect x="0" y="${n(y - 4)}" width="${w}" height="${n(disc.length * 8.8 + 7)}" fill="#fff" stroke="#000" stroke-width="0.6"/>`);
+  out.push(textBlock(disc, 4, y + 4, 7, 8.8, `font-weight="700" fill="#000" ${f}`));
   y += disc.length * 8.8 + 10;
   return { svg: `<g>${out.join('')}</g>`, height: y };
 }
