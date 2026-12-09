@@ -349,3 +349,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 9 Dec (174): Supliful compliance (order SPL1283385 on hold): FDA disclaimer now black bold on a white box on every label (bottles and tubs, one shared info panel); labels re-rendered; Supliful pack zip refreshed.
 - [x] 9 Dec (175): hidden product pages now redirect to /shop instead of a 404 (Google's 'site inaccessible' lists 404s on product URLs; covers stale Shopping items, old feeds, emails). phase1 48/48.
 
+- [x] 9 Dec (176): IHD Lab draft quote reviewed and saved (docs/research/ihdlab/); compared with Choose Health; reply drafted.
