@@ -350,3 +350,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 9 Dec (175): hidden product pages now redirect to /shop instead of a 404 (Google's 'site inaccessible' lists 404s on product URLs; covers stale Shopping items, old feeds, emails). phase1 48/48.
 
 - [x] 9 Dec (176): IHD Lab draft quote reviewed and saved (docs/research/ihdlab/); compared with Choose Health; reply drafted.
+- [x] 9 Dec (177): Ash test menu read (Notion, rendered in a headless browser) and mapped to our kits.
