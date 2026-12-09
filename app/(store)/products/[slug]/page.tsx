@@ -1,11 +1,12 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { LIFESTYLE } from '@/lib/lifestyle';
 import { SiteImage } from '@/components/ui/SiteImage';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Check, Plus } from 'lucide-react';
 import { bestSellers } from '@/data/products';
-import { getStoreProduct, getStoreProducts } from '@/lib/catalog/server';
+import { getCatalog, getStoreProduct, getStoreProducts } from '@/lib/catalog/server';
+import { findProduct } from '@/data/products';
 import { SITE_URL, productImageUrl, productUrl } from '@/lib/site';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Gallery, PurchaseBox, TrackViewItem } from '@/components/product/ProductClient';
@@ -81,7 +82,12 @@ function Panel({ id, title, children }: { id?: string; title: string; children: 
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
-  const product = await getStoreProduct(productSlugFromUrl((await params).slug));
+  const slug = productSlugFromUrl((await params).slug);
+  const product = await getStoreProduct(slug);
+  // A hidden product (paused, or not launched yet) sends visitors to the shop instead of a 404, so an old link from
+  // Google Shopping, a cached feed or an email never lands on an error page (9 Dec, Merchant Center "site inaccessible").
+  // Temporary redirect: the page comes back when the product is switched on again.
+  if (!product && findProduct(await getCatalog(), slug)) redirect('/shop');
   if (!product) notFound();
   const all = await getStoreProducts();
   const placeholders = placeholdersOn(await getSettings());

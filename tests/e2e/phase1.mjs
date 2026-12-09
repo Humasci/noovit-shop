@@ -19,6 +19,8 @@ async function webhook(type, object) {
   return r.status;
 }
 const page200 = async (path) => (await fetch(base + path)).status;
+// Hidden products redirect to the shop (9 Dec) instead of a 404: no error page for old Shopping links.
+const toShop = async (path) => { const r = await fetch(base + path, { redirect: 'manual' }); return r.status >= 300 && r.status < 400 && /\/shop$/.test(r.headers.get('location') ?? ''); };
 
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const ctx = await b.newContext({ viewport: { width: 1400, height: 1000 } });
@@ -120,7 +122,7 @@ await p.locator('label:has-text("Base price") input').fill('32');
 await p.click('button:has-text("Create product")');
 await p.waitForURL(`${base}/admin/products/electrolyte-mix`, { timeout: 15000 });
 check('new product created with auto URL handle', true);
-check('new product hidden by default (404 in store)', (await page200('/products/electrolyte-mix')) === 404);
+check('new product hidden by default (redirects to the shop)', await toShop('/products/electrolyte-mix'));
 await p.selectOption('h2:text-is("Status") + select', 'active');
 await p.click('button:has-text("Save changes")');
 await toastFor(/Saved/);
@@ -140,10 +142,10 @@ for (let i = 0; i < 30 && !hiddenOk; i++) {
   await p.waitForTimeout(500);
   const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
   const feed2 = await (await fetch(`${base}/feeds/meta.csv`)).text();
-  hiddenOk = (await page200('/products/zinc')) === 404 && !sitemap.includes('/products/zinc<') && !feed2.includes('"zinc"');
+  hiddenOk = (await toShop('/products/zinc')) && !sitemap.includes('/products/zinc<') && !feed2.includes('"zinc"');
   if (i === 29) console.log('DEBUG', await page200('/products/zinc'), sitemap.includes('/products/zinc<'), feed2.includes('"zinc"'), (feed2.match(/.*"zinc".*/)||[''])[0].slice(0,200));
 }
-check('hidden product: 404, not in sitemap or feed', hiddenOk);
+check('hidden product: redirects to the shop, not in sitemap or feed', hiddenOk);
 const shop = await (await fetch(`${base}/shop`)).text();
 check('shop page omits hidden product, includes new one', !shop.includes('/products/zinc"') && shop.includes('/products/electrolyte-mix'));
 

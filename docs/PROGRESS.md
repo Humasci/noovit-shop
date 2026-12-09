@@ -347,3 +347,5 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 8 Dec (172): Merchant Center 'destination URL down' re-check: every feed link/image 200 for Google's crawlers, no product-page errors; newsletter pop-up switched off on product pages (Shopping landing pages); owner steps for the next review in the TODO.
 - [x] 9 Dec (173): Merchant Center 'landing page not working' (review of 7 Dec): live checkout tested (cart → Stripe live checkout opens), every internal link crawled: one broken link fixed (guides linked to empty goal pages, e.g. Biotin → /goals/hair-skin-nails 404; guides now link only goals with an active product); homepage Energy tile no longer says 'heart'.
 - [x] 9 Dec (174): Supliful compliance (order SPL1283385 on hold): FDA disclaimer now black bold on a white box on every label (bottles and tubs, one shared info panel); labels re-rendered; Supliful pack zip refreshed.
+- [x] 9 Dec (175): hidden product pages now redirect to /shop instead of a 404 (Google's 'site inaccessible' lists 404s on product URLs; covers stale Shopping items, old feeds, emails). phase1 48/48.
+
