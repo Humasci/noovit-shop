@@ -14,6 +14,7 @@ import { ProductCard } from '@/components/product/ProductCard';
 import { StackFolder } from '@/components/stacks/StackFolder';
 import { stackParts } from '@/lib/stacks';
 import { kitsForProduct } from '@/lib/test-pairings';
+import { kitsLive } from '@/lib/kits/config';
 import { findKit } from '@/lib/tests';
 import { ProductImage } from '@/components/product/ProductImage';
 import { Product } from '@/types';
@@ -98,7 +99,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const related = components.length ? [...components] : relatedByGoal(product, all);
   if (related.length < 4) related.push(...bestSellers(all).filter((p) => p.id !== product.id && p.status === 'active' && !related.includes(p)).slice(0, 4 - related.length));
   const bundles = all.filter((p) => p.status === 'active' && p.bundleItems?.some((b) => b.slug === product.slug));
-  const pairedKits = kitsForProduct(product.slug, product.bundleItems?.map((b) => b.slug)).map(findKit).filter((k) => k !== undefined).slice(0, 4);
+  const pairedKits = !kitsLive() ? [] : kitsForProduct(product.slug, product.bundleItems?.map((b) => b.slug)).map(findKit).filter((k) => k !== undefined).slice(0, 4);
   const goals = goalsForProduct(product.slug).map((g) => GOAL_PAGES.find((x) => x.goal === g)).filter((x) => x !== undefined).slice(0, 3);
   const guides = guidesForProduct(product.slug);
   const guide = guides[0] ?? null;

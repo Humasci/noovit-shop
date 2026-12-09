@@ -1,8 +1,12 @@
+import { ordersOpen } from '@/lib/launch';
 // At-home test kit sales switches (3 Dec 2026). Kits go on sale only when KITS_OPEN=true (after the lab partner is signed);
 // until then every kit page shows the waiting list. The Choose Health API is optional: without it, paid kit orders wait
 // in Admin → Fulfilment to be placed by hand in the partner's portal.
 
 export const kitsEnabled = () => process.env.KITS_OPEN === 'true';
+// Kits shown in the store (homepage, shop, product pages, menus) only when they can actually be bought (9 Dec): "coming soon"
+// teasers on Shopping landing pages read as an unfinished store to Google Merchant Center.
+export const kitsLive = () => kitsEnabled() && ordersOpen();
 
 // States the lab partner can't serve: Choose Health (4 Dec) ships finger-prick kits to 48 states, not NY or RI.
 // Override with KIT_EXCLUDED_STATES="NY,RI".

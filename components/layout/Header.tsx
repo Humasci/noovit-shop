@@ -46,7 +46,9 @@ const NAV: NavItem[] = [
 // `bestSellers`: shown only once real best sellers are flagged (17 Nov).
 export function Header({ trustBar, announcement, advisor = false, bestSellers = false }: { trustBar: string[]; announcement?: { text: string; href: string }; advisor?: boolean; bestSellers?: boolean }) {
   // Only goals with a product on sale (7 Dec): empty goal pages stay out of the menu.
-  const { liveGoals } = useStoreConfig();
+  const { liveGoals, kitsOpen } = useStoreConfig();
+  // At-Home Tests in the menu only while kits are on sale (9 Dec).
+  const navItems = NAV.filter((n) => kitsOpen || n.href !== '/at-home-tests');
   const goalLinks = liveGoals ? GOAL_LINKS.filter((l) => liveGoals.some((g) => l.href === `/goals/${g}`)) : GOAL_LINKS;
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -92,7 +94,7 @@ export function Header({ trustBar, announcement, advisor = false, bestSellers = 
           </Link>
           {/* Top-level items in caps (owner, 17 Nov); dropdown links stay in sentence case. */}
           <nav aria-label="Main" className="hidden items-center gap-7 whitespace-nowrap text-[13px] font-medium uppercase tracking-[0.06em] lg:flex">
-            {NAV.filter((n) => bestSellers || n.name !== 'Best Sellers').map((n) => {
+            {navItems.filter((n) => bestSellers || n.name !== 'Best Sellers').map((n) => {
               const tone = 'hover:text-[var(--color-accent)]';
               if (!n.children) return <Link key={n.href} href={n.href} className={tone}>{n.name}</Link>;
               return (
@@ -195,7 +197,7 @@ export function Header({ trustBar, announcement, advisor = false, bestSellers = 
                 <CrossIcon className="h-3.5 w-3.5" /> Ask Noovit AI
               </button>
             )}
-            {NAV.filter((n) => bestSellers || n.name !== 'Best Sellers').map((n) => (
+            {navItems.filter((n) => bestSellers || n.name !== 'Best Sellers').map((n) => (
               <div key={n.href}>
                 <Link href={n.href} onClick={() => setMenuOpen(false)}>
                   {n.name}

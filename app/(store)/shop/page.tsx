@@ -6,9 +6,12 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { pageLd } from '@/lib/structured-data';
 import { productPath } from '@/lib/urls';
 import { TEST_KITS, kitSummary } from '@/lib/tests';
+import { kitsLive } from '@/lib/kits/config';
 
 // At-home test kits (owner, 24 Nov: tests on the shop page too).
 const KITS = TEST_KITS.map(kitSummary);
+// Kits appear in the shop only while they can be bought (9 Dec).
+const shopKits = () => (kitsLive() ? KITS : []);
 
 export const metadata: Metadata = {
   title: "Magnesium, Lion's Mane & Creatine Supplements | Noovit",
@@ -28,7 +31,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
     <ShopBrowser
       key={initialType}
       products={products}
-      kits={KITS}
+      kits={shopKits()}
       initialType={initialType}
       collections={collections.map((c) => ({ slug: c.slug, title: c.title }))}
     />

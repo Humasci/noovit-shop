@@ -12,7 +12,7 @@ import { NewsletterPopup } from '@/components/marketing/NewsletterPopup';
 import { Advisor } from '@/components/advisor/Advisor';
 import { advisorEnabled } from '@/lib/advisor';
 import { ordersOpen } from '@/lib/launch';
-import { kitsEnabled } from '@/lib/kits/config';
+import { kitsEnabled, kitsLive } from '@/lib/kits/config';
 import { liveGoalSlugs } from '@/lib/goals';
 
 export default async function StoreLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -46,7 +46,7 @@ export default async function StoreLayout({ children }: Readonly<{ children: Rea
         bestSellers={flaggedBestSellers}
       />
       <main id="main" tabIndex={-1} className="min-h-screen outline-none">{children}</main>
-      <Footer liveGoals={config.liveGoals} />
+      <Footer liveGoals={config.liveGoals} kitsOpen={kitsLive()} />
       <CartDrawer suggestions={suggestions} catalog={products.filter((p) => p.status === 'active')} />
       <Analytics ids={{ gtm: settings.gtm_id, ga4: settings.ga4_id, meta: settings.meta_pixel_id, tiktok: settings.tiktok_pixel_id, bing: settings.bing_uet_id }} />
       <NewsletterPopup />

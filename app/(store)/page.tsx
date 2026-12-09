@@ -19,6 +19,7 @@ import { WOMEN_FEATURED } from '@/lib/women';
 import { MEN_FEATURED, MEN_LIVE, pickVersioned } from '@/lib/men';
 import { findKit, kitSummary } from '@/lib/tests';
 import { KitCard } from '@/components/tests/KitCard';
+import { kitsLive } from '@/lib/kits/config';
 import { productPath } from '@/lib/urls';
 import { organizationLd, websiteLd } from '@/lib/structured-data';
 
@@ -134,13 +135,13 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* At-home tests (owner, 20 Nov): coming soon, waitlist on each kit page. */}
+      {/* At-home tests (owner, 20 Nov): shown only once kits are on sale (9 Dec, Merchant Center: no "coming soon" teasers). */}
+      {kitsLive() && (
       <section className="section bg-[var(--color-soft)]">
         <div className="container px-6">
           <div className="mb-8 flex items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-navy)]/70">Coming soon</p>
-              <h2 className="mt-2 text-4xl md:text-5xl">At-home health tests</h2>
+              <h2 className="text-4xl md:text-5xl">At-home health tests</h2>
               <p className="mt-3 max-w-xl text-[var(--color-ink)]/80">Know your numbers, then choose what helps. Simple kits you collect at home, processed through our lab partner, Choose Health.</p>
             </div>
             <Link href="/at-home-tests" className="hidden items-center gap-1 text-sm font-semibold text-[var(--color-navy)] hover:underline sm:inline-flex">All tests <ArrowRight className="h-4 w-4" /></Link>
@@ -150,6 +151,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Men's Health (owner, 20 Nov): one homepage section per audience: Women, Men. */}
       {MEN_LIVE && men.length > 0 && (

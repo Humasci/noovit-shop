@@ -1,3 +1,4 @@
+import { kitsLive } from '@/lib/kits/config';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getStoreProducts } from '@/lib/catalog/server';
@@ -47,7 +48,7 @@ export async function HealthHub({ cfg }: { cfg: HubConfig }) {
       ...s,
       items: pickVersioned(products, s.products).filter((p) => forAudience(p, cfg.audience, products)),
       // Journal links only once the post is published (scheduled posts would 404).
-      guides: s.guides.filter((g) => !g.href.startsWith('/blog/') || live.has(g.href.slice(6))),
+      guides: s.guides.filter((g) => (!g.href.startsWith('/blog/') || live.has(g.href.slice(6))) && (kitsLive() || !g.href.startsWith('/at-home-tests'))),
     }))
     .filter((s) => s.items.length > 0);
 

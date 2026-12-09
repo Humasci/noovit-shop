@@ -81,8 +81,10 @@ export function SocialLinks({ className = '' }: { className?: string }) {
   );
 }
 
-export function Footer({ liveGoals }: { liveGoals?: string[] } = {}) {
-  const columns = COLUMNS.map((c) => (c.title === 'Shop by Goal' && liveGoals ? { ...c, links: c.links.filter((l) => liveGoals.some((g) => l.href === `/goals/${g}`)).slice(0, 6) } : c));
+export function Footer({ liveGoals, kitsOpen = true }: { liveGoals?: string[]; kitsOpen?: boolean } = {}) {
+  const columns = COLUMNS.map((c) => (c.title === 'Shop by Goal' && liveGoals ? { ...c, links: c.links.filter((l) => liveGoals.some((g) => l.href === `/goals/${g}`)).slice(0, 6) } : c))
+    // At-Home Tests link only while kits are on sale (9 Dec).
+    .map((c) => (kitsOpen ? c : { ...c, links: c.links.filter((l) => l.href !== '/at-home-tests') }));
   return (
     <footer className="bg-[var(--color-navy)] text-white">
       <div className="container grid gap-10 px-6 py-14 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
