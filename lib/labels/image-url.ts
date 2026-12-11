@@ -17,7 +17,12 @@ export const productImageSrc = (product: Product, variant: ImageVariant = 'front
 
 // Every gallery image in page order (front, fact images, label close-up, Supplement Facts), as absolute URLs for
 // structured data and product feeds. Uploaded photos replace the drawn front.
+// Which images a product shows (11 Dec): bundles show only their photoreal group shot. Their old drawn "duo" looked
+// fake, and a "Supplement Facts" panel for a bundle is invented (each bottle has its own facts on its own page).
+export const imageVariants = (product: Product): ImageVariant[] =>
+  product.bundleComponents?.length || product.bundleItems?.length ? ['front'] : ['front', ...galleryVariants(product), 'duo', 'facts'];
+
 export const productGalleryUrls = (product: Product, siteUrl: string) => {
-  const drawn = (['front', ...galleryVariants(product), 'duo', 'facts'] as ImageVariant[]).map((v) => `${siteUrl}${productImageSrc(product, v)}`);
+  const drawn = imageVariants(product).map((v) => `${siteUrl}${productImageSrc(product, v)}`);
   return product.images.length ? [...product.images, ...drawn.slice(1)] : drawn;
 };

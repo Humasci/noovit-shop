@@ -99,7 +99,7 @@ export default async function HomePage() {
                   <p className="font-display text-xl text-[var(--color-navy)] md:text-2xl">{t.label}</p>
                   <p className="mt-1 text-sm text-[var(--color-ink)]/70">{t.line}</p>
                   {/* The product's studio photo, on the same backdrop colour as the tile */}
-                  <ProductImage product={t.product!} sizes="(min-width: 1024px) 20vw, 45vw" className="mx-auto mt-1 aspect-square w-[80%] transition-transform duration-700 [mask-image:radial-gradient(closest-side,#000_72%,transparent)] group-hover:scale-[1.04]" />
+                  <ProductImage product={t.product!} sizes="(min-width: 1024px) 20vw, 45vw" className="mx-auto mt-1 aspect-square w-[80%] transition-transform duration-700 rounded-2xl group-hover:scale-[1.04]" />
                   <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-navy)]">{t.product!.name} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
                 </Link>
               ))}
@@ -122,7 +122,7 @@ export default async function HomePage() {
                 <div className="mt-6 grid grid-cols-3 gap-3">
                   {women.map((p) => (
                     <Link key={p.id} href={productPath(p.slug)} className="group text-center">
-                      <ProductImage product={p} sizes="(min-width: 768px) 12vw, 30vw" className="mx-auto aspect-square w-full [mask-image:radial-gradient(closest-side,#000_72%,transparent)] transition-transform duration-700 group-hover:scale-[1.04]" />
+                      <ProductImage product={p} sizes="(min-width: 768px) 12vw, 30vw" className="mx-auto aspect-square w-full rounded-2xl transition-transform duration-700 group-hover:scale-[1.04]" />
                       <span className="mt-1 block text-xs font-semibold text-[var(--color-navy)] md:text-sm">{p.name}</span>
                     </Link>
                   ))}
@@ -166,7 +166,7 @@ export default async function HomePage() {
                 <div className="mt-6 grid grid-cols-3 gap-3">
                   {men.map((p) => (
                     <Link key={p.id} href={productPath(p.slug)} className="group text-center">
-                      <ProductImage product={p} sizes="(min-width: 768px) 12vw, 30vw" className="mx-auto aspect-square w-full [mask-image:radial-gradient(closest-side,#000_72%,transparent)] transition-transform duration-700 group-hover:scale-[1.04]" />
+                      <ProductImage product={p} sizes="(min-width: 768px) 12vw, 30vw" className="mx-auto aspect-square w-full rounded-2xl transition-transform duration-700 group-hover:scale-[1.04]" />
                       <span className="mt-1 block text-xs font-semibold text-[var(--color-navy)] md:text-sm">{p.name}</span>
                     </Link>
                   ))}

@@ -12,7 +12,7 @@ import { useCart, cartFrequency } from '@/lib/store/cart';
 import { formatPrice } from '@/lib/utils/format';
 
 import { ProductImage, ImageVariant } from './ProductImage';
-import { galleryVariants } from '@/lib/labels/gallery-data';
+import { imageVariants } from '@/lib/labels/image-url';
 import { useStoreConfig } from '@/components/store/StoreConfig';
 import { ComingSoonNotify } from '@/components/product/ComingSoonNotify';
 
@@ -21,7 +21,7 @@ export function Gallery({ product }: { product: Product }) {
   const [active, setActive] = useState(0);
   const photos = product.images;
   // Front, then the core products' fact and dose-comparison images, then the label close-up and Supplement Facts.
-  const VARIANTS: ImageVariant[] = ['front', ...galleryVariants(product), 'duo', 'facts'];
+  const VARIANTS: ImageVariant[] = imageVariants(product);
   const count = photos.length || VARIANTS.length;
   const slide = (i: number, className: string, main = false) =>
     photos.length ? (

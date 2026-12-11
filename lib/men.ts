@@ -24,10 +24,10 @@ export const MEN_SECTIONS: WomenSection[] = [
     id: 'sleep-stress',
     title: 'Sleep, stress & recovery',
     intro: 'Magnesium glycinate in the evening and KSM-66® ashwagandha for busy days. Men need 400–420 mg of magnesium a day, and many get less from food.',
-    products: ['magnesium-for-men', 'ashwagandha', 'sleep-calm-stack'],
+    products: ['magnesium-complex', 'ashwagandha', 'sleep-calm-stack'],
     guides: [{ href: '/guides/magnesium-glycinate', label: 'Magnesium glycinate: benefits, dosage and timing' }, { href: '/guides/ashwagandha', label: 'Ashwagandha: what the research shows' }],
-    image: MEN_IMAGES.magnesium,
-    imageAlt: 'A man pouring capsules from a bottle of Noovit Magnesium for Men',
+    image: MEN_IMAGES.community, // was a Magnesium for Men photo (product not sold; owner, 11 Dec)
+    imageAlt: 'A man laughing as he laces his running shoes',
     portrait: true,
     facts: [
       { eyebrow: 'Magnesium', big: '275 mg', text: 'Elemental magnesium per serving, as gentle glycinate.', tone: 'dark' },
@@ -39,10 +39,10 @@ export const MEN_SECTIONS: WomenSection[] = [
     id: 'over-40',
     title: 'Over 40 and 50',
     intro: 'Muscle and strength decline faster with age. Creatine with strength training helps hold on to both, and magnesium and CoQ10 support normal muscle and energy.',
-    products: ['creatine-for-men', 'magnesium-for-men', 'coq10', 'turmeric-complex'],
+    products: ['creatine-for-men', 'magnesium-complex', 'coq10', 'turmeric-complex'],
     guides: [{ href: '/guides/creatine', label: 'Creatine after 40' }, { href: '/guides/coq10', label: 'CoQ10: what the research shows' }],
-    image: MEN_IMAGES.magnesiumJar,
-    imageAlt: 'A jar of Noovit Magnesium for Men in mid-air',
+    image: MEN_IMAGES.banner, // was the thrown Magnesium for Men jar (owner, 11 Dec: not ok)
+    imageAlt: 'A man doing dumbbell curls in a gym',
     portrait: true,
     facts: [
       { eyebrow: 'After 40', big: '40+', text: 'Muscle and strength fall faster, so training and protein matter more.', tone: 'dark' },
@@ -101,11 +101,9 @@ export const MEN_FEATURED = ['creatine-for-men', 'magnesium-for-men', 'lions-man
 export const MEN_GALLERY = [
   { src: MEN_IMAGES.creatine, alt: 'A man holding a tub of Noovit Creatine for Men' },
   { src: MEN_IMAGES.hub, alt: 'Men on rowing machines in a class' },
-  { src: MEN_IMAGES.magnesiumJar, alt: 'A jar of Noovit Magnesium for Men in mid-air' },
   { src: MEN_IMAGES.runners, alt: 'Two men running on a track' },
   { src: MEN_IMAGES.community, alt: 'A man laughing as he laces his running shoes' },
   { src: MEN_IMAGES.banner, alt: 'A man doing dumbbell curls in a gym' },
-  { src: MEN_IMAGES.magnesium, alt: 'A man pouring capsules from a bottle of Noovit Magnesium for Men' },
   { src: MEN_IMAGES.bike, alt: 'A man training on an indoor bike' },
   { src: MEN_IMAGES.run, alt: 'A man running through a city park' },
   { src: '/images/scenes/lions-mane.jpg', alt: "Noovit Lion's Mane on lion's mane mushrooms" },

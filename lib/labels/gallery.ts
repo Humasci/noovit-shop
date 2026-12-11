@@ -1,6 +1,6 @@
 import 'server-only';
 import { Product } from '@/types';
-import { bottle, shade, wordmark, wrap } from './svg';
+import { bottle, mosaicCross, shade, wordmark, wrap } from './svg';
 import { usesPhoto } from './photo';
 import { COMPARE, GalleryVariant, HIGHLIGHTS } from './gallery-data';
 
@@ -38,17 +38,10 @@ function bottleAt(p: Product, x: number, y: number, size: number, photo?: string
   return `<g transform="translate(${n(x + size / 2 - 200 * s)} ${n(y)}) scale(${n(s)})">${bottle(p, 'print', `g-${p.slug}`)}</g>`;
 }
 
-// A few square tiles falling from the top-right corner: the brand's mosaic, quietly.
+// The brand's five-tile mosaic cross in the top-right corner, in the product colour (owner, 11 Dec: a regular shape,
+// not scattered tiles; the cross is the only mosaic mark we use).
 function tiles(color: string) {
-  let seed = 7;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  const out: string[] = [];
-  for (let r = 0; r < 6; r++)
-    for (let c = 0; c < 9; c++) {
-      const w = (1 - r / 6) * (1 - c / 9);
-      if (rnd() < w * 1.3) out.push(`<rect x="${960 - c * 22}" y="${20 + r * 22}" width="16" height="16" rx="2" fill="${color}" opacity="${n(0.15 + 0.5 * w * rnd())}"/>`);
-    }
-  return out.join('');
+  return `<g opacity="0.55">${mosaicCross(880, 40, 80, color)}</g>`;
 }
 
 function highlights(p: Product, photo?: string) {

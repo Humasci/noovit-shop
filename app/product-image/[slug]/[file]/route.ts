@@ -4,7 +4,7 @@ import { studioGroupPng, BACKDROP } from '@/lib/labels/studio';
 import { BottleVariant } from '@/lib/labels/svg';
 import { renderBottlePng } from '@/lib/labels/png';
 import { GalleryVariant, galleryVariants } from '@/lib/labels/gallery-data';
-import { productImageSrc } from '@/lib/labels/image-url';
+import { imageVariants, productImageSrc } from '@/lib/labels/image-url';
 
 const VARIANTS: (BottleVariant | GalleryVariant)[] = ['front', 'duo', 'facts', 'highlights', 'compare'];
 
@@ -17,6 +17,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   const product = await getStoreProduct(slug);
   if (!product) return new Response('Not found', { status: 404 });
   if ((variant === 'highlights' || variant === 'compare') && !galleryVariants(product).includes(variant)) return new Response('Not found', { status: 404 });
+  // Images a product no longer shows (bundles' old drawn duo and invented facts panel, 11 Dec) send old links to its front.
+  if (!imageVariants(product).includes(variant)) return Response.redirect(new URL(productImageSrc(product, 'front'), _req.url), 308);
   // Only the current hash is rendered (21 Nov audit: random hashes would force a fresh render each time); old or
   // made-up hashes redirect to the current image.
   const current = productImageSrc(product, variant);
