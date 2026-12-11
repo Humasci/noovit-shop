@@ -6,7 +6,7 @@ import { Product } from '@/types';
 import { bottleSvg, BottleVariant } from './svg';
 import { usesPhoto } from './photo';
 import { studioPhotoPng } from './studio';
-import { gallerySvg } from './gallery';
+import { galleryBg, gallerySvg } from './gallery';
 import { GalleryVariant } from './gallery-data';
 
 const SIZE = 1000;
@@ -21,7 +21,7 @@ export async function renderBottlePng(product: Product, variant: BottleVariant |
   if (photo && (variant === 'front' || variant === 'duo')) return studioPhotoPng(product, SIZE, variant === 'duo' ? 'closeup' : 'front');
   const svg =
     variant === 'highlights' || variant === 'compare'
-      ? gallerySvg(product, variant, photo ? `data:image/png;base64,${(await studioPhotoPng(product, 800)).toString('base64')}` : undefined)
+      ? gallerySvg(product, variant, photo ? `data:image/png;base64,${(await studioPhotoPng(product, 800, 'front', galleryBg(product, variant))).toString('base64')}` : undefined)
       : bottleSvg(product, variant, { mode: 'print', backdrop });
   return Buffer.from(
     new Resvg(svg, {

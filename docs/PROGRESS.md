@@ -353,3 +353,5 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 9 Dec (177): Ash test menu read (Notion, rendered in a headless browser) and mapped to our kits.
 - [x] 9 Dec (178): no 'Coming soon' on the shopping pages: test-kit teasers (homepage, shop, product pages, menus, hub links) show only when kits are on sale (kitsLive). phase1 48/48, batch3 81/81, kits 53/54 (known cold-start flake on the add-on check).
 - [x] 11 Dec (179): image sweep (stacks: group shot only; CoQ10 'Cellular · Energy'; no circular fade; cross instead of scattered tiles; no Magnesium for Men photos on Men's Health; store loading = mosaic cross). phase1 48/48, phase2 60/60, batch3 81/81.
+- [x] 11 Dec (180): no round glow behind the bottle in the info and dose-comparison images (photo placed on each image's own background); cross dropped where the bottle sits.
+

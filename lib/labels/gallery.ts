@@ -27,11 +27,9 @@ const caps = (x: number, y: number, t: string, size: number, fill: string, ancho
 // The bottle, as its own nested image so it can be placed and scaled freely. `photo`: the studio shot (data URI).
 function bottleAt(p: Product, x: number, y: number, size: number, photo?: string) {
   if (usesPhoto(p) && photo) {
-    // The studio photo's grey backdrop fades out into the tint, so no box shows.
-    const id = `fade-${x}-${y}`;
-    return `<defs><radialGradient id="${id}g" cx="0.5" cy="0.5" r="0.5"><stop offset="0.88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-      <mask id="${id}" maskUnits="userSpaceOnUse" x="${x}" y="${y}" width="${size}" height="${size}"><rect x="${x}" y="${y}" width="${size}" height="${size}" fill="url(#${id}g)"/></mask></defs>
-      <g mask="url(#${id})"><image href="${photo}" x="${x}" y="${y}" width="${size}" height="${size}" style="mix-blend-mode:multiply"/></g>`;
+    // The studio shot is rendered on this image's own background colour (galleryBg), so only the bottle and its soft
+    // shadow show, with no round glow behind it (owner, 11 Dec: the circle "aura" is not ok).
+    return `<image href="${photo}" x="${x}" y="${y}" width="${size}" height="${size}"/>`;
   }
   // Drawn bottles and tubs: 400 × 460 drawing box centred on x = 200.
   const s = size / 460;
@@ -83,7 +81,6 @@ function compare(p: Product, photo?: string) {
   const typicalText = c.typical.low === c.typical.high ? `${c.typical.low} ${c.unit}` : `${c.typical.low}–${c.typical.high} ${c.unit}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
   <rect width="1000" height="1000" fill="${PAPER}"/>
-  ${tiles(p.color)}
   ${caps(X0, 130, 'Dose per serving', 20, dark)}
   ${wrap(c.heading, 560, 46, 0.55).slice(0, 2).map((l, i) => `<text x="68" y="${195 + i * 56}" font-size="46" font-weight="600" letter-spacing="-1" fill="${NAVY}" ${H}>${esc(l)}</text>`).join('')}
   ${bottleAt(p, 650, 90, 330, photo)}
@@ -93,6 +90,12 @@ function compare(p: Product, photo?: string) {
   ${wrap(c.footnote, 860, 18, 0.5).map((l, i) => `<text x="${X0}" y="${872 + i * 26}" font-size="18" fill="${INK}" ${B}>${esc(l)}</text>`).join('')}
   ${wordmark(70 + 3.46 * 26 / 2, 960, 26, 'print')}
 </svg>`;
+}
+
+// Background colour of each gallery image, so the studio photo can be placed straight onto it (bottle in true colours).
+export function galleryBg(p: Product, v: GalleryVariant): [number, number, number] {
+  const hex = v === 'highlights' ? tint(p.color, 0.14) : PAPER;
+  return (hex.match(/\w\w/g) ?? []).map((h) => parseInt(h, 16)) as [number, number, number];
 }
 
 export function gallerySvg(p: Product, v: GalleryVariant, photo?: string) {
