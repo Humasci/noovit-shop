@@ -357,3 +357,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 
 - [x] 12 Dec (181): full audit of 66 pages and 95 images: new bottles-only homepage hero, CoQ10 heart images out, unsold-product photos out, CBD-logo photo out, cross on share cards, alt text on community photos, line-ups re-rendered, hero line without tests until kits open; unused images deleted. All suites: 48/60/55/81/54 passed.
 
+- [x] 12 Dec (182): all sitemap URLs pinged to Bing (IndexNow, 200); non-Google feeds validated (15 rows each, no missing fields); setup guide docs/FEEDS_SETUP.md.
