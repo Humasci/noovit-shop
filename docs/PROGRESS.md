@@ -366,3 +366,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 
 - [x] 12 Dec (186): Meta pixel 1634952247909080 checked live: PageView + AddToCart arrive; ViewContent (and early TikTok/Lead events) were lost because pixels load a few seconds after the page. Events now queue until the pixel loads, then replay. phase1 48/48, phase2 60/60.
 
+- [x] 12 Dec (187): Microsoft Merchant Center store disapproved for the privacy policy: policy now names Noovit LLC in the first lines, lists Microsoft Advertising (UET) and Pinterest, links opt-outs (Microsoft, Google, Meta, aboutads.info); URLs in policies are clickable. Creatine $34 SQL written.

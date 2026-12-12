@@ -8,7 +8,14 @@ import { pageLd } from '@/lib/structured-data';
 // Drafts (21 Nov audit): written to match what the site actually does. Have a US lawyer review them before launch
 // (docs/hiring brief 02). `id` gives a section an anchor (e.g. /policies/privacy#choices).
 type Section = { h: string; p: string | string[]; id?: string };
+// Plain URLs in policy text become links (opt-out pages for ad partners).
+const linkify = (t: string) =>
+  t.split(/(https:\/\/[^\s,]+[^\s,.)])/).map((part, i) =>
+    i % 2 ? <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="underline">{part.replace(/^https:\/\//, '')}</a> : part
+  );
+
 const UPDATED = 'December 3, 2026';
+const PRIVACY_UPDATED = 'December 12, 2026'; // Microsoft Advertising named, company named up front (Microsoft Merchant Center review, 12 Dec)
 const POLICIES: Record<string, { title: string; intro?: string; sections: Section[] }> = {
   'delivery-returns': {
     title: 'Delivery & Returns',
@@ -25,7 +32,7 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
   },
   privacy: {
     title: 'Privacy Policy',
-    intro: `Last updated ${UPDATED}. This policy explains what personal information Noovit collects, why, who we share it with and the choices you have. It applies to noovit.com and our emails.`,
+    intro: `Last updated ${PRIVACY_UPDATED}. Noovit LLC (“Noovit”, “we”), a Wyoming limited liability company, runs noovit.com and is responsible for the personal information collected on it. This policy explains what we collect, why, who we share it with and how to opt out. It applies to noovit.com and our emails. Questions: hello@noovit.com.`,
     sections: [
       { h: 'What we collect', p: [
         'Information you give us: your name, email, shipping address and order details when you buy; your email when you join our list, a waitlist (including which at-home test you are interested in) or contact us; reviews you submit; your answers to the quiz; and questions you type into the AI advisor.',
@@ -36,10 +43,10 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
       { h: 'How we use it', p: 'To process and ship orders, manage subscriptions, provide support, send the emails you asked for (order updates, and marketing only if you opted in), improve the site, prevent fraud and meet legal obligations.' },
       { h: 'Who we share it with', p: [
         'Service providers who work for us: Stripe (payments), Supliful (manufacturing and shipping; receives your name and address), Choose Health and its affiliated clinicians and CLIA-certified labs (at-home test kits: receive the details above to ship your kit, review the order, run the test and give you your results under their own privacy policy and HIPAA), Supabase (database), Vercel (hosting), Resend (email delivery), Google (Tag Manager and Analytics; and Gemini, which answers AI advisor questions), and, if enabled, Klaviyo (email marketing).',
-        'Advertising partners (Meta, TikTok, Google) receive limited browsing information through cookies so we can measure and show ads, unless you opt out (below). Under some US state laws this counts as “sharing” or “selling” for targeted advertising.',
+        'Advertising partners (Google, Microsoft Advertising, Meta, TikTok and Pinterest) receive limited browsing information through cookies and similar technologies, such as pages viewed and products added to the cart, so we can measure our ads and show relevant ads, unless you opt out (below). Under some US state laws this counts as “sharing” or “selling” for targeted advertising.',
         'We may also disclose information to comply with the law, protect our rights, or as part of a business transfer.',
       ] },
-      { id: 'cookies', h: 'Cookies, analytics and ads', p: 'We use cookies to keep your cart, remember your choices, measure traffic and, unless you opt out, show relevant ads. Click “Decline” in the cookie banner or “Cookie preferences” in the footer to turn analytics and ad tags off on this browser. We honor the Global Privacy Control browser signal as an opt-out. No analytics or advertising tags run on our at-home test pages.' },
+      { id: 'cookies', h: 'Cookies, analytics and ads', p: 'We use cookies to keep your cart, remember your choices, measure traffic and, unless you opt out, show relevant ads. Click “Decline” in the cookie banner or “Cookie preferences” in the footer to turn analytics and ad tags off on this browser. We honor the Global Privacy Control browser signal as an opt-out. No analytics or advertising tags run on our at-home test pages. We use Microsoft Advertising’s Universal Event Tracking (UET) to see which ads lead to visits and purchases; Microsoft may use this information as described in its privacy statement (https://privacy.microsoft.com/privacystatement). You can also opt out of personalized ads from Microsoft at https://account.microsoft.com/privacy/ad-settings, from Google at https://adssettings.google.com, from Meta in your Facebook or Instagram ad preferences, and from many ad companies at https://optout.aboutads.info.' },
       { id: 'choices', h: 'Your privacy choices', p: [
         'Opt out of targeted advertising and the “sale” or “sharing” of personal information: use “Cookie preferences” in the footer, or turn on Global Privacy Control in your browser.',
         'Unsubscribe from marketing emails with the link in any email.',
@@ -129,7 +136,7 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
       {policy.sections.map((s) => (
         <section key={s.h} id={s.id} className="mt-8 scroll-mt-28">
           <h2 className="text-xl">{s.h}</h2>
-          {(Array.isArray(s.p) ? s.p : [s.p]).map((t) => <p key={t} className="mt-2 text-[var(--color-muted)]">{t}</p>)}
+          {(Array.isArray(s.p) ? s.p : [s.p]).map((t) => <p key={t} className="mt-2 text-[var(--color-muted)]">{linkify(t)}</p>)}
         </section>
       ))}
       <section className="mt-8">
