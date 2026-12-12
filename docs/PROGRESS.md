@@ -362,3 +362,5 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 
 - [x] 12 Dec (184): Pinterest website-claim meta tag on every page.
 
+- [x] 12 Dec (185): Meta feed checked against Meta's catalog template (all required columns present); added shipping (free, for the free-delivery overlay), age_group adult, gender for the For Her / For Men products, custom_label_2 price band.
+

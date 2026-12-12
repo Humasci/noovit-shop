@@ -209,10 +209,16 @@ ${entries}
 const csvCell = (v: string) => `"${v.replace(/"/g, '""')}"`;
 
 // Meta (Facebook/Instagram) and TikTok catalogs take the same columns; TikTok calls the id "sku_id".
+// Meta extras (12 Dec, checked against Meta's catalog template): free delivery shows the "free delivery" overlay in
+// ads; age_group adult (supplements are adult products); gender only where the product is made for one.
+const GENDER: Record<string, 'female' | 'male'> = { 'creatine-for-women': 'female', 'her-strength-stack': 'female', 'creatine-for-men': 'male', 'men-strength-stack': 'male' };
+
 export function catalogCsv(items: FeedItem[], idColumn: 'id' | 'sku_id') {
-  const head = [idColumn, 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link', 'additional_image_link', 'brand', 'google_product_category', 'product_type', 'custom_label_0', 'custom_label_1'];
+  const meta = idColumn === 'id';
+  const head = [idColumn, 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link', 'additional_image_link', 'brand', 'google_product_category', 'product_type', 'custom_label_0', 'custom_label_1', ...(meta ? ['custom_label_2', 'shipping', 'age_group', 'gender'] : [])];
   const rows = items.map((i) =>
-    [i.id, i.title, i.description, i.inStock ? 'in stock' : 'out of stock', 'new', i.price, i.link, i.image, i.extraImages.join(','), 'Noovit', i.category, i.productType, i.goal || 'other', i.forHer ? 'for-her' : 'all']
+    [i.id, i.title, i.description, i.inStock ? 'in stock' : 'out of stock', 'new', i.price, i.link, i.image, i.extraImages.join(','), 'Noovit', i.category, i.productType, i.goal || 'other', i.forHer ? 'for-her' : 'all',
+      ...(meta ? [i.priceBand ?? '', 'US::Free shipping:0.00 USD', 'adult', GENDER[i.id] ?? 'unisex'] : [])]
       .map(csvCell)
       .join(',')
   );
