@@ -12,6 +12,7 @@ export interface WomenSection {
   image?: string;
   imageAlt?: string;
   portrait?: boolean; // portrait photo: shown taller instead of cropped to 16:10
+  imagePosition?: string; // which part of the photo to keep when the tile crops it (Tailwind object-position class)
   image2?: { src: string; alt: string; position?: string }; // second photo beside the first (owner, 20 Nov)
   // Fact and benefit tiles in the section's bento grid (owner, 20 Nov: "products, images, facts"). Benefit claims carry *.
   facts?: { eyebrow: string; big?: string; text: string; tone?: 'dark' | 'light' | 'accent' }[];
@@ -23,6 +24,7 @@ export const WOMEN_SECTIONS: WomenSection[] = [
     image: WOMEN_IMAGES.strength,
     imageAlt: 'A smiling woman holding out a tub of Noovit Creatine for Her',
     portrait: true,
+    imagePosition: 'object-[center_68%]', // keep the whole tub label in the crop (owner, 12 Dec: the label was cut off)
     image2: { src: '/images/women/creatine-for-her-strength-anatomy.jpg', alt: 'A woman standing hands on hips, with her arm and shoulder muscles and brain shown as a translucent illustration', position: 'object-top' },
     title: 'Strength at every age',
     intro: 'Creatine is one of the most studied supplements there is, and research in women shows gains in strength alongside resistance training. It matters more with every decade.',

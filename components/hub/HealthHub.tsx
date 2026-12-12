@@ -172,7 +172,7 @@ function BentoSection({ s, index, hideForHer = false }: { s: WomenSection & { it
         <img src={src} alt={alt} loading="lazy" className={`absolute inset-0 h-full w-full object-cover ${pos}`} />
       </div>
     );
-    const pos1 = s.portrait ? 'object-[center_35%]' : 'object-center';
+    const pos1 = s.imagePosition ?? (s.portrait ? 'object-[center_35%]' : 'object-center');
     if (!s.image2) {
       tiles.push(photo('img', s.image, s.imageAlt ?? '', pos1, { col: `${c0} / span 2`, row: `1 / span ${rows}` }, true));
     } else if (rows === 2) {
