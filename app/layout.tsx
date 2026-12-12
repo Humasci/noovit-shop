@@ -18,7 +18,9 @@ const base: Metadata = {
 // On every page, including the pre-launch "Coming soon" page Google sees while the store is hidden.
 export async function generateMetadata(): Promise<Metadata> {
   const { google_site_verification } = await getSettings();
-  return google_site_verification ? { ...base, verification: { google: google_site_verification } } : base;
+  // Pinterest website claim (owner, 12 Dec): public by design, it sits in every page's HTML.
+  const other = { 'p:domain_verify': '76ee8ea6fdafe77093b9b686dec42bb3' };
+  return { ...base, verification: { ...(google_site_verification ? { google: google_site_verification } : {}), other } };
 }
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
