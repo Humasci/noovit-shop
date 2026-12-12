@@ -8,8 +8,16 @@ declare global {
     fbq?: Fn;
     ttq?: { track: Fn; page: Fn };
     uetq?: { push: Fn } | unknown[];
+    __noovitFbq?: unknown[][];
+    __noovitTtq?: unknown[][];
   }
 }
+
+// Meta and TikTok load a few seconds after the page (or on the first scroll/tap, components/analytics/Analytics.tsx),
+// so a product page's ViewContent used to fire before either pixel existed and was lost (12 Dec, checked live).
+// Calls made before a pixel loads wait here; the pixel's loader replays them right after it starts.
+const fb = (...args: unknown[]) => (window.fbq ? window.fbq(...args) : (window.__noovitFbq ??= []).push(args));
+const tt = (...args: unknown[]) => (window.ttq ? window.ttq.track(...args) : (window.__noovitTtq ??= []).push(args));
 
 export interface TrackItem {
   id: string;
@@ -52,7 +60,7 @@ export function track(e: TrackEvent) {
   });
 
   const meta = { view_item: 'ViewContent', add_to_cart: 'AddToCart', begin_checkout: 'InitiateCheckout', purchase: 'Purchase' }[e.name];
-  window.fbq?.('track', meta, { currency: 'USD', value, content_ids: ids, content_type: 'product' }, e.name === 'purchase' ? { eventID: e.transactionId } : undefined);
+  fb('track', meta, { currency: 'USD', value, content_ids: ids, content_type: 'product' }, e.name === 'purchase' ? { eventID: e.transactionId } : undefined);
 
   // Microsoft Ads (UET): standard ecommerce events; purchases carry revenue for conversion tracking.
   (window.uetq as { push: Fn } | undefined)?.push('event', e.name, {
@@ -63,7 +71,7 @@ export function track(e: TrackEvent) {
   });
 
   const tiktok = { view_item: 'ViewContent', add_to_cart: 'AddToCart', begin_checkout: 'InitiateCheckout', purchase: 'CompletePayment' }[e.name];
-  window.ttq?.track(tiktok, {
+  tt(tiktok, {
     currency: 'USD',
     value,
     contents: items.map((i) => ({ content_id: i.id, content_name: i.name, price: i.price, quantity: i.quantity ?? 1 })),
@@ -78,6 +86,6 @@ export function trackSignup(source: SignupSource) {
   if (!hasConsent()) return;
   window.dataLayer?.push({ event: 'generate_lead', lead_source: source });
   window.gtag?.('event', 'generate_lead', { lead_source: source });
-  window.fbq?.('track', 'Lead', { content_name: source });
-  window.ttq?.track('SubmitForm', { content_name: source });
+  fb('track', 'Lead', { content_name: source });
+  tt('SubmitForm', { content_name: source });
 }

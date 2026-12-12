@@ -364,3 +364,5 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 
 - [x] 12 Dec (185): Meta feed checked against Meta's catalog template (all required columns present); added shipping (free, for the free-delivery overlay), age_group adult, gender for the For Her / For Men products, custom_label_2 price band.
 
+- [x] 12 Dec (186): Meta pixel 1634952247909080 checked live: PageView + AddToCart arrive; ViewContent (and early TikTok/Lead events) were lost because pixels load a few seconds after the page. Events now queue until the pixel loads, then replay. phase1 48/48, phase2 60/60.
+
