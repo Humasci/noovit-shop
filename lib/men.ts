@@ -1,4 +1,4 @@
-import { MEN_IMAGES } from '@/data/content';
+import { IMAGES, MEN_IMAGES } from '@/data/content';
 import type { WomenSection } from '@/lib/women';
 
 // Men's Health hub (/mens-health, owner 20 Nov). Creatine for Men and Magnesium for Men (same formulas as the core
@@ -41,8 +41,8 @@ export const MEN_SECTIONS: WomenSection[] = [
     intro: 'Muscle and strength decline faster with age. Creatine with strength training helps hold on to both, and magnesium and CoQ10 support normal muscle and energy.',
     products: ['creatine-for-men', 'magnesium-complex', 'coq10', 'turmeric-complex'],
     guides: [{ href: '/guides/creatine', label: 'Creatine after 40' }, { href: '/guides/coq10', label: 'CoQ10: what the research shows' }],
-    image: MEN_IMAGES.banner, // was the thrown Magnesium for Men jar (owner, 11 Dec: not ok)
-    imageAlt: 'A man doing dumbbell curls in a gym',
+    image: IMAGES.run, // was the thrown Magnesium for Men jar (owner, 11 Dec), then a photo with a CBD logo on the shirt (12 Dec)
+    imageAlt: 'A man running in the rain',
     portrait: true,
     facts: [
       { eyebrow: 'After 40', big: '40+', text: 'Muscle and strength fall faster, so training and protein matter more.', tone: 'dark' },
@@ -103,10 +103,8 @@ export const MEN_GALLERY = [
   { src: MEN_IMAGES.hub, alt: 'Men on rowing machines in a class' },
   { src: MEN_IMAGES.runners, alt: 'Two men running on a track' },
   { src: MEN_IMAGES.community, alt: 'A man laughing as he laces his running shoes' },
-  { src: MEN_IMAGES.banner, alt: 'A man doing dumbbell curls in a gym' },
   { src: MEN_IMAGES.bike, alt: 'A man training on an indoor bike' },
   { src: MEN_IMAGES.run, alt: 'A man running through a city park' },
   { src: '/images/scenes/lions-mane.jpg', alt: "Noovit Lion's Mane on lion's mane mushrooms" },
   { src: '/images/scenes/magnesium.jpg', alt: 'Noovit Magnesium Sleep+ on capsules' },
-  { src: '/images/scenes/coq10.jpg', alt: 'Noovit CoQ10 on golden softgels' },
 ];

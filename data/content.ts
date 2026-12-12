@@ -62,14 +62,12 @@ export const WOMEN_IMAGES = {
   energy: '/images/women/womens-health-supplements.jpg',
 };
 
-// Men's Health (owner's photos, 20 Nov; file names are the owner's). The tub, jar and bottle in three of them carry our
+// Men's Health (owner's photos, 20 Nov; file names are the owner's). 12 Dec audit: Magnesium for Men photos (not sold)
+// and the dumbbell photo (CBD logo on the shirt) removed. The tub, jar and bottle in three of them carry our
 // Creatine for Men / Magnesium for Men labels (wrapped onto the photo; masters in design/men-2026-11/).
 export const MEN_IMAGES = {
   hub: '/images/men/best-supplements-for-men.jpg', // rowing class
-  banner: '/images/men/creatine-for-men.jpg', // dumbbell curl
   creatine: '/images/men/best-creatine-for-men.jpg', // holding Creatine for Men
-  magnesium: '/images/men/mens-supplements.jpg', // pouring Magnesium for Men
-  magnesiumJar: '/images/men/best-magnesium-glycinate-supplement-for-men.jpg', // Magnesium for Men in mid-air
   runners: '/images/men/mens-health-test-and-supplements.jpg', // two men running on a track
   bike: '/images/men/magnesium-glycinate-for-men-over-50.jpg', // indoor cycling
   run: '/images/men/noovit-mens-health.jpg', // city run

@@ -25,10 +25,14 @@ import { organizationLd, websiteLd } from '@/lib/structured-data';
 
 const HOME_TESTS = ['perimenopause-test', 'thyroid-test', 'cholesterol-test', 'cortisol-test'].map((s) => findKit(s)!).filter(Boolean).map(kitSummary);
 
+// Until kits are on sale, the default hero line doesn't promise at-home tests (12 Dec audit: nothing on the shopping
+// pages that isn't available today). A line written in Admin → Homepage is shown as written.
+const heroSub = (text: string) =>
+  !kitsLive() && text.startsWith('Evidence-led supplements and at-home health tests') ? 'Evidence-led supplements with every dose clearly labeled and every claim sourced.' : text;
+
 const SCENES = [
   { slug: 'lions-mane', src: '/images/scenes/lions-mane.jpg', alt: "Noovit Lion's Mane bottle on lion's mane mushrooms: 1,000 mg per serving, fruiting body and mycelium, vegan capsule" },
   { slug: 'magnesium-complex', src: '/images/scenes/magnesium.jpg', alt: 'Noovit Magnesium Sleep+ bottle on capsules: 275 mg magnesium, gentle glycinate form, three capsules' },
-  { slug: 'coq10', src: '/images/scenes/coq10.jpg', alt: 'Noovit CoQ10 bottle: 200 mg per serving, ubiquinone form, one a day' },
 ];
 
 // Shop by goal: one tile per core product, tinted in its label colour.
@@ -64,7 +68,7 @@ export default async function HomePage() {
           <div className="relative z-10 pt-14 md:py-24">
             {content.hero_badge && <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-navy)]/70">{brandify(content.hero_badge)}</p>}
             <h1 className="text-balance text-[2.55rem] leading-[1.04] text-[var(--color-navy)] md:text-[3.2rem] xl:text-[3.83rem]">{brandify(content.hero_headline)}</h1>
-            {content.hero_subheadline && <p className="mt-6 max-w-lg text-lg text-[var(--color-ink)]/80 md:text-xl">{brandify(content.hero_subheadline)}</p>}
+            {content.hero_subheadline && <p className="mt-6 max-w-lg text-lg text-[var(--color-ink)]/80 md:text-xl">{brandify(heroSub(content.hero_subheadline))}</p>}
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href={safeLink(content.hero_cta_link) || '/shop'} className="btn btn-primary">{content.hero_cta_label || 'Shop the range'}</Link>
               {ask ? <AskButton label="Ask our AI advisor" className="btn-outline bg-white/60" /> : <Link href="/quiz" className="btn btn-outline bg-white/60">Take the quiz</Link>}
@@ -80,7 +84,9 @@ export default async function HomePage() {
               line-up (/images/lineup-hero.png) is kept as the fallback. */}
           <Link href="/shop" aria-label="Shop supplements and at-home tests" className="block pb-10 md:py-14">
             {/* next/image: AVIF/WebP at the size the screen needs (PageSpeed, 27 Nov). New hero file = new file name. */}
-            <Image src="/images/hero-home-2026-11.jpg" alt="Noovit Magnesium Sleep+, Ashwagandha Calm+ and Lion's Mane bottles with the Iron & Nutrient Check and Thyroid Check test kits on a kitchen counter" width={1440} height={1116} sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" priority className="w-full rounded-3xl shadow-[0_20px_40px_-24px_rgba(20,33,61,0.35)]" />
+            {/* 12 Dec audit: the earlier hero photo showed test kits that aren't on sale (and an Iron & Nutrient Check
+                that doesn't exist yet); this one shows only products customers can buy today. */}
+            <Image src="/images/hero-bottles-2026-12.png" alt="Noovit Magnesium Sleep+, Lion's Mane and Ashwagandha Calm+ bottles" width={1500} height={1200} sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" priority className="w-full rounded-3xl shadow-[0_20px_40px_-24px_rgba(20,33,61,0.35)]" />
           </Link>
         </div>
       </section>
@@ -158,7 +164,7 @@ export default async function HomePage() {
         <section className="section">
           <div className="container px-6">
             <div className="grid overflow-hidden rounded-3xl bg-[var(--studio)] md:grid-cols-[1fr_1.1fr]">
-              <img src={MEN_IMAGES.banner} alt="A man doing dumbbell curls in a gym" className="h-64 w-full object-cover md:h-full" loading="lazy" />
+              <img src={MEN_IMAGES.hub} alt="Men on rowing machines in a class" className="h-64 w-full object-cover md:h-full" loading="lazy" />
               <div className="flex flex-col justify-center p-8 md:p-12">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-navy)]/70">Men&apos;s Health</p>
                 <h2 className="mt-3 text-balance text-3xl text-[var(--color-navy)] md:text-[2.6rem] md:leading-tight">Strength, focus and recovery, backed by evidence</h2>
@@ -211,7 +217,7 @@ export default async function HomePage() {
             </div>
             <Link href="/shop" className="hidden items-center gap-1 text-sm font-semibold text-[var(--color-navy)] hover:underline sm:inline-flex">Shop all <ArrowRight className="h-4 w-4" /></Link>
           </div>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className={`grid gap-4 ${SCENES.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
             {SCENES.map((sc) => (
               <Link key={sc.slug} href={productPath(sc.slug)} className="group overflow-hidden rounded-3xl">
                 <img src={sc.src} alt={sc.alt} loading="lazy" className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />

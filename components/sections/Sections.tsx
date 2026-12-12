@@ -134,6 +134,9 @@ export function FAQSection({ faqs, title = 'Frequently asked questions', showBut
   );
 }
 
+// Alt text for IMAGES.community, in the same order (12 Dec audit: they had none).
+const COMMUNITY_ALT = ['A woman training with dumbbells in a gym', 'A man running in the rain', 'A woman running along a frozen river', 'A man running on a track at sunset', 'A runner on a mountain road at dusk'];
+
 export function CommunitySection({
   images = IMAGES.community,
   handle = '@noovit',
@@ -150,7 +153,7 @@ export function CommunitySection({
         <div className="no-scrollbar -mx-6 flex snap-x gap-4 overflow-x-auto px-6">
           {images.map((src, i) => (
             <div key={i} className="aspect-square w-44 shrink-0 snap-start overflow-hidden rounded-2xl md:w-auto md:flex-1">
-              <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" />
+              <img src={src} alt={COMMUNITY_ALT[i] ?? 'People training outdoors and in the gym'} className="h-full w-full object-cover" loading="lazy" decoding="async" width={600} height={600} />
             </div>
           ))}
         </div>

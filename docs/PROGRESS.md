@@ -355,3 +355,5 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 11 Dec (179): image sweep (stacks: group shot only; CoQ10 'Cellular · Energy'; no circular fade; cross instead of scattered tiles; no Magnesium for Men photos on Men's Health; store loading = mosaic cross). phase1 48/48, phase2 60/60, batch3 81/81.
 - [x] 11 Dec (180): no round glow behind the bottle in the info and dose-comparison images (photo placed on each image's own background); cross dropped where the bottle sits.
 
+- [x] 12 Dec (181): full audit of 66 pages and 95 images: new bottles-only homepage hero, CoQ10 heart images out, unsold-product photos out, CBD-logo photo out, cross on share cards, alt text on community photos, line-ups re-rendered, hero line without tests until kits open; unused images deleted. All suites: 48/60/55/81/54 passed.
+
