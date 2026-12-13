@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Mail, Clock, RefreshCw } from 'lucide-react';
+import { Mail, Clock, RefreshCw, Phone } from 'lucide-react';
+import { SUPPORT_PHONE, SUPPORT_PHONE_TEL, LEGAL_NAME } from '@/lib/site';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { getSettings, supportEmail } from '@/lib/settings';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -34,6 +35,13 @@ export default async function ContactPage() {
             </div>
           </div>
           <div className="flex gap-4">
+            <Phone className="h-5 w-5 shrink-0 text-[var(--color-accent)]" />
+            <div>
+              <h2 className="text-base">Phone</h2>
+              <a href={`tel:${SUPPORT_PHONE_TEL}`} className="text-[var(--color-accent)] underline-offset-2 hover:underline">{SUPPORT_PHONE}</a>
+            </div>
+          </div>
+          <div className="flex gap-4">
             <Clock className="h-5 w-5 shrink-0 text-[var(--color-accent)]" />
             <div>
               <h2 className="text-base">Hours</h2>
@@ -49,7 +57,7 @@ export default async function ContactPage() {
               </p>
             </div>
           </div>
-          {settings.business_address && <p className="text-[var(--color-muted)]">{settings.business_address}</p>}
+          <p className="text-[var(--color-muted)]">{settings.business_address || `${LEGAL_NAME}, 30 N Gould St Ste R, Sheridan, WY 82801, US`}</p>
         </aside>
 
         <div className="rounded-3xl border border-[var(--color-line)] p-6 md:p-8">

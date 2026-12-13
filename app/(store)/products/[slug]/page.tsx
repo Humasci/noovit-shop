@@ -151,7 +151,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     // Every gallery image (front, fact images, label close-up, Supplement Facts).
     image: productGalleryUrls(product, SITE_URL),
     sku: product.slug,
-    mpn: product.slug,
+    // Same part number as the shopping feeds (NV-… SKU); bundles have none (12 Dec audit).
+    ...(product.supplierSku ? { mpn: product.supplierSku } : {}),
     category: 'Dietary supplements',
     brand: { '@type': 'Brand', name: 'Noovit' },
     offers: {
@@ -179,7 +180,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         applicableCountry: 'US',
         returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
         merchantReturnDays: 90,
-        returnMethod: 'https://schema.org/ReturnByMail',
+        // No returnMethod: the first-bottle guarantee refunds without sending the bottle back (12 Dec audit).
         returnFees: 'https://schema.org/FreeReturn',
       },
     },

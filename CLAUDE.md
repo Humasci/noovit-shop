@@ -119,7 +119,7 @@ Read this first. It is the standing context for any session working on this repo
 - **No unverified trust claims** (GMP, third-party tested, Made in USA wording) until Supliful provides proof (TODO).
 - US spelling on the site. Plain, short sentences.
 - **Guarantee (27 Nov):** "90-day first-bottle guarantee": refund on the first bottle of any product within 90 days of
-  delivery, opened or not, no return needed, once per product per customer; damaged/missing/wrong items replaced free.
+  delivery, opened or not, no return needed, once per product per customer; damaged/missing/wrong items replaced free; unopened bottles returnable within 30 days for a full refund with a free return label (owner, 12 Dec). Phone +1 (307) 368-1165 (Vapi line; `SUPPORT_PHONE` in `lib/site.ts`) on Contact, footer, policies and Organization data.
 - **Social (2–3 Dec):** playbook (Claude Doc "Noovit social media playbook") + "Social posts: week 1"; Search Atlas
   only schedules; captions from Claude, lifestyle images from Gemini with our real photo as reference, and any slide
   with doses or numbers from our own templates (Gemini wrote 276 mg / 800 mg on the homepage photo: always check labels).

@@ -6,7 +6,7 @@ import { GOAL_PAGES } from '@/lib/goals';
 import { CookiePreferencesLink } from '@/components/analytics/Analytics';
 import { Logo } from '@/components/layout/Logo';
 import { brandify } from '@/components/brand/Brand';
-import { LEGAL_NAME } from '@/lib/site';
+import { LEGAL_NAME, SUPPORT_PHONE, SUPPORT_PHONE_TEL } from '@/lib/site';
 
 const COLUMNS = [
   {
@@ -118,7 +118,7 @@ export function Footer({ liveGoals, kitsOpen = true }: { liveGoals?: string[]; k
               <Logo />
             </Link>
             <p>
-              © {new Date().getFullYear()} {LEGAL_NAME}. All rights reserved. · <CookiePreferencesLink />
+              © {new Date().getFullYear()} {LEGAL_NAME}, 30 N Gould St Ste R, Sheridan, WY 82801 · <a href="mailto:hello@noovit.com" className="hover:text-white">hello@noovit.com</a> · <a href={`tel:${SUPPORT_PHONE_TEL}`} className="hover:text-white">{SUPPORT_PHONE}</a> · <CookiePreferencesLink />
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2">

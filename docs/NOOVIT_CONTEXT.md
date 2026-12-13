@@ -10,7 +10,8 @@ so it writes and designs like Noovit. Internal details (accounts, keys, supplier
 - **Promise:** every dose clearly labeled; the evidence graded honestly (Moderate, Limited, Early, Insufficient), even
   when the answer is "not much"; test first, then choose.
 - **Offer:** free US shipping on every order, subscribe and save, 90-day first-bottle guarantee (refund on the first
-  bottle of any product within 90 days of delivery, opened or not). Orders ship in 2–5 business days, then 2–4 in transit.
+  bottle of any product within 90 days of delivery, opened or not); unopened bottles returnable within 30 days for a full
+  refund (free return label). Contact: hello@noovit.com, +1 (307) 368-1165. Orders ship in 2–5 business days, then 2–4 in transit.
 - **Audience:** US adults 25–55. Lead audience: women 35–55 (sleep, stress, energy, perimenopause, strength after 40).
   Also active adults into strength training, and curious skeptics who read labels.
 

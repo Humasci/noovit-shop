@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { LEGAL_NAME } from '@/lib/site';
+import { LEGAL_NAME, SUPPORT_PHONE, SUPPORT_PHONE_TEL } from '@/lib/site';
 import { getSettings, supportEmail } from '@/lib/settings';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { pageLd } from '@/lib/structured-data';
@@ -22,7 +22,10 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
     sections: [
       { h: 'Shipping', p: 'Free standard shipping on all US orders. Orders usually ship within 2–5 business days and arrive 2–4 business days after shipping (USPS). You get a tracking link by email as soon as your order ships. We ship to US addresses only.' },
       { h: '90-day first-bottle guarantee', p: "If the first bottle you try of any product isn't right for you, tell us within 90 days of delivery and we'll refund the price of that bottle, opened or not. No need to send it back. One refund per product per customer. Damaged, missing or wrong items are replaced free (see below)." },
+      { h: 'Unopened bottles', p: 'Changed your mind? Any unopened bottle can be returned within 30 days of delivery for a full refund of its price. Contact us first and we will email you a prepaid return label, so returns are free.' },
       { h: 'Damaged or missing items', p: 'Let us know within 14 days of delivery and we will send a replacement at no cost.' },
+      { id: 'how-to', h: 'How to ask for a refund or replacement', p: 'Email hello@noovit.com or call +1 (307) 368-1165 with your order number and what went wrong. We reply within one business day. Refunds go back to your original payment method, and banks usually show them within 5–10 business days.' },
+      { id: 'subscriptions', h: 'Subscriptions', p: 'Subscribe & save orders renew automatically at the interval and price you chose (every 30, 60 or 90 days) until you cancel. You can skip, change or cancel anytime online from My Account before your next billing date, with no fee. The 90-day first-bottle guarantee and the 30-day unopened-bottle returns apply to subscription orders too. Full terms: https://noovit.com/policies/terms' },
       { id: 'test-kits', h: 'At-home test kits', p: [
         'Test kits ship from our lab partner, Choose Health, with a prepaid envelope to return your sample. Kits can’t ship to New York or Rhode Island, and are for adults 18+ only.',
         'You can cancel for a full refund until your kit ships. Once a kit has shipped it can’t be returned, because it is a single-use medical collection kit. If your kit arrives damaged, or the lab can’t analyze your sample, contact us and we will arrange a replacement.',
@@ -103,7 +106,7 @@ const POLICIES: Record<string, { title: string; intro?: string; sections: Sectio
 };
 
 const POLICY_DESCRIPTIONS: Record<string, string> = {
-  'delivery-returns': 'Free standard shipping on all US orders, delivery times and tracking, damaged items, and our 90-day first-bottle guarantee.',
+  'delivery-returns': 'Free US shipping, delivery times and tracking, our 90-day first-bottle guarantee, 30-day returns on unopened bottles, and how to ask for a refund.',
   privacy: 'What personal data Noovit collects, who we share it with, cookies and ads, and your privacy choices and rights.',
   terms: 'The terms for using noovit.com: eligibility, how subscriptions renew and how to cancel, returns, liability and governing law.',
   'consumer-health-data': 'How Noovit collects, uses and shares consumer health data, and your rights under Washington, Nevada and similar laws.',
@@ -144,7 +147,7 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
         <p className="mt-2 text-[var(--color-muted)]">
           noovit.com is operated by {LEGAL_NAME}, a Wyoming limited liability company
           {settings.business_address ? `, ${settings.business_address.replace(/^Noovit LLC,?\s*/i, '')}` : ''}. Contact us at{' '}
-          <a href={`mailto:${email}`} className="underline">{email}</a>.
+          <a href={`mailto:${email}`} className="underline">{email}</a> or <a href={`tel:${SUPPORT_PHONE_TEL}`} className="underline">{SUPPORT_PHONE}</a>.
         </p>
       </section>
     </article>

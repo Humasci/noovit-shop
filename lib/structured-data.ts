@@ -1,6 +1,6 @@
 // Schema.org helpers shared by every page (JSON-LD via components/seo/JsonLd.tsx). Google reads breadcrumbs for the
 // path shown in results; CollectionPage + ItemList tell it which products/pages a hub lists.
-import { LEGAL_NAME, SITE_URL } from '@/lib/site';
+import { LEGAL_NAME, SITE_URL, SUPPORT_PHONE_TEL } from '@/lib/site';
 
 const abs = (path: string) => (path.startsWith('http') ? path : `${SITE_URL}${path === '/' ? '' : path}`);
 
@@ -15,6 +15,9 @@ export const organizationLd = {
   url: SITE_URL,
   logo: `${SITE_URL}/icon.svg`,
   address: { '@type': 'PostalAddress', streetAddress: '30 N Gould St Ste R', addressLocality: 'Sheridan', addressRegion: 'WY', postalCode: '82801', addressCountry: 'US' },
+  email: 'hello@noovit.com',
+  telephone: SUPPORT_PHONE_TEL,
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: 'hello@noovit.com', telephone: SUPPORT_PHONE_TEL, areaServed: 'US', availableLanguage: 'English' },
 };
 
 export const websiteLd = {

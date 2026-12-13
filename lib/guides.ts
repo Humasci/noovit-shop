@@ -167,6 +167,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'ashwagandha',
+    // Shown on product pages instead of the summary (12 Dec audit: no disease topics on a sales page).
+    productTeaser:
+      'Ashwagandha is an herb from Ayurvedic tradition, usually taken as a root or root-and-leaf extract. Our guide grades the human research, study by study, including what it doesn’t show, the doses used (240–600 mg of extract a day) and who should check with a doctor first.',
     ingredient: 'Ashwagandha',
     metaTitle: 'Ashwagandha: Benefits, Dosage, Side Effects & Safety',
     metaDescription:
@@ -554,6 +557,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'magnesium',
+    // Shown on product pages instead of the summary (12 Dec audit: no disease topics on a sales page).
+    productTeaser:
+      'Magnesium is an essential mineral that adults need at 310–420 mg a day, and about half of Americans get less than they need from food. Our guide grades the human research on magnesium, study by study, including what it doesn’t show, the forms and doses used, and who should check with a doctor first.',
     ingredient: 'Magnesium',
     metaTitle: 'Magnesium: Benefits, Forms, Dosage & Side Effects',
     metaDescription:
@@ -1513,6 +1519,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'lions-mane',
+    // Shown on product pages instead of the summary (12 Dec audit: no disease topics on a sales page).
+    productTeaser:
+      'Lion’s mane (Hericium erinaceus) is an edible mushroom that researchers are studying for focus and memory. Our guide grades the human research, study by study, including what it doesn’t show, the doses used and who should check with a doctor first.',
     ingredient: "Lion's mane",
     metaTitle: 'Lion’s Mane: Benefits, Dosage, Side Effects & Forms',
     metaDescription:
@@ -1872,6 +1881,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'turmeric',
+    // Shown on product pages instead of the summary (12 Dec audit: no disease topics on a sales page).
+    productTeaser:
+      'Turmeric is a yellow spice root, and curcumin is its best-known compound. Our guide grades the human research on turmeric and curcumin, study by study, including what it doesn’t show, the doses used, how absorption differs between forms, and who should check with a doctor first.',
     ingredient: 'Turmeric',
     metaTitle: 'Turmeric & Curcumin: Benefits, Dosage & Side Effects',
     metaDescription:

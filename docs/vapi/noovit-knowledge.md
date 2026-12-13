@@ -34,6 +34,7 @@ These are the only facts the assistant may use. If something is not here, the as
 ## General questions
 - Q: Why should I trust Noovit with my health? A: Every ingredient and amount is printed on the label, with no proprietary blends. Our guides grade the evidence honestly, including studies that found no effect. We publish quality documents on product pages as we receive them.
 - Q: Do you offer a money-back guarantee? A: If the first bottle you try of any product isn't right for you, tell us within 90 days of delivery and we'll refund it, opened or not. No need to send it back. One refund per product per customer. Damaged, missing or wrong items are replaced free.
+- Q: Can I return an unopened bottle? A: Yes. Any unopened bottle can be returned within 30 days of delivery for a full refund. Email hello@noovit.com with your order number and we'll send a prepaid return label.
 - Q: Where are your products made? A: By our contract manufacturing partner. We will list the facility certifications and batch test results on each product page as soon as we have the paperwork.
 - Q: When will my order ship? A: Orders usually ship within 2–5 business days, and delivery takes 2–4 business days after dispatch.
 - Q: How do I track my order? A: You will receive a tracking link by email as soon as your order ships.

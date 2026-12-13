@@ -90,7 +90,9 @@ export const toFeedItem = (p: Product): FeedItem => ({
   link: productUrl(p),
   image: productImageUrl(p),
   // Fact images, label close-up and Supplement Facts as extra images (Shopping shows them in the product panel).
-  extraImages: productGalleryUrls(p, SITE_URL).slice(1, 11),
+  // Extra images: label close-up and Supplement Facts only. The "In every serving" and dose-comparison graphics carry
+  // added text, which Google and Microsoft don't allow in product images (12 Dec audit); they stay on the site.
+  extraImages: productGalleryUrls(p, SITE_URL).slice(1, 11).filter((u) => !/\/(highlights|compare)-/.test(u)),
   // Google rejects a feed that says "in stock" while the page says "Coming soon": follow the coming-soon switch.
   inStock: p.status === 'active' && ordersOpen(),
   price: `${p.basePrice.toFixed(2)} USD`,
