@@ -90,8 +90,8 @@ out('design/brand/logo/noovit-mosaic-cross.png', render(svg(600, 600, mosaicCros
 // 2× images, shown at 132 px wide in emails.
 {
   const l = logo(100, NAVY, undefined, 0.04);
-  out('public/brand/noovit-logo-email.png', render(l.svg, 264));
-  out('public/brand/noovit-icon-email.png', render(iconSquare(256, '#ffffff', ORANGE, NAVY, 0.7), 128));
+  out('public/brand/noovit-logo-email-2026-12.png', render(l.svg, 264));
+  out('public/brand/noovit-icon-email-2026-12.png', render(iconSquare(256, '#ffffff', ORANGE, NAVY, 0.7), 128));
 }
 
 // ---------- social ----------

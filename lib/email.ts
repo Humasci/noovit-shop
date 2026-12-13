@@ -30,8 +30,8 @@ async function send(to: string, subject: string, html: string, headers?: Record<
 }
 
 // Email layout (24 Nov): the real logo as an image (Funnel Display can't load in email clients), navy rule, branded footer.
-// Logo: public/brand/noovit-logo-email.png (scripts/brand-kit.ts), 2× size shown at 132 × 33.
-const LOGO = `<a href="${SITE_URL}" style="text-decoration:none"><img src="${SITE_URL}/brand/noovit-logo-email.png" width="132" height="33" alt="noovit" style="display:block;border:0;outline:none;height:33px;width:132px"/></a>`;
+// Logo: public/brand/noovit-logo-email-2026-12.png (scripts/brand-kit.ts), 2× size shown at 132 × 33.
+const LOGO = `<a href="${SITE_URL}" style="text-decoration:none"><img src="${SITE_URL}/brand/noovit-logo-email-2026-12.png" width="132" height="33" alt="noovit" style="display:block;border:0;outline:none;height:33px;width:132px"/></a>`;
 const layout = (body: string) => `
 <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1f2937;line-height:1.55">
   <div style="padding:8px 0 14px;border-bottom:2px solid #14213d;margin-bottom:20px">${LOGO}</div>
