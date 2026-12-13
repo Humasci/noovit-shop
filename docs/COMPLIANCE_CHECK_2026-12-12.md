@@ -14,6 +14,7 @@ review request and after any change to policies, prices, images or product copy.
 | Terms of service | OK (/policies/terms). |
 | Subscription terms shown before sign-up, opt-in checkbox, easy cancellation, linked from the return policy | OK: required checkbox in the cart, renewal text on Stripe Checkout, cancel in My Account; now also a Subscriptions section in Delivery & Returns. |
 | Secure checkout, products buyable, no store gate, no "coming soon" on shopping pages | OK: Stripe Checkout; ORDERS_OPEN; kit teasers hidden until kits are on sale; hidden products redirect to /shop. |
+| **No country blocking or bot checkpoint in front of the site** (13 Dec: the real cause of both suspensions: a Vercel firewall rule allowing only US/UK/CA traffic returned 403 to Microsoft's and Google's reviewers abroad; also Vercel's automatic checkpoint). Keep: no geo rules, Bot Protection off, System Bypass 0.0.0.0/0 + ::/0 for noovit.com and www. Checks from a US server can't see geo blocks: ask a reviewer/support agent abroad. | Fixed 13 Dec (geo rule removed by owner). |
 | No broken links or error pages | OK: full crawl 12 Dec, 0 errors. |
 | No intrusive pop-ups on landing pages | OK: newsletter pop-up off on product pages. |
 
