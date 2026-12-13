@@ -2,6 +2,7 @@ import 'server-only';
 import { TEST_KITS } from '@/lib/tests';
 import { formatPrice } from '@/lib/utils/format';
 import { LEGAL_NAME, SITE_URL } from '@/lib/site';
+import { EMAIL_LOGO_CID, EMAIL_LOGO_PNG_BASE64 } from '@/lib/email-logo';
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
@@ -21,7 +22,11 @@ async function send(to: string, subject: string, html: string, headers?: Record<
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from, to, subject, html, ...(headers ? { headers } : {}), reply_to: reply }),
+    body: JSON.stringify({
+      from, to, subject, html, ...(headers ? { headers } : {}), reply_to: reply,
+      // The logo travels inside the email (lib/email-logo.ts), so it shows even when the site's images can't be fetched.
+      ...(html.includes(`cid:${EMAIL_LOGO_CID}`) ? { attachments: [{ filename: 'noovit-logo.png', content: EMAIL_LOGO_PNG_BASE64, content_id: EMAIL_LOGO_CID, content_type: 'image/png' }] } : {}),
+    }),
     signal: AbortSignal.timeout(8000),
   });
   // log the domain only, never the full address (21 Nov audit)
@@ -31,7 +36,7 @@ async function send(to: string, subject: string, html: string, headers?: Record<
 
 // Email layout (24 Nov): the real logo as an image (Funnel Display can't load in email clients), navy rule, branded footer.
 // Logo: public/brand/noovit-logo-email-2026-12.png (scripts/brand-kit.ts), 2× size shown at 132 × 33.
-const LOGO = `<a href="${SITE_URL}" style="text-decoration:none"><img src="${SITE_URL}/brand/noovit-logo-email-2026-12.png" width="132" height="33" alt="noovit" style="display:block;border:0;outline:none;height:33px;width:132px"/></a>`;
+const LOGO = `<a href="${SITE_URL}" style="text-decoration:none"><img src="cid:${EMAIL_LOGO_CID}" width="132" height="33" alt="noovit" style="display:block;border:0;outline:none;height:33px;width:132px"/></a>`;
 const layout = (body: string) => `
 <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1f2937;line-height:1.55">
   <div style="padding:8px 0 14px;border-bottom:2px solid #14213d;margin-bottom:20px">${LOGO}</div>

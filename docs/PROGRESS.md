@@ -370,3 +370,5 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 13 Dec (188): compliance pass vs Google/Microsoft/Meta/TikTok/Pinterest rules (docs/COMPLIANCE_CHECK_2026-12-12.md): phone +1 (307) 368-1165 on Contact, footer, policies, Organization data; returns policy adds 30-day unopened returns, how to ask, subscriptions; product-page research blurbs neutral (Mg, turmeric, ashwagandha, lion's mane); MPN = feed SKU; feeds drop text graphics. phase1 48/48, phase2 60/60.
 - [x] 13 Dec (189): Vercel bot checkpoint (403 challenge) found on some requests incl. Google crawler UAs; owner added firewall Bypass rules for crawler user agents and /feeds/; verified 200 for Googlebot, Storebot-Google, bingbot, facebookexternalhit and all feeds.
 - [x] 13 Dec (190): email/signature logo under a new file name (Gmail cached the checkpoint-blocked image); /brand/ to be added to the firewall bypass.
+- [x] 13 Dec (191): email logo embedded in every email as an inline attachment (cid:noovit-logo, lib/email-logo.ts), so Gmail shows it without fetching from noovit.com. phase1 48/48, phase2 60/60.
+
