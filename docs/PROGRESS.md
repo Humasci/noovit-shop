@@ -372,3 +372,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 13 Dec (190): email/signature logo under a new file name (Gmail cached the checkpoint-blocked image); /brand/ to be added to the firewall bypass.
 - [x] 13 Dec (191): email logo embedded in every email as an inline attachment (cid:noovit-logo, lib/email-logo.ts), so Gmail shows it without fetching from noovit.com. phase1 48/48, phase2 60/60.
 
+- [x] 13 Dec (192): Microsoft support confirmed the suspension cause: 403 (Vercel checkpoint) on the homepage. Re-checked 35 requests across 7 visitor types: all 200.
