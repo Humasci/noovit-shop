@@ -8,6 +8,7 @@ import { TrustSection } from '@/components/sections/Sections';
 import { PRODUCT_TYPES, PUBLIC_DIETARY_TAGS, asLowAs } from '@/data/products';
 import { DietaryTag, Product, ProductType } from '@/types';
 import { KitCard, type KitSummary } from '@/components/tests/KitCard';
+import { MosaicCross } from '@/components/brand/MosaicCross';
 
 export type TypeFilter = ProductType | 'all' | 'best-sellers' | 'tests';
 type Sort = 'featured' | 'az' | 'za' | 'low' | 'high';
@@ -95,8 +96,12 @@ export function ShopBrowser({
 
   return (
     <>
-      <section className="bg-[var(--color-soft)] py-14">
-        <div className="container px-6 text-center">
+      <section className="relative overflow-hidden bg-[var(--color-soft)] py-14">
+        {/* Brand accents (owner, 14 Dec): two soft orange mosaic crosses framing the heading. */}
+        <MosaicCross size={64} className="left-[6%] top-8 opacity-40 max-md:hidden" />
+        <MosaicCross size={96} className="bottom-6 right-[6%] opacity-25 max-md:hidden" />
+        <MosaicCross size={36} className="right-5 top-5 opacity-35 md:hidden" />
+        <div className="container relative px-6 text-center">
           <h1 className="mx-auto max-w-3xl text-balance text-3xl md:text-5xl">Clean, science-driven nutrition for every body.</h1>
           <p className="mt-4 text-[var(--color-muted)]">Every dose clearly labeled · No proprietary blends · Free US shipping</p>
           {collections.length > 0 && (
