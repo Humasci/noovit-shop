@@ -6,6 +6,7 @@ import { ContactForm } from '@/components/contact/ContactForm';
 import { getSettings, supportEmail } from '@/lib/settings';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { pageLd } from '@/lib/structured-data';
+import { HeaderCorners } from '@/components/brand/MosaicCorner';
 
 export const metadata: Metadata = {
   title: 'Contact Us: Customer Support | Noovit',
@@ -18,8 +19,9 @@ export default async function ContactPage() {
   return (
     <>
       <JsonLd data={pageLd({ path: '/contact', name: 'Contact Noovit', type: 'ContactPage', crumbs: [['Contact', '/contact']] })} />
-      <section className="bg-[var(--color-soft)] py-16">
-        <div className="container px-6">
+      <section className="relative overflow-hidden bg-[var(--color-soft)] py-16">
+        <HeaderCorners />
+        <div className="container relative px-6">
           <h1 className="text-4xl md:text-5xl">Get in touch</h1>
           <p className="mt-3 max-w-2xl text-[var(--color-muted)]">Questions about an order, a subscription or a product? We reply within one business day.</p>
         </div>

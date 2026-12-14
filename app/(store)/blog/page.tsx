@@ -5,6 +5,7 @@ import { postDate } from '@/components/blog/Article';
 import { SiteImage } from '@/components/ui/SiteImage';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { pageLd } from '@/lib/structured-data';
+import { HeaderCorners } from '@/components/brand/MosaicCorner';
 
 export async function generateMetadata(): Promise<Metadata> {
   const posts = await getPublishedPosts();
@@ -22,7 +23,8 @@ export default async function BlogIndex() {
   return (
     <>
       <JsonLd data={pageLd({ path: '/blog', name: 'Noovit Journal', crumbs: [['Journal', '/blog']], items: posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` })) })} />
-      <section className="bg-[var(--color-soft)] py-16 text-center">
+      <section className="relative overflow-hidden bg-[var(--color-soft)] py-16 text-center">
+        <HeaderCorners />
         <div className="container px-6">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]">Noovit Journal</p>
           <h1 className="mt-3 text-4xl md:text-5xl">Guides for feeling your best</h1>

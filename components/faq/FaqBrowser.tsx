@@ -6,6 +6,7 @@ import { Search, Clock } from 'lucide-react';
 import { Product } from '@/types';
 import { GENERAL_FAQS } from '@/data/content';
 import { FAQSection } from '@/components/sections/Sections';
+import { HeaderCorners } from '@/components/brand/MosaicCorner';
 
 export function FaqBrowser({ products }: { products: Product[] }) {
   const [query, setQuery] = useState('');
@@ -14,7 +15,8 @@ export function FaqBrowser({ products }: { products: Product[] }) {
 
   return (
     <>
-      <section className="bg-[var(--color-soft)] py-16 text-center">
+      <section className="relative overflow-hidden bg-[var(--color-soft)] py-16 text-center">
+        <HeaderCorners />
         <div className="container px-6">
           <h1 className="text-4xl md:text-5xl">Frequently Asked Questions</h1>
           <p className="mt-4 text-[var(--color-muted)]">

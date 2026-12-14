@@ -9,6 +9,7 @@ import { TrustSection } from '@/components/sections/Sections';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { pageLd } from '@/lib/structured-data';
 import { productPath } from '@/lib/urls';
+import { HeaderCorners } from '@/components/brand/MosaicCorner';
 
 export function generateStaticParams() {
   return GOAL_PAGES.map((g) => ({ slug: g.slug }));
@@ -32,8 +33,9 @@ export default async function GoalPage({ params }: { params: Promise<{ slug: str
   return (
     <>
       <JsonLd data={pageLd({ path: `/goals/${goal.slug}`, name: goal.title, description: goal.seoDescription, crumbs: [['Shop', '/shop'], [goal.name, `/goals/${goal.slug}`]], items: items.map((p) => ({ name: p.name, path: productPath(p.slug) })) })} />
-      <section className="bg-[var(--color-soft)]">
-        <div className="container px-6 py-14 md:py-20">
+      <section className="relative overflow-hidden bg-[var(--color-soft)]">
+        <HeaderCorners />
+        <div className="container relative px-6 py-14 md:py-20">
           <nav className="mb-4 text-xs text-[var(--color-muted)]">
             <Link href="/">Home</Link> / <Link href="/shop">Shop</Link> / <span className="text-[var(--color-ink)]">{goal.name}</span>
           </nav>

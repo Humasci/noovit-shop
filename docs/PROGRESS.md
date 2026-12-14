@@ -378,3 +378,5 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 
 - [x] 14 Dec (195): shop hero accents changed to the orange corner mosaic (top corners, mirrored on the left; one on phones) instead of crosses (owner).
 
+- [x] 14 Dec (196): orange corner mosaics (HeaderCorners) on every shaded page header: shop, Journal, Reviews, Contact, FAQ, Supplement guides, Shop-by-goal pages.
+
