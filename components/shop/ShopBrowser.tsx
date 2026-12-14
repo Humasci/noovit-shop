@@ -8,7 +8,7 @@ import { TrustSection } from '@/components/sections/Sections';
 import { PRODUCT_TYPES, PUBLIC_DIETARY_TAGS, asLowAs } from '@/data/products';
 import { DietaryTag, Product, ProductType } from '@/types';
 import { KitCard, type KitSummary } from '@/components/tests/KitCard';
-import { MosaicCross } from '@/components/brand/MosaicCross';
+import { MosaicCorner } from '@/components/brand/MosaicCorner';
 
 export type TypeFilter = ProductType | 'all' | 'best-sellers' | 'tests';
 type Sort = 'featured' | 'az' | 'za' | 'low' | 'high';
@@ -97,10 +97,10 @@ export function ShopBrowser({
   return (
     <>
       <section className="relative overflow-hidden bg-[var(--color-soft)] py-14">
-        {/* Brand accents (owner, 14 Dec): two soft orange mosaic crosses framing the heading. */}
-        <MosaicCross size={64} className="left-[6%] top-8 opacity-40 max-md:hidden" />
-        <MosaicCross size={96} className="bottom-6 right-[6%] opacity-25 max-md:hidden" />
-        <MosaicCross size={36} className="right-5 top-5 opacity-35 md:hidden" />
+        {/* Brand accents (owner, 14 Dec): the orange corner mosaic in the top corners, mirrored on the left. */}
+        <MosaicCorner color="var(--color-orange)" tile={18} gap={5} inset={24} className="opacity-70 max-md:hidden" />
+        <MosaicCorner color="var(--color-orange)" tile={18} gap={5} inset={24} className="!right-auto left-[24px] -scale-x-100 opacity-70 max-md:hidden" />
+        <MosaicCorner color="var(--color-orange)" tile={9} gap={3} inset={12} className="opacity-70 md:hidden" />
         <div className="container relative px-6 text-center">
           <h1 className="mx-auto max-w-3xl text-balance text-3xl md:text-5xl">Clean, science-driven nutrition for every body.</h1>
           <p className="mt-4 text-[var(--color-muted)]">Every dose clearly labeled · No proprietary blends · Free US shipping</p>

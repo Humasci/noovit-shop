@@ -376,3 +376,5 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 13 Dec (193): real cause of the Google and Microsoft suspensions found: a Vercel firewall rule allowing only US/UK/CA traffic (403 for reviewers abroad); removed by owner. Compliance checklist updated (no geo blocking; US-based checks can't detect it).
 - [x] 14 Dec (194): shop hero framed by two soft orange mosaic crosses (MosaicCross component; one small cross on phones).
 
+- [x] 14 Dec (195): shop hero accents changed to the orange corner mosaic (top corners, mirrored on the left; one on phones) instead of crosses (owner).
+
