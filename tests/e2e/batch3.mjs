@@ -322,7 +322,7 @@ check('review and subscriber deleted', rev.length === 0 && sb.length === 0, { re
   const log = readFileSync(`${dir}next.log`, 'utf8');
   check('now open: sent, with a count', /\d+ "now open" emails? sent/.test(msg), msg);
   check('now open: one email listing both products', log.includes('to=wait1@test.com subject="What you asked about is now available"') && (log.match(/to=wait1@test\.com subject=/g) ?? []).length === 1);
-  check('now open: general launch email for people who picked nothing', log.includes('to=wait2@test.com subject="Noovit is open"'));
+  check('now open: general launch email for people who picked nothing', log.includes("to=wait2@test.com subject=\"We're open: every dose clearly labeled\"") && log.includes('The range') && log.includes('$32.00'));
   check('now open: unsubscribed skipped', !log.includes('to=gone@test.com'));
   const w1 = await rest('notify_requests?email=eq.wait1@test.com&select=kind,slug,notified_at');
   check('now open: products marked, kit still waiting', w1.filter((r) => r.kind === 'product').every((r) => r.notified_at) && w1.find((r) => r.kind === 'kit')?.notified_at === null, w1);

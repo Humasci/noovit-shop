@@ -227,20 +227,50 @@ export function sendProgramEmail(to: string, subject: string, bodyHtml: string, 
 // Phone agent (Vapi) call report to the support inbox (app/api/vapi/webhook): summary, caller number, transcript.
 // "Now open" notice for the Notify me list (lib/marketing/launch.ts): the products this person asked about, with links.
 // Without items it's the general "Noovit is open" email for the launch list.
-export function sendOpenNotice(to: string, items: { name: string; url: string }[], f: MarketingFooter) {
-  const list = items.map((i) => `<li style="margin:6px 0"><a href="${esc(i.url)}" style="color:#14213d;font-weight:bold">${esc(i.name)}</a></li>`).join('');
-  return send(
-    to,
-    items.length === 1 ? `${items[0].name} is now available` : items.length ? 'What you asked about is now available' : 'Noovit is open',
-    marketingLayout(
-      `<h1 style="font-size:20px">${items.length ? "It's here." : 'We\'re open.'}</h1>
-      ${items.length ? `<p>You asked us to tell you when ${items.length === 1 ? 'this was' : 'these were'} ready to order:</p><ul style="padding-left:18px">${list}</ul>` : '<p>Thanks for waiting. Noovit is now taking orders: evidence-led supplements with every dose clearly labeled.</p>'}
+export interface RangeItem { name: string; spec: string; price: string; url: string }
+
+// The "we're open" email (26 Nov; fuller launch version 14 Dec, owner: "prepare the launch email for the waitlist").
+// People who asked about specific products get those listed; everyone else gets the range with dose and live price.
+// Facts only (dose, size, price): no benefit claims, so no FDA disclaimer is needed.
+export function openNoticeEmail(items: { name: string; url: string }[], range: RangeItem[], f: MarketingFooter) {
+  const link = (u: string) => `${u}${u.includes('?') ? '&' : '?'}utm_source=email&utm_medium=launch&utm_campaign=we-are-open`;
+  const list = items.map((i) => `<li style="margin:6px 0"><a href="${esc(link(i.url))}" style="color:#14213d;font-weight:bold">${esc(i.name)}</a></li>`).join('');
+  const rangeRows = range
+    .map(
+      (r) => `<tr>
+        <td style="padding:10px 0;border-bottom:1px solid #e5e7eb"><a href="${esc(link(r.url))}" style="color:#14213d;font-weight:bold;text-decoration:none">${esc(r.name)}</a><br/><span style="font-size:13px;color:#6b7280">${esc(r.spec)}</span></td>
+        <td style="padding:10px 0;border-bottom:1px solid #e5e7eb;text-align:right;white-space:nowrap;font-weight:bold">${esc(r.price)}</td>
+      </tr>`
+    )
+    .join('');
+  const button = (href: string, label: string) =>
+    `<a href="${esc(link(href))}" style="display:inline-block;background:#14213d;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:bold">${label}</a>`;
+  const subject = items.length === 1 ? `${items[0].name} is now available` : items.length ? 'What you asked about is now available' : "We're open: every dose clearly labeled";
+  const body = items.length
+    ? `<h1 style="font-size:22px;margin:0 0 12px">It's here.</h1>
+      <p>You asked us to tell you when ${items.length === 1 ? 'this was' : 'these were'} ready to order:</p>
+      <ul style="padding-left:18px">${list}</ul>
       <p>Free US shipping on every order, subscribe and save, and a 90-day first-bottle guarantee.</p>
-      <p><a href="${SITE_URL}${items.length ? '/account' : '/shop'}" style="display:inline-block;background:#14213d;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:bold">${items.length ? 'See your list' : 'Visit the shop'}</a></p>`,
-      f
-    ),
-    unsubscribeHeaders(f)
-  );
+      <p style="margin:20px 0">${button(`${SITE_URL}/shop`, 'Shop now')}</p>`
+    : `<h1 style="font-size:24px;margin:0 0 12px">We're open.</h1>
+      <p>Thank you for waiting with us. Noovit is now taking orders: evidence-led supplements with the dose of every ingredient printed clearly on the label, and no proprietary blends.</p>
+      <p style="margin:20px 0">${button(`${SITE_URL}/shop`, 'Visit the shop')}</p>
+      <img src="${SITE_URL}/images/lineup-email-2026-12.jpg" width="560" alt="Noovit Magnesium Sleep+, Ashwagandha Calm+, Lion's Mane, CoQ10 and Turmeric Complex bottles" style="display:block;width:100%;max-width:560px;height:auto;border-radius:12px;margin:8px 0 20px"/>
+      ${rangeRows ? `<h2 style="font-size:17px;margin:0 0 4px">The range</h2>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:15px">${rangeRows}</table>` : ''}
+      <div style="margin:24px 0;padding:16px 18px;background:#f5f3ef;border-radius:12px;font-size:14px">
+        <p style="margin:0 0 6px"><b>Free US shipping</b> on every order.</p>
+        <p style="margin:0 0 6px"><b>Subscribe and save</b> $5 a bottle, delivered every 30, 60 or 90 days. Skip or cancel anytime online.</p>
+        <p style="margin:0"><b>90-day first-bottle guarantee:</b> if the first bottle of any product isn't right for you, we refund it, opened or not.</p>
+      </div>
+      <p>Not sure where to start? <a href="${esc(link(`${SITE_URL}/quiz`))}" style="color:#14213d;font-weight:bold">Take the 2-minute quiz</a> and we'll suggest up to three products for your goals, diet and routine.</p>
+      <p>And if you have a question, just reply to this email. A real person reads every one.</p>`;
+  return { subject, html: marketingLayout(body, f) };
+}
+
+export function sendOpenNotice(to: string, items: { name: string; url: string }[], f: MarketingFooter, range: RangeItem[] = []) {
+  const { subject, html } = openNoticeEmail(items, range, f);
+  return send(to, subject, html, unsubscribeHeaders(f));
 }
 
 export function sendCallReport(to: string, c: { caller: string; summary: string; transcript: string; endedReason: string; minutes: string }) {

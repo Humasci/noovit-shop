@@ -382,3 +382,5 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 
 - [x] 14 Dec (197): shaded header band + corner mosaics on Stacks and all policy pages.
 
+- [x] 14 Dec (198): launch email rewritten: bottle banner, the range with dose and live price, perks, quiz link, reply invitation; facts only; UTM-tagged links. batch3 81/81.
+

@@ -2,7 +2,9 @@ import 'server-only';
 import { db } from '@/lib/db/server';
 import { getCatalog } from '@/lib/catalog/server';
 import { ordersOpen } from '@/lib/launch';
-import { sendOpenNotice } from '@/lib/email';
+import { sendOpenNotice, type RangeItem } from '@/lib/email';
+import { productSpec } from '@/lib/seo';
+import { formatPrice } from '@/lib/utils/format';
 import { marketingFooter } from './subscribers';
 import { productUrl } from '@/lib/site';
 
@@ -37,8 +39,13 @@ async function plan() {
   const asked = new Set((everAsked ?? []).map((r) => r.email as string));
   const { data: launchList } = await db().from('subscribers').select('email').eq('source', 'launch-waitlist').eq('status', 'subscribed').limit(20000);
   const general = (launchList ?? []).map((s) => s.email as string).filter((e) => !asked.has(e));
-  return { byEmail, general };
+  // The range shown in the general launch email: the core products that are on sale, in this order, with live prices.
+  const range: RangeItem[] = LAUNCH_RANGE.map((s) => live.get(s)).filter((p) => p !== undefined)
+    .map((p) => ({ name: p.name, spec: productSpec(p), price: formatPrice(p.basePrice), url: productUrl(p) }));
+  return { byEmail, general, range };
 }
+
+export const LAUNCH_RANGE = ['magnesium-complex', 'ashwagandha', 'lions-mane', 'creatine', 'creatine-for-women', 'coq10', 'turmeric-complex'];
 
 export async function openNoticePlan(): Promise<OpenNoticePlan | null> {
   try {
@@ -52,7 +59,7 @@ export async function openNoticePlan(): Promise<OpenNoticePlan | null> {
 // Sends up to one batch; returns how many went out and how many are left for the next press.
 export async function sendOpenNotices(): Promise<{ sent: number; left: number }> {
   if (!ordersOpen()) throw new Error('Orders are not open yet.');
-  const { byEmail, general } = await plan();
+  const { byEmail, general, range } = await plan();
   let sent = 0;
   for (const [email, e] of byEmail) {
     if (sent >= BATCH) break;
@@ -65,7 +72,7 @@ export async function sendOpenNotices(): Promise<{ sent: number; left: number }>
   }
   for (const email of general) {
     if (sent >= BATCH) break;
-    if (await sendOpenNotice(email, [], await marketingFooter(email)).catch(() => false)) {
+    if (await sendOpenNotice(email, [], await marketingFooter(email), range).catch(() => false)) {
       await db().from('subscribers').update({ source: 'newsletter' }).eq('email', email).eq('source', 'launch-waitlist');
       sent++;
       await pause(550);
