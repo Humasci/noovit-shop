@@ -4,6 +4,7 @@ import { LEGAL_NAME, SUPPORT_PHONE, SUPPORT_PHONE_TEL } from '@/lib/site';
 import { getSettings, supportEmail } from '@/lib/settings';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { pageLd } from '@/lib/structured-data';
+import { HeaderCorners } from '@/components/brand/MosaicCorner';
 
 // Drafts (21 Nov audit): written to match what the site actually does. Have a US lawyer review them before launch
 // (docs/hiring brief 02). `id` gives a section an anchor (e.g. /policies/privacy#choices).
@@ -133,9 +134,14 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
   return (
     <>
     <JsonLd data={pageLd({ path: `/policies/${slug}`, name: policy.title, crumbs: [[policy.title, `/policies/${slug}`]] })} />
-    <article className="container max-w-3xl px-6 py-16">
-      <h1 className="text-4xl">{policy.title}</h1>
-      {policy.intro && <p className="mt-4 text-[var(--color-muted)]">{policy.intro}</p>}
+    <section className="relative overflow-hidden bg-[var(--color-soft)]">
+      <HeaderCorners />
+      <div className="container relative max-w-3xl px-6 py-14 md:py-16">
+        <h1 className="text-4xl md:text-5xl">{policy.title}</h1>
+        {policy.intro && <p className="mt-4 text-[var(--color-muted)]">{policy.intro}</p>}
+      </div>
+    </section>
+    <article className="container max-w-3xl px-6 pb-16 pt-4">
       {policy.sections.map((s) => (
         <section key={s.h} id={s.id} className="mt-8 scroll-mt-28">
           <h2 className="text-xl">{s.h}</h2>
