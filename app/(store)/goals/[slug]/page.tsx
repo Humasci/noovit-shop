@@ -34,7 +34,7 @@ export default async function GoalPage({ params }: { params: Promise<{ slug: str
     <>
       <JsonLd data={pageLd({ path: `/goals/${goal.slug}`, name: goal.title, description: goal.seoDescription, crumbs: [['Shop', '/shop'], [goal.name, `/goals/${goal.slug}`]], items: items.map((p) => ({ name: p.name, path: productPath(p.slug) })) })} />
       <section className="relative overflow-hidden bg-[var(--color-soft)]">
-        <HeaderCorners />
+        <HeaderCorners left={false} />
         <div className="container relative px-6 py-14 md:py-20">
           <nav className="mb-4 text-xs text-[var(--color-muted)]">
             <Link href="/">Home</Link> / <Link href="/shop">Shop</Link> / <span className="text-[var(--color-ink)]">{goal.name}</span>

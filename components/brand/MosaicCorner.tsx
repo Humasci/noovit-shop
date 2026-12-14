@@ -20,12 +20,13 @@ export function MosaicCorner({ color, tile = 11, gap = 3, inset = 10, className 
 }
 
 // Page-header accents (owner, 14 Dec): the corner mosaic in orange in both top corners (the left one mirrored) on
-// desktop, one in the top-right on phones. The header needs `relative overflow-hidden`.
-export function HeaderCorners() {
+// desktop, one in the top-right on phones. Headers whose title is left-aligned keep only the right one (`left={false}`),
+// so the left corner doesn't crowd the title. The header needs `relative overflow-hidden`.
+export function HeaderCorners({ left = true }: { left?: boolean } = {}) {
   return (
     <>
       <MosaicCorner color="var(--color-orange)" tile={18} gap={5} inset={24} className="opacity-70 max-md:hidden" />
-      <MosaicCorner color="var(--color-orange)" tile={18} gap={5} inset={24} className="!right-auto left-[24px] -scale-x-100 opacity-70 max-md:hidden" />
+      {left && <MosaicCorner color="var(--color-orange)" tile={18} gap={5} inset={24} className="!right-auto left-[24px] -scale-x-100 opacity-70 max-md:hidden" />}
       <MosaicCorner color="var(--color-orange)" tile={9} gap={3} inset={12} className="opacity-70 md:hidden" />
     </>
   );

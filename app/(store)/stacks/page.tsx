@@ -24,7 +24,7 @@ export default async function StacksPage() {
     <>
       <JsonLd data={pageLd({ path: '/stacks', name: 'Supplement stacks', description: metadata.description ?? undefined, crumbs: [['Shop', '/shop'], ['Stacks', '/stacks']], items: stacks.map((s) => ({ name: s.name, path: productPath(s.slug) })) })} />
       <section className="relative mb-10 overflow-hidden bg-[var(--color-soft)]">
-        <HeaderCorners />
+        <HeaderCorners left={false} />
         <div className="container relative px-6 py-14 md:py-16">
         <nav className="mb-4 text-xs text-[var(--color-muted)]"><Link href="/">Home</Link> / <Link href="/shop">Shop</Link> / <span className="text-[var(--color-ink)]">Stacks</span></nav>
         <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-navy)]"><span aria-hidden className="h-1.5 w-1.5 bg-[var(--color-orange)]" /> Noovit stacks</p>

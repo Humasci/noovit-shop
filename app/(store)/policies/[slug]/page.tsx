@@ -135,7 +135,7 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
     <>
     <JsonLd data={pageLd({ path: `/policies/${slug}`, name: policy.title, crumbs: [[policy.title, `/policies/${slug}`]] })} />
     <section className="relative overflow-hidden bg-[var(--color-soft)]">
-      <HeaderCorners />
+      <HeaderCorners left={false} />
       <div className="container relative max-w-3xl px-6 py-14 md:py-16">
         <h1 className="text-4xl md:text-5xl">{policy.title}</h1>
         {policy.intro && <p className="mt-4 text-[var(--color-muted)]">{policy.intro}</p>}

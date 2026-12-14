@@ -20,7 +20,7 @@ export default function GuidesIndex() {
     <>
       <JsonLd data={pageLd({ path: '/guides', name: 'Supplement guides', crumbs: [['Guides', '/guides']], items: guides.map((g) => ({ name: g.ingredient, path: `/guides/${g.slug}` })) })} />
       <section className="relative overflow-hidden bg-[var(--color-soft)] py-20">
-        <HeaderCorners />
+        <HeaderCorners left={false} />
         <div className="container relative px-6">
           <h1 className="text-4xl md:text-5xl">Supplement guides</h1>
           <p className="mt-3 max-w-2xl text-[var(--color-muted)]">

@@ -20,7 +20,7 @@ export default async function ContactPage() {
     <>
       <JsonLd data={pageLd({ path: '/contact', name: 'Contact Noovit', type: 'ContactPage', crumbs: [['Contact', '/contact']] })} />
       <section className="relative overflow-hidden bg-[var(--color-soft)] py-16">
-        <HeaderCorners />
+        <HeaderCorners left={false} />
         <div className="container relative px-6">
           <h1 className="text-4xl md:text-5xl">Get in touch</h1>
           <p className="mt-3 max-w-2xl text-[var(--color-muted)]">Questions about an order, a subscription or a product? We reply within one business day.</p>
