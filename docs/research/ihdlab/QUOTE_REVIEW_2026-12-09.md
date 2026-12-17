@@ -31,3 +31,22 @@ the first kits instead of paid up front.
 ## Questions sent back (see reply draft in chat, 9 Dec)
 Physician fee and excluded states; Package A box branding; onboarding paid per kit; turnaround; critical results;
 failed samples; payment terms; LabFlow API for orders and shipping updates; NY coverage; gel pack/cold chain.
+
+## Paul's answers (received 17 Dec)
+The email still had two internal notes in it ("[PAUL: confirm …]"), so those two points are **not confirmed yet**.
+
+| Question | Answer | Verdict |
+|---|---|---|
+| Physician ordering | They connect us to a provider network. "No per-kit fee, all-inclusive in our per-kit charge", but the referring provider "may" charge; fee and states set with that network. | **Still open**: the real cost and states are unknown until we talk to the network. |
+| Onboarding | A $1,750 / B $2,500, refunded after 1,000 kits, no minimum. Spreading it over first kits: unconfirmed. | Still open. |
+| Package A box | IHDLab-branded box. Noovit sleeve, instructions, card and portal = Package B only. | Clear. |
+| API | LabFlow v4: kit and lab orders, signed webhooks (`order.shipment.updated`, receipt, rejection, results), replay of missed events. | Good. We would subscribe to shipment events only; results events must be ignored (we never store results). |
+| Turnaround | Most within 72 business hours of arrival; 95% released within 5 business days of check-in. | Fine. |
+| Critical results | Handled by the provider network that orders the test. Who calls the customer: unconfirmed. | **Must be answered in writing before we sell.** |
+| Failed samples | Free replacement (only the items needed), no testing fee. | Matches our kit policy. |
+| Payment | Invoiced monthly in arrears, Net 30. | Very good for cash flow: the customer pays us first. |
+| Homocysteine | Possible with Tasso+; checking if it fits on the Iron & Nutrient tube, price to follow. | Nice-to-have. |
+| NY coverage, cold chain | Not answered. | Ask again. |
+
+**Decision unchanged:** launch kits with Choose Health. IHD stays the planned second lab for Iron & Nutrient and Stress,
+once the provider network's fee/states and the critical-results process are confirmed in writing.
