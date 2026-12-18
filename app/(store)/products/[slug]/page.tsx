@@ -180,8 +180,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         applicableCountry: 'US',
         returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
         merchantReturnDays: 90,
-        // No returnMethod: the first-bottle guarantee refunds without sending the bottle back (12 Dec audit).
+        // Unopened bottles go back by mail with a free label; the first-bottle guarantee refunds without a return.
+        returnMethod: 'https://schema.org/ReturnByMail',
         returnFees: 'https://schema.org/FreeReturn',
+        refundType: 'https://schema.org/FullRefund',
       },
     },
     ...(product.hasRealReviews

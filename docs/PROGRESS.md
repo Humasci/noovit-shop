@@ -387,3 +387,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 - [x] 14 Dec (199): left corner mosaic removed on left-aligned headers (Contact, Guides, Goals, Stacks, Policies); centered headers keep both.
 
 - [x] 17 Dec (200): IHD Lab answers recorded in `docs/research/ihdlab/QUOTE_REVIEW_2026-12-09.md` (provider fee, critical results and onboarding spread still open); follow-up drafted.
+- [x] 18 Dec (201): product JSON-LD return policy gets returnMethod ReturnByMail + refundType FullRefund (Search Console warning).

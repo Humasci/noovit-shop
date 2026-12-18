@@ -28,7 +28,7 @@ review request and after any change to policies, prices, images or product copy.
 | Identifiers: no made-up GTIN; brand + MPN or identifier_exists=no | OK; product structured data MPN now matches the feed (NV-… SKU). |
 | Main image: product only, no added text/badges/watermarks | OK (studio bottle photo; label text is part of the product). |
 | Extra images: no added marketing text | Fixed 12 Dec: "In every serving" and dose-comparison graphics removed from all feeds (they stay on the site). |
-| Return policy in structured data matches the site | Fixed 12 Dec: "return by mail" removed (first bottle needs no return). |
+| Return policy in structured data matches the site | 18 Dec: `returnMethod` ReturnByMail + FreeReturn + FullRefund (Search Console asked for returnMethod; unopened bottles go back by mail with a free label). |
 | Subscriptions in Google feed need subscription_cost and weekly/monthly/yearly billing | Not used: feeds list one-time prices only. Don't add subscription prices to feeds. |
 
 ## Health claims (all platforms)
