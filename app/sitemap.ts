@@ -40,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...pages.map((path) => ({ url: `${SITE_URL}${path}`, changeFrequency: 'weekly' as const, priority: path === '' ? 1 : 0.6 })),
     { url: `${SITE_URL}/guides`, changeFrequency: 'weekly' as const, priority: 0.6 },
-    { url: `${SITE_URL}/learn`, changeFrequency: 'weekly' as const, priority: 0.7 },
+    { url: `${SITE_URL}/answers`, changeFrequency: 'weekly' as const, priority: 0.7 },
     ...ADVISORS.filter((a) => a.slug).map((a) => ({ url: `${SITE_URL}/experts/${a.slug}`, changeFrequency: 'monthly' as const, priority: 0.4 })),
     ...GUIDES.map((g) => ({ url: `${SITE_URL}/guides/${g.slug}`, lastModified: g.updated, changeFrequency: 'monthly' as const, priority: 0.7, images: [`${SITE_URL}/guide-image/${g.slug}`] })),
     ...GOAL_PAGES.filter((g) => live.includes(g.slug)).map((g) => ({ url: `${SITE_URL}/goals/${g.slug}`, changeFrequency: 'weekly' as const, priority: 0.7 })),

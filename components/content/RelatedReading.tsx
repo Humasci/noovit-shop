@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ContentRef, Topic } from '@/lib/topics';
 
 // "More on <topic>" under a guide or Journal post: the other guides and articles in the same content hub, plus a link
-// to the hub itself (/learn#<topic>). Server component; the list is resolved by relatedContent() in lib/topics.ts.
+// to the hub itself (/answers#<topic>). Server component; the list is resolved by relatedContent() in lib/topics.ts.
 export function RelatedReading({ topic, items, className = '' }: { topic: Topic | null; items: ContentRef[]; className?: string }) {
   if (!topic || items.length === 0) return null;
   return (
@@ -19,7 +19,7 @@ export function RelatedReading({ topic, items, className = '' }: { topic: Topic 
         ))}
       </ul>
       <p className="mt-4 text-sm">
-        <Link href={`/learn#${topic.slug}`} className="font-bold text-[var(--color-accent)] hover:underline">Everything on {topic.name} →</Link>
+        <Link href={`/answers#${topic.slug}`} className="font-bold text-[var(--color-accent)] hover:underline">Everything on {topic.name} →</Link>
       </p>
     </section>
   );

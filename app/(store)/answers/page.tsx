@@ -11,12 +11,12 @@ import { HeaderCorners } from '@/components/brand/MosaicCorner';
 import { kitsLive } from '@/lib/kits/config';
 
 export const metadata: Metadata = {
-  title: 'Learn: Supplements, Symptoms, Testing & Health by Life Stage | Noovit',
+  title: 'Answers: Supplements, Symptoms, Testing & Health by Life Stage | Noovit',
   description: 'Evidence-graded guides and plain-English articles, organised by ingredient, by symptom, by test, and for women and men. Every claim sourced.',
-  alternates: { canonical: '/learn' },
+  alternates: { canonical: '/answers' },
 };
 
-export default async function LearnIndex() {
+export default async function AnswersIndex() {
   const posts = new Map((await getPublishedPosts().catch(() => [])).map((p) => [p.slug, p.title]));
   const guides = new Map(GUIDES.filter((g) => siteLive() || PUBLIC_EARLY_GUIDES.includes(g.slug)).map((g) => [g.slug, `${g.h1 ?? g.ingredient}: benefits, dosage & side effects`]));
   const showTests = kitsLive();
@@ -31,11 +31,11 @@ export default async function LearnIndex() {
   const seen = new Set<string>();
   return (
     <>
-      <JsonLd data={pageLd({ path: '/learn', name: 'Learn', crumbs: [['Learn', '/learn']], items: flat.filter((l) => !seen.has(l.href) && seen.add(l.href)).map((l) => ({ name: l.title, path: l.href })) })} />
+      <JsonLd data={pageLd({ path: '/answers', name: 'Answers', crumbs: [['Answers', '/answers']], items: flat.filter((l) => !seen.has(l.href) && seen.add(l.href)).map((l) => ({ name: l.title, path: l.href })) })} />
       <section className="relative overflow-hidden bg-[var(--color-soft)] py-20">
         <HeaderCorners left={false} />
         <div className="container relative px-6">
-          <h1 className="text-4xl md:text-5xl">Learn</h1>
+          <h1 className="text-4xl md:text-5xl">Answers</h1>
           <p className="mt-3 max-w-2xl text-[var(--color-muted)]">
             Evidence-graded guides and plain-English articles, organised the way people look for answers: by ingredient, by symptom, by test, and for women and men.
           </p>

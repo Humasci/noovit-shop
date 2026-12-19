@@ -49,13 +49,13 @@ other at all; the home, hubs and footer were the only connections.
 | Hub | What it is | Pillar page | Cluster |
 |---|---|---|---|
 | **Substance** | One ingredient | The evidence guide `/guides/<x>` (already exists, so no new URL) | Journal posts: dose, timing, forms, vs, for women, safety |
-| **Symptom** | What someone searches before they know the cause | One Journal article per symptom, listed on `/learn#<symptom>` | Substance posts, test posts |
-| **Testing** | What can be measured, how, what a result means | `/at-home-tests` (kits) + `/learn#testing` | Test explainers, "blood tests by life stage" |
+| **Symptom** | What someone searches before they know the cause | One Journal article per symptom, listed on `/answers#<symptom>` | Substance posts, test posts |
+| **Testing** | What can be measured, how, what a result means | `/at-home-tests` (kits) + `/answers#testing` | Test explainers, "blood tests by life stage" |
 | **Audience** | Women, men, life stage | `/womens-health`, `/mens-health` (already exist) | Posts written for that audience |
 
 **Built today (19 Dec):**
 - `lib/topics.ts`: the map of which guide and post belongs to which topic. This is the one file to edit when we publish something.
-- `/learn`: a crawlable index of every hub (in the footer and sitemap).
+- `/answers`: a crawlable index of every hub (in the footer and sitemap).
 - A **"More on <topic>"** block at the bottom of every guide and Journal post (siblings + a link back to its hub).
 - Nothing was renamed, so no redirects and no ranking risk.
 

@@ -10,7 +10,7 @@
 export type TopicKind = 'substance' | 'symptom' | 'testing' | 'audience';
 
 export interface Topic {
-  slug: string; // anchor on /learn (#slug)
+  slug: string; // anchor on /answers (#slug)
   kind: TopicKind;
   name: string;
   blurb: string;

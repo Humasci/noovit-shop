@@ -388,4 +388,4 @@ Status: **Have** · **Phase N** = planned (Phases 1–2 done Oct 2026) · **Tool
 
 - [x] 17 Dec (200): IHD Lab answers recorded in `docs/research/ihdlab/QUOTE_REVIEW_2026-12-09.md` (provider fee, critical results and onboarding spread still open); follow-up drafted.
 - [x] 18 Dec (201): product JSON-LD return policy gets returnMethod ReturnByMail + refundType FullRefund (Search Console warning).
-- [x] 19 Dec (202): Search Console review; content hubs (`lib/topics.ts`, `/learn`, related-reading blocks); Magnesium for Women product (hidden until the Supliful label is uploaded); article queue in `docs/research/SEARCH_CONSOLE_2026-12-19.md`.
+- [x] 19 Dec (202): Search Console review; content hubs (`lib/topics.ts`, `/answers`, related-reading blocks); Magnesium for Women product (hidden until the Supliful label is uploaded); article queue in `docs/research/SEARCH_CONSOLE_2026-12-19.md`.
