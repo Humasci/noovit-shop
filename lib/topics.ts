@@ -20,10 +20,12 @@ export interface Topic {
   hrefLabel?: string;
 }
 
+// Order = the reader's journey: what am I noticing, what can I check, what does the research say, is it written for me.
+// Public headings are plain questions; no clinical labels ("concerns", "conditions") on the site.
 export const TOPIC_KINDS: { kind: TopicKind; title: string; intro: string }[] = [
-  { kind: 'substance', title: 'By ingredient', intro: 'What it is, what the research shows, how much to take, and who should avoid it.' },
-  { kind: 'symptom', title: 'By symptom', intro: 'Start from what you notice. What it can mean, what to check and when to see a doctor.' },
-  { kind: 'testing', title: 'Testing', intro: 'What can be measured at home, what a result means, and why to test before you supplement.' },
+  { kind: 'symptom', title: 'What are you noticing?', intro: 'Start from how you feel. What it can mean, what you can check, and when to see a doctor.' },
+  { kind: 'testing', title: 'What can you check?', intro: 'What can be measured at home, what a result means, and why to test before you supplement.' },
+  { kind: 'substance', title: 'The ingredients', intro: 'What each one is, what the research shows, how much to take, and who should avoid it.' },
   { kind: 'audience', title: 'For women and for men', intro: 'The same science, written for the person reading: women, men and different stages of life.' },
 ];
 
@@ -54,7 +56,18 @@ export const TOPICS: Topic[] = [
   { slug: 'nattokinase', kind: 'substance', name: 'Nattokinase', blurb: 'Dose, side effects and blood-thinner cautions.', guides: ['nattokinase'], posts: [] },
   // ---- symptoms ----
   {
-    slug: 'low-iron-ferritin', kind: 'symptom', name: 'Tiredness and low iron stores',
+    slug: 'perimenopause', kind: 'symptom', name: 'Perimenopause: changes in your 40s',
+    blurb: 'Sleep, mood, energy and muscle in the years before menopause: what the research says and what you can check.',
+    guides: ['magnesium-glycinate', 'creatine'], posts: ['magnesium-glycinate-for-women', 'creatine-for-women', 'ashwagandha-for-women'],
+    href: '/programs/perimenopause', hrefLabel: 'Free 6-week guide: Perimenopause, Decoded',
+  },
+  {
+    slug: 'strength', kind: 'symptom', name: 'Muscle and strength',
+    blurb: 'Keeping muscle with training and age: creatine, safety and the myths.',
+    guides: ['creatine'], posts: ['creatine-for-women', 'creatine-loading-phase', 'is-creatine-safe-for-your-kidneys', 'does-creatine-cause-hair-loss'],
+  },
+  {
+    slug: 'low-iron-ferritin', kind: 'symptom', name: 'Tired all the time',
     blurb: 'Low ferritin signs, cut-offs labs use, and why to test before taking iron.',
     guides: [], posts: ['low-ferritin-symptoms'],
   },

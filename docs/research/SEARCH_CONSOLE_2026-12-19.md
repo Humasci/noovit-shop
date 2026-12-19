@@ -70,6 +70,50 @@ dilute the site. Add them only once a band has 4+ articles. Until then the age i
 4. Product and kit links only where one really fits, and never on a page that makes a disease claim (Google's health-claims check).
 5. Kit links only while `kitsLive()`; otherwise the page still works without them.
 
+### 2b. Structure agreed 19 Dec (owner + brainstorm; replaces the hub table above where they differ)
+
+**Public name: Answers** (`/answers`). No clinical labels on the site ("concerns", "conditions", "symptom checker").
+Three layers, in the reader's order:
+
+1. **What are you noticing?** Topic pages named after the thing itself (Sleep, Tired all the time, Perimenopause, Muscle and strength, Stress ...).
+   Each follows one journey: *what it can mean* (several causes, including ones for a doctor) → *what you can check* → *what the
+   research says about supplements* → *when to see a doctor*. Product links only on the ingredient step, never next to a symptom claim.
+2. **Answers** to the question types people actually use (table below). Short pages (about 500 words), one question each, attached to a topic or an ingredient.
+3. **Evidence**: the ingredient guides (exist) plus **marker explainers** (ferritin, TSH, cortisol, ApoB ...), which connect topics, tests and supplements.
+
+**People are a lens, not a silo:** women / men / over 40 / over 50 run through all three layers (an "in your 40s and 50s" section on each topic page).
+"Blood tests for a woman over 40" is one curated path page linking the topics and markers.
+
+**Question types** (impressions in our own data, Ahrefs volume where we are invisible):
+
+| Type | Our data | Example | Format |
+|---|---|---|---|
+| How much | 297 | how much magnesium glycinate for sleep | Dose table, number in the first line |
+| When to take | 192 | when to take magnesium glycinate | Timing table by goal |
+| X vs Y | 145 (CoQ10) | ubiquinol vs ubiquinone | Side-by-side table |
+| Pros and cons | 87 / 86 | nattokinase side effects | Graded list + "who should avoid" |
+| Signs of low X | 346 (ferritin) | low ferritin symptoms | Signs, cut-offs, when to see a doctor |
+| Test it at home | 157 | at home amh test | What it measures and what it cannot tell you |
+| For women / men | 78 / about 0 | magnesium glycinate for women | Same science, written for her or him |
+| Over 40 / 50 | about 0 (no pages yet) | creatine for women over 40 | Ahrefs: 1,400/month (KD 12); best supplements for perimenopause 1,600 (KD 15); supplements for women over 40 300 |
+
+**Coverage grid** (✓ exists, partly, – missing; only cells where the question makes sense):
+
+| | How much | When | Vs | Pros/cons | Signs of low | Test | Women | Over 40 |
+|---|---|---|---|---|---|---|---|---|
+| Magnesium | partly | ✓ | ✓ | guide | – | ✓ | ✓ | – |
+| Creatine | partly | – | – | ✓ | n/a | n/a | ✓ | – |
+| Ashwagandha | – | partly | ✓ | guide | n/a | – | ✓ | – |
+| CoQ10 | – | – | ✓ | – | – | n/a | – | – |
+| Iron / ferritin | n/a | n/a | n/a | – | ✓ | – | – | – |
+
+**Rules against thin pages:** write a cell only if it has real demand or a real evidence answer; small questions become FAQ sections on the
+main page. Dose and timing use the verified numbers in our guides but are written by hand (no mass-generated pages).
+
+**Research first:** each topic gets one sourced brief (`docs/research/ANSWERS_BRIEF_TEMPLATE.md`) before any answer is written, so pages agree
+with each other and with the FDA rules. **Pilots:** Sleep (biggest demand, we sell magnesium and ashwagandha) and Perimenopause
+(Ahrefs 1,600/month; program, kit, women's range); "Tired all the time" next (honest "see your doctor and test ferritin" until the Iron & Nutrient kit exists).
+
 ## 3. Article queue (highest value first)
 
 "Effort" is mostly research time: every source must be opened and checked.

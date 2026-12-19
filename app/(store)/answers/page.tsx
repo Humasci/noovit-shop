@@ -12,7 +12,7 @@ import { kitsLive } from '@/lib/kits/config';
 
 export const metadata: Metadata = {
   title: 'Answers: Supplements, Symptoms, Testing & Health by Life Stage | Noovit',
-  description: 'Evidence-graded guides and plain-English articles, organised by ingredient, by symptom, by test, and for women and men. Every claim sourced.',
+  description: 'Plain-English, sourced answers: what you might be noticing, what you can check, what the research says about each ingredient, and answers for women and men.',
   alternates: { canonical: '/answers' },
 };
 
@@ -37,7 +37,7 @@ export default async function AnswersIndex() {
         <div className="container relative px-6">
           <h1 className="text-4xl md:text-5xl">Answers</h1>
           <p className="mt-3 max-w-2xl text-[var(--color-muted)]">
-            Evidence-graded guides and plain-English articles, organised the way people look for answers: by ingredient, by symptom, by test, and for women and men.
+            Start from how you feel or from a question. Every answer is sourced, evidence-graded and written in plain English.
           </p>
           <nav aria-label="Topics" className="mt-6 flex flex-wrap gap-2 text-sm">
             {TOPIC_KINDS.map((k) => (
