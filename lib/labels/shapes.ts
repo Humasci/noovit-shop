@@ -129,6 +129,7 @@ const SHAPES: Record<string, () => Mask> = {
   'creatine-for-women': triskeleMask,
   'creatine-for-men': triskeleMask,
   'magnesium-for-men': oreMask,
+  'magnesium-for-women': oreMask,
   'creatine-hydration': triskeleMask,
 };
 export const hasShape = (slug: string) => slug in SHAPES;

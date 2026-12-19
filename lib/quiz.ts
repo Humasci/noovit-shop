@@ -80,6 +80,7 @@ const WEIGHTS: Record<string, Weights> = {
   'creatine-for-women': { goals: { muscle: 4, brain: 2 }, sex: 'female', bonus: (a) => (a.activity === 'high' ? 2 : 0) },
   'creatine-for-men': { goals: { muscle: 4, brain: 1 }, sex: 'male', bonus: (a) => (a.activity === 'high' ? 2 : 0) + (a.age === '45-59' || a.age === '60+' ? 1 : 0) },
   'magnesium-for-men': { goals: { sleep: 3, muscle: 2, energy: 1 }, symptoms: { sleep: 3, stress: 2, cramps: 3, tired: 1 }, sex: 'male' },
+  'magnesium-for-women': { goals: { sleep: 3, muscle: 2, energy: 1 }, symptoms: { sleep: 3, stress: 2, cramps: 3, tired: 1 }, sex: 'female' },
   'creatine-hydration': { goals: { muscle: 3, energy: 1 }, bonus: (a) => (a.activity === 'high' ? 2 : 0) },
   'mushroom-blend-powder': { goals: { brain: 2, energy: 2, immunity: 1 }, symptoms: { fog: 2, tired: 1 } },
   'focus-complex': { goals: { brain: 4 }, symptoms: { fog: 3, stress: 1 } },
@@ -104,7 +105,7 @@ const label = (list: { id: string; label: string }[], id: string) => list.find((
 // instead of the regular one; everyone else sees the regular one. Never both.
 const VERSIONS: Record<string, Partial<Record<'female' | 'male', string>>> = {
   creatine: { female: 'creatine-for-women', male: 'creatine-for-men' },
-  'magnesium-complex': { male: 'magnesium-for-men' },
+  'magnesium-complex': { female: 'magnesium-for-women', male: 'magnesium-for-men' },
 };
 
 // Diet and life-stage filters always win over scores.

@@ -412,6 +412,32 @@ const seeds: Seed[] = [
     ],
   },
   {
+    // 19 Dec (owner): Magnesium Sleep+ for women, because "magnesium for women" / "magnesium glycinate for women" is what
+    // people search (Search Console, Dec 2026). Same Supliful capsules as `magnesium-complex` (275 mg elemental as glycinate,
+    // 90 caps); only the label, copy and guidance differ, and the copy says so. Hidden until the label is uploaded to Supliful
+    // as its own product and the sample arrives (owner step), then set status to active (supabase/manual/2026-12-19-magnesium-for-women.sql).
+    name: 'Magnesium for Women',
+    slug: 'magnesium-for-women',
+    status: 'hidden',
+    tagline: 'Sleep, Calm & Muscle Support',
+    shortBenefit: 'Supports relaxation, restful sleep and muscle function.',
+    description: 'Magnesium glycinate, the gentle, well-absorbed form, at 275 mg of elemental magnesium per serving. The same capsules as our Magnesium Sleep+, with guidance written for women.',
+    whoFor: 'Women who sleep lightly, feel tense in the evening or eat little magnesium-rich food. Women need 310–320 mg of magnesium a day, and 44% of US women get less than they need.',
+    benefits: ['Supports restful sleep', 'Supports muscle and nerve function', 'Supports normal energy levels', 'Gentle on the stomach'],
+    ingredients: [{ name: 'Magnesium (as Magnesium Glycinate)', amount: '275mg', description: 'From 2,500 mg magnesium glycinate' }],
+    otherIngredients: 'Vegetable capsule (hypromellose), magnesium stearate, silicon dioxide, rice flour.',
+    dosage: 'Take 3 capsules daily, ideally after an evening meal.',
+    servings: 30, form: 'capsules', basePrice: 32, color: '#7468B5',
+    productType: 'supplements', dietaryTags: ['vegan', 'gluten-free', 'sugar-free'],
+    audiences: ['women'], bestSeller: false, reviewCount: 0,
+    faqs: [
+      { q: 'Is it different from Magnesium Sleep+?', a: 'The capsules are the same: 275 mg of elemental magnesium as glycinate per serving. This version has guidance written for women, and the price is the same.' },
+      { q: 'How much magnesium do women need?', a: 'Women need 310 mg a day at ages 19–30 and 320 mg from 31, counting food. Keep magnesium from supplements at or below 350 mg a day unless your doctor advises more.' },
+      { q: 'Can I take it if I am pregnant or breastfeeding?', a: 'Pregnancy and breastfeeding raise the daily need, but supplements should be chosen with your doctor or midwife. Talk to them before you start.' },
+      { q: 'When should I take it?', a: 'Any time of day works. For sleep, take it after your evening meal, 30–60 minutes before bed.' },
+    ],
+  },
+  {
     // 19 Nov: Supliful "Creatine Hydration Powder" (catalog page checked 19 Nov 2026): lemon, 1 scoop (10 g), 300 g,
     // ~30 servings, sweetened with stevia, made in the USA (per Supliful; not claimed on our label). Price not public:
     // basePrice is a placeholder until the owner sends the delivered cost. Hidden until then.

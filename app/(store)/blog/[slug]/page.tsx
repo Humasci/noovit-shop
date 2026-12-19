@@ -6,6 +6,11 @@ import { Article } from '@/components/blog/Article';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/lib/site';
 import { reviewFor } from '@/lib/experts';
+import { RelatedReading } from '@/components/content/RelatedReading';
+import { relatedContent } from '@/lib/topics';
+import { GUIDES } from '@/lib/guides';
+import { siteLive } from '@/lib/launch';
+import { PUBLIC_EARLY_GUIDES } from '@/lib/public-early';
 
 const find = async (slug: string) => (await getPublishedPosts()).find((p) => p.slug === slug);
 const shareImage = (post: Post) => (post.coverImage ? (post.coverImage.startsWith('/') ? `${SITE_URL}${post.coverImage}` : post.coverImage) : `${SITE_URL}/journal-image/${post.slug}`);
@@ -32,6 +37,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
   const post = await find((await params).slug);
   if (!post) notFound();
+  const all = await getPublishedPosts();
+  const hub = relatedContent('post', post.slug, {
+    guides: new Map(GUIDES.filter((g) => siteLive() || PUBLIC_EARLY_GUIDES.includes(g.slug)).map((g) => [g.slug, `${g.h1 ?? g.ingredient}: evidence guide`])),
+    posts: new Map(all.map((p) => [p.slug, p.title])),
+  });
   return (
     <>
       <JsonLd
@@ -62,7 +72,10 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         }}
       />
       <Article post={post} />
-      <div className="container max-w-3xl px-6 pb-16">
+      <div className="container max-w-3xl px-6">
+        <RelatedReading topic={hub.topic} items={hub.items} className="border-t border-[var(--color-line)] pt-10" />
+      </div>
+      <div className="container max-w-3xl px-6 pb-16 pt-8">
         <Link href="/blog" className="text-sm font-bold text-[var(--color-accent)]">← All articles</Link>
       </div>
     </>

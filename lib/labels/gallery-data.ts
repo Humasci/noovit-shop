@@ -38,6 +38,11 @@ export const HIGHLIGHTS: Record<string, [string, string][]> = {
     ['Glycinate', 'the gentle, well-absorbed form'],
     ['3 a day', 'after your evening meal'],
   ],
+  'magnesium-for-women': [
+    ['275 mg', 'elemental magnesium in every serving'],
+    ['Glycinate', 'the gentle, well-absorbed form'],
+    ['3 a day', 'after your evening meal'],
+  ],
   'creatine-for-women': [
     ['5 g', 'creatine monohydrate per scoop'],
     ['1', 'ingredient, and nothing else'],
@@ -63,6 +68,13 @@ export const COMPARE: Record<string, Comparison> = {
     heading: '275 mg of elemental magnesium per serving',
     unit: 'mg',
     ours: { label: 'Noovit Magnesium for Men', value: 275 },
+    typical: { label: 'Typical magnesium glycinate product', low: 120, high: 200 },
+    footnote: 'Elemental magnesium per serving. Typical range from the labels of leading US magnesium glycinate products, October 2026.',
+  },
+  'magnesium-for-women': {
+    heading: '275 mg of elemental magnesium per serving',
+    unit: 'mg',
+    ours: { label: 'Noovit Magnesium for Women', value: 275 },
     typical: { label: 'Typical magnesium glycinate product', low: 120, high: 200 },
     footnote: 'Elemental magnesium per serving. Typical range from the labels of leading US magnesium glycinate products, October 2026.',
   },

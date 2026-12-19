@@ -38,6 +38,7 @@ const COLUMNS = [
     links: [
       { name: 'Journal', href: '/blog' },
       { name: 'Supplement Guides', href: '/guides' },
+      { name: 'Learn by topic', href: '/learn' },
       { name: 'About Us', href: '/about' },
     ],
   },

@@ -11,6 +11,7 @@ export const PRODUCT_SPECS: Record<string, string> = {
   'creatine-for-women': 'Creatine for Women, Monohydrate Powder 5 g',
   'creatine-for-men': 'Creatine for Men, Monohydrate Powder 5 g',
   'magnesium-for-men': 'Magnesium Glycinate for Men 275 mg',
+  'magnesium-for-women': 'Magnesium Glycinate for Women 275 mg',
   'creatine-hydration': 'Creatine Monohydrate 5 g with Electrolytes, Lemon',
   coq10: 'CoQ10 Ubiquinone 200 mg',
   'turmeric-complex': 'Turmeric Curcumin with Glucosamine & Chondroitin',
@@ -36,6 +37,10 @@ const PRODUCT_SEO: Record<string, { title: string; description: string }> = {
   'magnesium-complex': {
     title: 'Magnesium Glycinate 275 mg for Sleep | Noovit',
     description: 'Magnesium Sleep+ gives 275 mg of elemental magnesium as gentle glycinate per serving. 90 capsules. Free US shipping, 90-day first-bottle guarantee.',
+  },
+  'magnesium-for-women': {
+    title: 'Magnesium Glycinate for Women, 275 mg | Noovit',
+    description: 'Magnesium glycinate for women: 275 mg of elemental magnesium per serving, gentle on the stomach. 90 capsules. Free US shipping, 90-day first-bottle guarantee.',
   },
   ashwagandha: {
     title: 'KSM-66 Ashwagandha 600 mg Capsules | Noovit',

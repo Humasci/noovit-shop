@@ -13,6 +13,7 @@ export const PRODUCT_URL: Record<string, string> = {
   'collagen-complex': 'collagen-hyaluronic-acid',
   'biotin-complex': 'biotin-zinc-selenium',
   'magnesium-for-men': 'magnesium-glycinate-for-men',
+  'magnesium-for-women': 'magnesium-glycinate-for-women',
 };
 const FROM_URL = Object.fromEntries(Object.entries(PRODUCT_URL).map(([k, v]) => [v, k]));
 

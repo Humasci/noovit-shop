@@ -143,6 +143,7 @@ const SUBTITLES: Record<string, string> = {
   'menopause-complex': 'Black Cohosh, Sage, D3 & B6',
   'magnesium-complex': '275mg Magnesium as Glycinate',
   'magnesium-for-men': '275mg Magnesium as Glycinate',
+  'magnesium-for-women': '275mg Magnesium as Glycinate',
   zinc: 'Zinc Picolinate 25mg + Copper',
   'iron-complex': 'Gentle Bisglycinate + Vitamin C',
   'vitamin-d3-k2': '2000 IU D3 + 75mcg K2 (MK-7)',
@@ -233,6 +234,7 @@ function labelMosaic(p: Product, pattern: LabelPattern) {
 const CATEGORIES: Record<string, string> = {
   'magnesium-complex': 'Sleep · Recovery',
   'magnesium-for-men': 'Muscle · Sleep',
+  'magnesium-for-women': 'Sleep · Calm',
   ashwagandha: 'Stress · Calm',
   'lions-mane': 'Focus · Clarity',
   creatine: 'Strength · Power',
@@ -255,6 +257,7 @@ export function labelCategory(p: Product) {
 const DOSE_LINES: Record<string, string> = {
   'magnesium-complex': 'Magnesium as glycinate',
   'magnesium-for-men': 'Magnesium as glycinate',
+  'magnesium-for-women': 'Magnesium as glycinate',
   ashwagandha: 'KSM-66® ashwagandha root',
   'lions-mane': "Lion's mane mushroom",
   creatine: 'Creatine monohydrate',
@@ -373,6 +376,7 @@ export function frontPanel(p: Product, mode: FontMode, bleed = 0, pattern: Label
 const V2_DOSE_LINES: Record<string, string> = {
   'magnesium-complex': 'Elemental magnesium',
   'magnesium-for-men': 'Elemental magnesium',
+  'magnesium-for-women': 'Elemental magnesium',
   creatine: 'Creatine per scoop',
   coq10: 'CoQ10 (ubiquinone)',
   ashwagandha: 'KSM-66® ashwagandha',

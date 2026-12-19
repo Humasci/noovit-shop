@@ -49,7 +49,7 @@ export const WOMEN_SECTIONS: WomenSection[] = [
       { eyebrow: 'Ashwagandha', big: '600 mg', text: 'KSM-66® root extract, the dose used in the main studies.', tone: 'accent' },
       { eyebrow: 'Benefit', text: 'Supports relaxation, everyday calm and restful sleep*', tone: 'light' },
     ],
-    products: ['magnesium-complex', 'ashwagandha', 'sleep-calm-stack'],
+    products: ['magnesium-for-women', 'ashwagandha', 'sleep-calm-stack'],
     guides: [
       { href: '/guides/magnesium', label: 'Magnesium: forms, doses and evidence' },
       { href: '/guides/ashwagandha', label: 'Ashwagandha: what the research shows' },
@@ -98,7 +98,7 @@ export const WOMEN_SECTIONS: WomenSection[] = [
 ];
 
 // Homepage banner picks (first four on sale).
-export const WOMEN_FEATURED = ['creatine-for-women', 'magnesium-complex', 'ashwagandha', 'menopause-complex', 'iron-complex', 'collagen-complex'];
+export const WOMEN_FEATURED = ['creatine-for-women', 'magnesium-for-women', 'ashwagandha', 'menopause-complex', 'iron-complex', 'collagen-complex'];
 
 // Masonry gallery on /women: every women's photo the owner supplied (20 Nov), plus the Gemini product scenes.
 export const WOMEN_GALLERY = [

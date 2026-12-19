@@ -23,6 +23,9 @@ import { PlaceholderNote } from '@/components/ui/Placeholder';
 import { GuideToc } from '@/components/guides/GuideToc';
 import { PUBLIC_EARLY_GUIDES } from '@/lib/public-early';
 import { Reveal } from '@/components/ui/Reveal';
+import { RelatedReading } from '@/components/content/RelatedReading';
+import { relatedContent } from '@/lib/topics';
+import { getPublishedPosts } from '@/lib/blog';
 import { ReviewedBy } from '@/components/experts/ReviewedBy';
 import { reviewFor } from '@/lib/experts';
 
@@ -119,6 +122,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     .sort((a, b) => b.score - a.score)
     .slice(0, 3)
     .map((r) => r.x);
+  // "More on <topic>" (19 Dec): the Journal posts and guides in the same content hub (lib/topics.ts).
+  const posts = await getPublishedPosts().catch(() => []);
+  const hub = relatedContent('guide', g.slug, {
+    guides: new Map(GUIDES.filter((x) => shop || PUBLIC_EARLY_GUIDES.includes(x.slug)).map((x) => [x.slug, `${x.h1 ?? x.ingredient}: evidence guide`])),
+    posts: new Map(posts.map((p) => [p.slug, p.title])),
+  });
+  const hubBlock = hub.items.length > 0 && <RelatedReading topic={hub.topic} items={hub.items} className="mt-12" />;
   const relatedGuidesBlock = relatedGuides.length > 0 && (
     <section className="mt-12" aria-labelledby="related-guides">
       <h2 id="related-guides" className="text-2xl">Related guides</h2>
@@ -353,6 +363,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               </Reveal>
             )}
             {relatedGuidesBlock && <div className="rounded-3xl border border-[var(--color-line)] bg-white p-6 sm:p-8 [&>section]:mt-0">{relatedGuidesBlock}</div>}
+            {hubBlock && <div className="rounded-3xl border border-[var(--color-line)] bg-white p-6 sm:p-8 [&>section]:mt-0">{hubBlock}</div>}
             <Card id="sources" title="Sources">
               <ol className="mt-4 space-y-2 text-sm">
                 {g.sources.map((s, i) => (
@@ -507,6 +518,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       </section>
 
       {relatedGuidesBlock}
+      {hubBlock}
 
       {(related.length > 0 || goals.length > 0) && (
         <section className="mt-12">

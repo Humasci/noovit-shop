@@ -57,7 +57,7 @@ export default async function HomePage() {
   const tiles = GOAL_TILES.map((t) => ({ ...t, product: findProduct(products, t.slug) })).filter((t) => t.product && t.product.status !== 'hidden').slice(0, 4);
   const ask = advisorEnabled();
   const men = pickVersioned(products, MEN_FEATURED).slice(0, 3);
-  const women = WOMEN_FEATURED.map((s) => findProduct(products, s)).filter((p): p is NonNullable<typeof p> => Boolean(p)).slice(0, 3);
+  const women = pickVersioned(products, WOMEN_FEATURED).slice(0, 3);
 
   return (
     <>

@@ -61,15 +61,15 @@ await p.waitForURL(`${base}/admin`);
 await p.goto(`${base}/admin/products`);
 await p.click('button:has-text("Import launch catalog")');
 const imp = await toastFor(/Added/);
-check('import launch catalog', /Added 40 products/.test(imp), imp);
+check('import launch catalog', /Added 41 products/.test(imp), imp);
 await p.waitForTimeout(800);
-check('products table has 40 rows', (await p.locator('tbody tr').count()) === 40);
+check('products table has 41 rows', (await p.locator('tbody tr').count()) === 41);
 
 // --- Sync all to Stripe
 await p.click('button:has-text("Sync all to Stripe")');
 const syncMsg = await toastFor(/Stripe sync/);
 const [, changed, unchanged] = syncMsg.match(/(\d+) prices changed, (\d+) unchanged/) ?? [];
-check('sync all → 40 products, 400 prices', /40 products created/.test(syncMsg) && Number(changed) + Number(unchanged) === 400, syncMsg);
+check('sync all → 41 products, 412 prices', /41 products created/.test(syncMsg) && Number(changed) + Number(unchanged) === 412, syncMsg);
 
 // --- Edit Magnesium: price, status, SKU
 await p.goto(`${base}/admin/products/magnesium-complex`);

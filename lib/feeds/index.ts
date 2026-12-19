@@ -53,6 +53,7 @@ const FEED_TITLES: Record<string, string> = {
   creatine: 'Noovit Creatine Monohydrate Powder 5 g – 281 g, 50 Servings',
   'creatine-for-women': 'Noovit Creatine Monohydrate for Women 5 g – 281 g, 50 Servings',
   'creatine-for-men': 'Noovit Creatine Monohydrate for Men 5 g – 281 g, 50 Servings',
+  'magnesium-for-women': 'Noovit Magnesium Glycinate for Women 275 mg – 90 Capsules',
   'creatine-hydration': 'Noovit Creatine 5 g with Electrolytes, Lemon – 300 g, 30 Servings',
   'sleep-calm-stack': 'Noovit Sleep & Calm Bundle – Magnesium Glycinate + KSM-66 Ashwagandha',
   'strength-stack': 'Noovit Strength Bundle – Creatine Monohydrate + Magnesium Glycinate',
@@ -213,7 +214,7 @@ const csvCell = (v: string) => `"${v.replace(/"/g, '""')}"`;
 // Meta (Facebook/Instagram) and TikTok catalogs take the same columns; TikTok calls the id "sku_id".
 // Meta extras (12 Dec, checked against Meta's catalog template): free delivery shows the "free delivery" overlay in
 // ads; age_group adult (supplements are adult products); gender only where the product is made for one.
-const GENDER: Record<string, 'female' | 'male'> = { 'creatine-for-women': 'female', 'her-strength-stack': 'female', 'creatine-for-men': 'male', 'men-strength-stack': 'male' };
+const GENDER: Record<string, 'female' | 'male'> = { 'magnesium-for-women': 'female', 'creatine-for-women': 'female', 'her-strength-stack': 'female', 'creatine-for-men': 'male', 'men-strength-stack': 'male' };
 
 export function catalogCsv(items: FeedItem[], idColumn: 'id' | 'sku_id') {
   const meta = idColumn === 'id';

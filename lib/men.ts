@@ -85,7 +85,7 @@ export const MEN_LIVE = true;
 
 // Until a men's version is live in the catalog, its slot shows the regular product (same formula), so no section or
 // card is empty; once the men's version is active it takes over automatically.
-export const VERSION_FALLBACK: Record<string, string> = { 'creatine-for-men': 'creatine', 'magnesium-for-men': 'magnesium-complex' };
+export const VERSION_FALLBACK: Record<string, string> = { 'creatine-for-men': 'creatine', 'magnesium-for-men': 'magnesium-complex', 'magnesium-for-women': 'magnesium-complex' };
 export const pickVersioned = <T extends { slug: string }>(list: T[], slugs: string[]) => {
   const out: T[] = [];
   for (const s of slugs) {

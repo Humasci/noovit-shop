@@ -9,6 +9,7 @@ export const PAIRINGS: Record<string, string[]> = {
   'creatine-for-men': ['magnesium-for-men', 'creatine-hydration'],
   'magnesium-complex': ['ashwagandha', 'creatine'],
   'magnesium-for-men': ['creatine-for-men', 'ashwagandha'],
+  'magnesium-for-women': ['creatine-for-women', 'ashwagandha'],
   ashwagandha: ['magnesium-complex', 'lions-mane'],
   'lions-mane': ['coq10', 'ashwagandha'],
   coq10: ['lions-mane', 'magnesium-complex'],
